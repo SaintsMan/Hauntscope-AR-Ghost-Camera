@@ -46,6 +46,22 @@ namespace Hauntscope.Tests.EditMode
         }
 
         [Test]
+        public void Watched_Earned_LogsTheRewardWithPlacement()
+        {
+            _rewarded.Report("escape", "earned");
+
+            Assert.AreEqual("escape", _analytics.ParameterOf(AnalyticsNames.AdRewardEarned, AnalyticsNames.Placement));
+        }
+
+        [Test]
+        public void Watched_Skipped_LogsNoReward()
+        {
+            _rewarded.Report("escape", "skipped");
+
+            Assert.AreEqual(0, _analytics.Count(AnalyticsNames.AdRewardEarned));
+        }
+
+        [Test]
         public void Reported_AfterDispose_LogsNothing()
         {
             _ads.Dispose();

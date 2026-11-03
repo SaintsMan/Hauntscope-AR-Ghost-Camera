@@ -726,7 +726,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 448606265278464
-    m_Localized: Opens after {0} hunts
+    m_Localized: After {0} hunts
     m_Metadata:
       m_Items: []
   - m_Id: 448606265278465
@@ -915,7 +915,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 457669686460433
-    m_Localized: The pay waits in CONTRACTS
+    m_Localized: Your reward is waiting in CONTRACTS
     m_Metadata:
       m_Items: []
   - m_Id: 457669686460434
@@ -979,11 +979,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 462155528142849
-    m_Localized: Frame {0} of {1}
+    m_Localized: Reward {0} of {1}
     m_Metadata:
       m_Items: []
   - m_Id: 462155528142850
-    m_Localized: A missed day never rewinds the tape
+    m_Localized: Miss a day and your progress stays
     m_Metadata:
       m_Items: []
   - m_Id: 462155528142851
@@ -1189,7 +1189,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 698086231244802
-    m_Localized: Opens after your first catch
+    m_Localized: After your first catch
     m_Metadata:
       m_Items: []
   - m_Id: 698086231244803
@@ -1323,7 +1323,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 750341777129491
-    m_Localized: Opens after your first catch
+    m_Localized: After your first catch
     m_Metadata:
       m_Items: []
   - m_Id: 750341777129492
@@ -1341,7 +1341,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 750341777129494
-    m_Localized: Opens after {0} catches
+    m_Localized: After {0} catches
     m_Metadata:
       m_Items: []
   - m_Id: 750341777129495
@@ -1359,7 +1359,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 750341777129497
-    m_Localized: Opens after {0} catches
+    m_Localized: After {0} catches
     m_Metadata:
       m_Items: []
   - m_Id: 750341777129498
@@ -1376,7 +1376,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 750341777129500
-    m_Localized: Opens after your first declassified file
+    m_Localized: After your first declassified file
     m_Metadata:
       m_Items: []
   - m_Id: 750341777129501
@@ -1394,7 +1394,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 750341777129503
-    m_Localized: Opens after your first night shift
+    m_Localized: After your first night shift
     m_Metadata:
       m_Items: []
   - m_Id: 750341777129504
@@ -1411,7 +1411,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 750341777129506
-    m_Localized: Opens after {0} catches
+    m_Localized: After {0} catches
     m_Metadata:
       m_Items: []
   - m_Id: 750341777129507
@@ -1429,7 +1429,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 750341785518080
-    m_Localized: Opens when you have caught {0} different ghosts
+    m_Localized: Catch {0} different ghosts
     m_Metadata:
       m_Items: []
   - m_Id: 750341785518081
@@ -1454,7 +1454,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4815341386858497
-    m_Localized: "\u2014"
+    m_Localized: "\u2026"
     m_Metadata:
       m_Items: []
   - m_Id: 4815341386858498
@@ -1887,6 +1887,38 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 9891231659188234
     m_Localized: This gift is already in your kit.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13045038555586560
+    m_Localized: 'TOMORROW: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13045038689804288
+    m_Localized: BRING IT BACK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13045038689804289
+    m_Localized: Google Play isn't responding. Check your connection and try again.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13045038689804290
+    m_Localized: The payment didn't go through. Please try again.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13045038689804291
+    m_Localized: Payment is pending. Your item arrives as soon as it clears.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13821888286416896
+    m_Localized: Try our Potter Quiz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13821888357720064
+    m_Localized: Try our Hawkins Quiz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13821888357720065
+    m_Localized: INSTALL
     m_Metadata:
       m_Items: []
   references:

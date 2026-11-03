@@ -76,6 +76,8 @@ namespace Hauntscope.Gameplay.Hunt.States
             _session.Reset();
             if (_shift.Phase.Value == ShiftPhase.BetweenRounds)
                 _battery.Recharge(_shift.RoundRecharge);
+            else if (_session.PendingRematch != null)
+                _battery.SetShare(_session.RematchBattery);
             else
                 _battery.Refill();
             _toolbelt.Beam.ResetProgress();

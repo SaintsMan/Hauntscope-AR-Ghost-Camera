@@ -21,6 +21,14 @@ namespace Hauntscope.Gameplay.Hunt
 
         public bool IsHuntAgainRequested { get; private set; }
 
+        // This ghost is back for a second try: a hunt that was already counted, and its one chance.
+        public bool IsRematch { get; private set; }
+
+        // The ghost waiting to come back after the result card closes, with the battery it comes back to.
+        public GhostData PendingRematch { get; private set; }
+
+        public float RematchBattery { get; private set; }
+
         public bool IsPlayersFirstHunt { get; private set; }
 
         // Fixed when the hunt begins, so a hunt that runs past 04:00 keeps its night rules to the end.
@@ -33,8 +41,9 @@ namespace Hauntscope.Gameplay.Hunt
         // The lens revealed the ghost for the first time this hunt.
         public event Action Sighted;
 
-        public void Begin(Ghost ghost, GhostData data, bool isPlayersFirstHunt = false, bool isWitchingHour = false)
+        public void Begin(Ghost ghost, GhostData data, bool isPlayersFirstHunt = false, bool isWitchingHour = false, bool isRematch = false)
         {
+            IsRematch = isRematch;
             IsWitchingHour = isWitchingHour;
             GhostData = data;
             Elapsed = 0f;
@@ -87,6 +96,25 @@ namespace Hauntscope.Gameplay.Hunt
         {
             if (_result.Value != null)
                 IsHuntAgainRequested = true;
+        }
+
+        // The ghost that got away comes back; the card closes the same way HUNT AGAIN closes it.
+        public void RequestRematch(float battery)
+        {
+            var result = _result.Value;
+            if (result == null || result.Outcome != HuntOutcome.Escaped)
+                return;
+
+            PendingRematch = result.Ghost;
+            RematchBattery = battery;
+            IsHuntAgainRequested = true;
+        }
+
+        public GhostData TakeRematch()
+        {
+            var ghost = PendingRematch;
+            PendingRematch = null;
+            return ghost;
         }
 
         public void Reset()

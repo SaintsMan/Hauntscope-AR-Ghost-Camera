@@ -13,6 +13,9 @@ namespace Hauntscope.Gameplay.Hunt
     // Teaches the first hunt by watching it rather than scripting it: each hint stays up until the player has
     // actually done that thing, so nobody is rushed and nobody has to tap "next". The last two hints are the
     // vulnerable moment and the last-second surge; the lesson ends with the hunt.
+    // Four new agents in ten left the first hunt without ever seeing the ghost (1.0.7: 225 had it on the radar, 129 saw
+    // it), so the lesson does not wait for ever: a hint nobody can act on moves on, an unseen ghost comes to the agent
+    // with the lens already on, and it stays frozen until the beam has it.
     public sealed class TutorialFlow : IStartable, ITickable, IDisposable
     {
         private readonly HuntSession _session;
@@ -23,9 +26,15 @@ namespace Hauntscope.Gameplay.Hunt
         private readonly PlayerProgress _progress;
         private readonly PlayerProgressRepository _repository;
         private readonly TutorialConfig _config;
+        private readonly Toolbelt _toolbelt;
+        private readonly RemoteTuning _tuning;
         private readonly ObservableValue<TutorialStep> _step = new ObservableValue<TutorialStep>(TutorialStep.None);
 
         private Vector3 _walkStart;
+        private float _walkTimeout;
+        private float _ghostCallTime;
+        private float _walkTime;
+        private float _unseenTime;
 
         public TutorialFlow(
             HuntSession session,
@@ -35,8 +44,12 @@ namespace Hauntscope.Gameplay.Hunt
             HuntLaunchOptions options,
             PlayerProgress progress,
             PlayerProgressRepository repository,
-            TutorialConfig config)
+            TutorialConfig config,
+            Toolbelt toolbelt,
+            RemoteTuning tuning)
         {
+            _toolbelt = toolbelt;
+            _tuning = tuning;
             _session = session;
             _radar = radar;
             _camera = camera;
@@ -46,6 +59,8 @@ namespace Hauntscope.Gameplay.Hunt
             _repository = repository;
             _config = config;
         }
+
+        public event Action<TutorialRescue> Rescued;
 
         public IReadOnlyObservableValue<TutorialStep> Step => _step;
 
@@ -63,6 +78,8 @@ namespace Hauntscope.Gameplay.Hunt
             if (_progress.TutorialCompleted)
                 return;
 
+            _walkTimeout = _tuning.Float(RemoteKeys.TutorialWalkTimeout, _config.WalkTimeout, 0f, RemoteKeys.MaxSeconds);
+            _ghostCallTime = _tuning.Float(RemoteKeys.TutorialGhostCall, _config.GhostCallTime, 0f, RemoteKeys.MaxSeconds);
             _session.Ghost.Changed += OnGhostChanged;
             _session.Result.Changed += OnResultChanged;
             OnGhostChanged(_session.Ghost.Value);
@@ -76,10 +93,10 @@ namespace Hauntscope.Gameplay.Hunt
 
         void ITickable.Tick()
         {
-            Tick();
+            Tick(Time.deltaTime);
         }
 
-        public void Tick()
+        public void Tick(float deltaTime = 0f)
         {
             if (!IsRunning || _pause.IsPaused)
                 return;
@@ -93,6 +110,10 @@ namespace Hauntscope.Gameplay.Hunt
                 case TutorialStep.Walk when Walked() >= _config.WalkDistance:
                     _step.Value = TutorialStep.FollowEmf;
                     break;
+                case TutorialStep.Walk when IsOver(ref _walkTime, _walkTimeout, deltaTime):
+                    _step.Value = TutorialStep.FollowEmf;
+                    Rescued?.Invoke(TutorialRescue.WalkSkipped);
+                    break;
                 case TutorialStep.FollowEmf when _radar.Level.Value >= _config.EmfLevel:
                     _step.Value = TutorialStep.UseLens;
                     break;
@@ -103,7 +124,37 @@ namespace Hauntscope.Gameplay.Hunt
                 case TutorialStep.HoldBeam when ghost.IsSurging:
                     _step.Value = TutorialStep.Surge;
                     break;
+                case TutorialStep.HoldBeam when !_toolbelt.Beam.IsLocked.Value:
+                    ghost.Stagger(_config.HoldBeamStagger);
+                    break;
             }
+
+            if (_step.Value <= TutorialStep.UseLens && IsOver(ref _unseenTime, _ghostCallTime, deltaTime))
+                CallGhost(ghost);
+        }
+
+        // Zero turns a rescue off; otherwise the time counts up to the limit and starts over, so a player who looks
+        // away from a called ghost is helped again.
+        private static bool IsOver(ref float elapsed, float limit, float deltaTime)
+        {
+            if (limit <= 0f)
+                return false;
+
+            elapsed += deltaTime;
+            if (elapsed < limit)
+                return false;
+
+            elapsed = 0f;
+            return true;
+        }
+
+        private void CallGhost(Ghost ghost)
+        {
+            ghost.AppearBeforeCamera(_config.GhostCallDistance);
+            ghost.Stagger(_config.HoldBeamStagger);
+            _toolbelt.OpenLens();
+            _step.Value = TutorialStep.UseLens;
+            Rescued?.Invoke(TutorialRescue.GhostCalled);
         }
 
         private void OnGhostChanged(Ghost ghost)
@@ -112,6 +163,8 @@ namespace Hauntscope.Gameplay.Hunt
                 return;
 
             _walkStart = _camera.Position;
+            _walkTime = 0f;
+            _unseenTime = 0f;
             _step.Value = FirstStep;
         }
 

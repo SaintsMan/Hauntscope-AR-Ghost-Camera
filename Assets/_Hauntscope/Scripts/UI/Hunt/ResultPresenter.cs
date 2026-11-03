@@ -3,6 +3,7 @@ using System.Threading;
 using Cysharp.Threading.Tasks;
 using Hauntscope.Core.Services;
 using Hauntscope.Gameplay.Ads;
+using Hauntscope.Gameplay.Engagement;
 using Hauntscope.Gameplay.Feedback;
 using Hauntscope.Gameplay.Hunt;
 using Hauntscope.Gameplay.Photo;
@@ -50,6 +51,8 @@ namespace Hauntscope.UI.Hunt
         private readonly PhotoSharing _sharing;
         private readonly NightShift _shift;
         private readonly HuntLoot _loot;
+        private readonly SecondChance _secondChance;
+        private readonly LoginCalendar _calendar;
 
         private Texture2D _photo;
         private PhotoShot _shownPhoto;
@@ -69,8 +72,12 @@ namespace Hauntscope.UI.Hunt
             PhotoViewer viewer,
             PhotoSharing sharing,
             NightShift shift,
-            HuntLoot loot)
+            HuntLoot loot,
+            SecondChance secondChance,
+            LoginCalendar calendar)
         {
+            _secondChance = secondChance;
+            _calendar = calendar;
             _loot = loot;
             _shift = shift;
             _textures = textures;
@@ -94,9 +101,10 @@ namespace Hauntscope.UI.Hunt
             _view.HuntAgainClicked += OnHuntAgainClicked;
             _view.MenuClicked += OnMenuClicked;
             _view.DoubleClicked += OnDoubleClicked;
+            _view.SecondChanceClicked += OnSecondChanceClicked;
             _view.PhotoClicked += OnPhotoClicked;
             _view.ShareClicked += OnShareClicked;
-            _ads.AvailabilityChanged += RenderDouble;
+            _ads.AvailabilityChanged += RenderAds;
             _shift.Phase.Changed += OnShiftPhaseChanged;
             Render(_session.Result.Value);
         }
@@ -108,9 +116,10 @@ namespace Hauntscope.UI.Hunt
             _view.HuntAgainClicked -= OnHuntAgainClicked;
             _view.MenuClicked -= OnMenuClicked;
             _view.DoubleClicked -= OnDoubleClicked;
+            _view.SecondChanceClicked -= OnSecondChanceClicked;
             _view.PhotoClicked -= OnPhotoClicked;
             _view.ShareClicked -= OnShareClicked;
-            _ads.AvailabilityChanged -= RenderDouble;
+            _ads.AvailabilityChanged -= RenderAds;
             _shift.Phase.Changed -= OnShiftPhaseChanged;
             PhotoTextures.Release(ref _photo);
             _lifetime.Cancel();
@@ -231,15 +240,34 @@ namespace Hauntscope.UI.Hunt
 
         private async UniTaskVoid DoubleAsync(System.Threading.CancellationToken cancellationToken)
         {
-            RenderDouble();
+            RenderAds();
             if (await _doubler.DoubleAsync(cancellationToken))
                 _ui.PlayReward();
-            RenderDouble();
+            RenderAds();
         }
 
-        private void RenderDouble()
+        private void OnSecondChanceClicked()
+        {
+            if (_isLeaving)
+                return;
+
+            _ui.PlayClick();
+            RetryAsync(_lifetime.Token).Forget();
+        }
+
+        private async UniTaskVoid RetryAsync(System.Threading.CancellationToken cancellationToken)
+        {
+            var retry = _secondChance.RetryAsync(cancellationToken);
+            RenderAds();
+            await retry;
+            RenderAds();
+        }
+
+        private void RenderAds()
         {
             _view.SetDouble(_doubler.IsOffered, _doubler.CanDouble);
+            _view.SetSecondChance(_secondChance.IsOffered);
+            _secondChance.ReportOffered();
         }
 
         private string FormatReward(int amount)
@@ -299,10 +327,21 @@ namespace Hauntscope.UI.Hunt
             _view.SetGhostName(_localization.Get(LocalizationTable.Ghosts, result.Ghost.NameKey));
             _view.SetReward(result.Reward, _formatReward);
             _view.SetBreakdown(captured ? Breakdown(result) : string.Empty);
-            RenderDouble();
+            _view.SetTime(captured ? ThisCatchLeadsTo(result) : TimeLine(result));
+            RenderAds();
+        }
 
+        private string TimeLine(HuntResult result)
+        {
             var seconds = Mathf.FloorToInt(result.Duration);
-            _view.SetTime(_localization.Get(LocalizationTable.Ui, TimeKey, seconds / SecondsPerMinute, seconds % SecondsPerMinute));
+            return _localization.Get(LocalizationTable.Ui, TimeKey, seconds / SecondsPerMinute, seconds % SecondsPerMinute);
+        }
+
+        // The best moment of the session is the one to say what comes tomorrow.
+        private string ThisCatchLeadsTo(HuntResult result)
+        {
+            var tomorrow = RewardLine.Tomorrow(_calendar, _localization);
+            return tomorrow.Length > 0 ? tomorrow : TimeLine(result);
         }
     }
 }

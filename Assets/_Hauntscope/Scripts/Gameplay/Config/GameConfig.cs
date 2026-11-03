@@ -48,6 +48,8 @@ namespace Hauntscope.Gameplay.Config
         [SerializeField] private OnboardingConfig _onboarding = new OnboardingConfig();
         [SerializeField] private HalloweenConfig _halloween = new HalloweenConfig();
         [SerializeField] private PromoConfig _promo = new PromoConfig();
+        [SerializeField] private CrossPromoConfig _crossPromo = new CrossPromoConfig();
+        [SerializeField] private SecondChanceConfig _secondChance = new SecondChanceConfig();
 
         public int TargetFrameRate => _targetFrameRate;
 
@@ -134,5 +136,9 @@ namespace Hauntscope.Gameplay.Config
         public HalloweenConfig Halloween => _halloween;
 
         public PromoConfig Promo => _promo;
+
+        public CrossPromoConfig CrossPromo => _crossPromo;
+
+        public SecondChanceConfig SecondChance => _secondChance;
     }
 }

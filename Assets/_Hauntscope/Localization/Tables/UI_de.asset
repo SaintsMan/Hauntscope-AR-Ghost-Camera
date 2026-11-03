@@ -729,7 +729,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 448606265278464
-    m_Localized: "Verf\xFCgbar nach {0} Jagden"
+    m_Localized: Nach {0} Jagden
     m_Metadata:
       m_Items: []
   - m_Id: 448606265278465
@@ -982,11 +982,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 462155528142849
-    m_Localized: Bild {0} von {1}
+    m_Localized: Belohnung {0} von {1}
     m_Metadata:
       m_Items: []
   - m_Id: 462155528142850
-    m_Localized: "Ein verpasster Tag spult das Band nie zur\xFCck"
+    m_Localized: Ein verpasster Tag kostet dich keinen Fortschritt
     m_Metadata:
       m_Items: []
   - m_Id: 462155528142851
@@ -1194,7 +1194,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 698086231244802
-    m_Localized: "\xD6ffnet nach deinem ersten Fang"
+    m_Localized: Nach deinem ersten Fang
     m_Metadata:
       m_Items: []
   - m_Id: 698086231244803
@@ -1325,7 +1325,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 750341777129491
-    m_Localized: "\xD6ffnet nach deinem ersten Fang"
+    m_Localized: Nach deinem ersten Fang
     m_Metadata:
       m_Items: []
   - m_Id: 750341777129492
@@ -1340,7 +1340,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 750341777129494
-    m_Localized: "\xD6ffnet nach {0} F\xE4ngen"
+    m_Localized: "Nach {0} F\xE4ngen"
     m_Metadata:
       m_Items: []
   - m_Id: 750341777129495
@@ -1355,7 +1355,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 750341777129497
-    m_Localized: "\xD6ffnet nach {0} F\xE4ngen"
+    m_Localized: "Nach {0} F\xE4ngen"
     m_Metadata:
       m_Items: []
   - m_Id: 750341777129498
@@ -1370,7 +1370,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 750341777129500
-    m_Localized: "\xD6ffnet nach deiner ersten freigegebenen Akte"
+    m_Localized: Nach deiner ersten freigegebenen Akte
     m_Metadata:
       m_Items: []
   - m_Id: 750341777129501
@@ -1385,7 +1385,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 750341777129503
-    m_Localized: "\xD6ffnet nach deiner ersten Nachtschicht"
+    m_Localized: Nach deiner ersten Nachtschicht
     m_Metadata:
       m_Items: []
   - m_Id: 750341777129504
@@ -1402,7 +1402,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 750341777129506
-    m_Localized: "\xD6ffnet nach {0} F\xE4ngen"
+    m_Localized: "Nach {0} F\xE4ngen"
     m_Metadata:
       m_Items: []
   - m_Id: 750341777129507
@@ -1417,7 +1417,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 750341785518080
-    m_Localized: "\xD6ffnet, wenn du {0} verschiedene Geister gefangen hast"
+    m_Localized: Fang {0} verschiedene Geister
     m_Metadata:
       m_Items: []
   - m_Id: 750341785518081
@@ -1437,7 +1437,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4815341386858497
-    m_Localized: "\u2014"
+    m_Localized: "\u2026"
     m_Metadata:
       m_Items: []
   - m_Id: 4815341386858498
@@ -1865,6 +1865,40 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 9891231659188234
     m_Localized: Dieses Geschenk hast du schon.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13045038555586560
+    m_Localized: 'MORGEN: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13045038689804288
+    m_Localized: "ZUR\xDCCKHOLEN"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13045038689804289
+    m_Localized: "Google Play antwortet nicht. Pr\xFCfe deine Verbindung und versuche
+      es noch einmal."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13045038689804290
+    m_Localized: Die Zahlung hat nicht geklappt. Bitte versuche es noch einmal.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13045038689804291
+    m_Localized: "Die Zahlung steht noch aus. Dein Kauf kommt, sobald sie best\xE4tigt
+      ist."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13821888286416896
+    m_Localized: Teste unser Potter-Quiz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13821888357720064
+    m_Localized: Teste unser Hawkins-Quiz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13821888357720065
+    m_Localized: INSTALLIEREN
     m_Metadata:
       m_Items: []
   references:

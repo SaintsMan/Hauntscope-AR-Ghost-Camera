@@ -28,6 +28,7 @@ namespace Hauntscope.Gameplay.Analytics
         {
             _session.Ghost.Changed += OnGhostChanged;
             _tutorial.Step.Changed += OnTutorialStepChanged;
+            _tutorial.Rescued += OnTutorialRescued;
             _funnel.Step(OnboardingFunnel.ScanStart);
         }
 
@@ -35,6 +36,12 @@ namespace Hauntscope.Gameplay.Analytics
         {
             _session.Ghost.Changed -= OnGhostChanged;
             _tutorial.Step.Changed -= OnTutorialStepChanged;
+            _tutorial.Rescued -= OnTutorialRescued;
+        }
+
+        private void OnTutorialRescued(TutorialRescue rescue)
+        {
+            _analytics.Log(AnalyticsNames.TutorialRescue, AnalyticsParameter.Of(AnalyticsNames.Step, AnalyticsNames.Of(rescue)));
         }
 
         private void OnGhostChanged(Ghost ghost)

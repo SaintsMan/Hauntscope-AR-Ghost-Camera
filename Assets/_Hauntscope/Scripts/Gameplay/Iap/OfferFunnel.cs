@@ -5,7 +5,7 @@ using Hauntscope.Gameplay.Store;
 namespace Hauntscope.Gameplay.Iap
 {
     // Which paid offer, if any, the menu shows on the way back from a hunt (GDD 5.37). Each one answers a moment the
-    // player has just lived through: the rookie kit after a ghost got away (or a few hunts in), the full version on
+    // player has just lived through: the rookie kit after a ghost got away or was caught (or a few hunts in), the full version on
     // the third catch and right after an ad break, the field kit after the battery died with no spare left. Never on a cold start, at most one.
     public sealed class OfferFunnel
     {
@@ -61,7 +61,7 @@ namespace Hauntscope.Gameplay.Iap
                 return _premium.Product;
             }
 
-            if (_starter.ShouldAnnounce(escaped))
+            if (_starter.ShouldAnnounce(escaped, captured))
             {
                 _starter.Refresh();
                 _starter.MarkAnnounced();

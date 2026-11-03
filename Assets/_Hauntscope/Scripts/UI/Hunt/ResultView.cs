@@ -30,6 +30,7 @@ namespace Hauntscope.UI.Hunt
         [SerializeField] private TMP_Text _badgeLabel;
         [SerializeField] private Button _doubleButton;
         [SerializeField] private CanvasGroup _doubleGroup;
+        [SerializeField] private Button _secondChanceButton;
         [SerializeField, Range(0f, 1f)] private float _disabledAlpha = 0.4f;
         [SerializeField] private GameObject _reward;
         [SerializeField] private RectTransform _rewardIcon;
@@ -51,6 +52,8 @@ namespace Hauntscope.UI.Hunt
         public event Action MenuClicked;
 
         public event Action DoubleClicked;
+
+        public event Action SecondChanceClicked;
 
         public event Action PhotoClicked;
 
@@ -135,6 +138,13 @@ namespace Hauntscope.UI.Hunt
             _doubleGroup.alpha = ready ? 1f : _disabledAlpha;
         }
 
+        // Takes the place of the time line: a ghost that got away has nothing to report there anyway.
+        public void SetSecondChance(bool visible)
+        {
+            _secondChanceButton.gameObject.SetActive(visible);
+            _timeLabel.gameObject.SetActive(!visible);
+        }
+
         // HUNT AGAIN, or NEXT between the rounds of a night shift.
         public void SetHuntAgainLabel(string text)
         {
@@ -168,6 +178,7 @@ namespace Hauntscope.UI.Hunt
             _huntAgainButton.onClick.AddListener(OnHuntAgainClicked);
             _menuButton.onClick.AddListener(OnMenuClicked);
             _doubleButton.onClick.AddListener(OnDoubleClicked);
+            _secondChanceButton.onClick.AddListener(OnSecondChanceClicked);
             _photoButton.onClick.AddListener(OnPhotoClicked);
             _shareButton.onClick.AddListener(OnShareClicked);
         }
@@ -193,6 +204,7 @@ namespace Hauntscope.UI.Hunt
             _huntAgainButton.onClick.RemoveListener(OnHuntAgainClicked);
             _menuButton.onClick.RemoveListener(OnMenuClicked);
             _doubleButton.onClick.RemoveListener(OnDoubleClicked);
+            _secondChanceButton.onClick.RemoveListener(OnSecondChanceClicked);
         }
 
         private void OnHuntAgainClicked()
@@ -208,6 +220,11 @@ namespace Hauntscope.UI.Hunt
         private void OnDoubleClicked()
         {
             DoubleClicked?.Invoke();
+        }
+
+        private void OnSecondChanceClicked()
+        {
+            SecondChanceClicked?.Invoke();
         }
 
         private void ShowReward(int amount)
@@ -233,6 +250,7 @@ namespace Hauntscope.UI.Hunt
             _badgeLabel = Find<TMP_Text>("Card/NewEntry/Label");
             _doubleButton = Find<Button>("Card/DoubleButton");
             _doubleGroup = Find<CanvasGroup>("Card/DoubleButton");
+            _secondChanceButton = Find<Button>("Card/SecondChanceButton");
             _huntAgainButton = Find<Button>("Card/HuntAgainButton");
             _huntAgainLabel = Find<TMP_Text>("Card/HuntAgainButton/Label");
             _menuButton = Find<Button>("Card/MenuButton");

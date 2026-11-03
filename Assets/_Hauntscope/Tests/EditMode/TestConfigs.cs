@@ -5,6 +5,7 @@ using Hauntscope.Gameplay.Hunt;
 using Hauntscope.Gameplay.Progress;
 using Hauntscope.Gameplay.Store;
 using Hauntscope.Gameplay.Tools;
+using Hauntscope.Tests.EditMode.Fakes;
 
 namespace Hauntscope.Tests.EditMode
 {
@@ -113,6 +114,13 @@ namespace Hauntscope.Tests.EditMode
             EvpRecorderConfig config = null)
         {
             return new EvpRecorder(session, camera, battery ?? new Battery(Tools()), config ?? Evp(), progress ?? new PlayerProgress());
+        }
+
+        public static Toolbelt Toolbelt(HuntSession session, ICameraPose camera)
+        {
+            var tools = Tools();
+            return new Toolbelt(new GhostLens(session, camera, tools, new HuntModifiers()), Beam(session, camera, tools, new HuntModifiers()),
+                SpiritBoxTool(session, camera, tools, new FakeRandom()), Views(), EvpTool(session, camera));
         }
 
         public static ViewSelector Views(params IViewMode[] modes)

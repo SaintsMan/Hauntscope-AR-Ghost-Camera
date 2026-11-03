@@ -57,6 +57,9 @@ namespace Hauntscope.Gameplay.Engagement
 
         public LoginReward TodayReward => Length > 0 ? _config.Days[TodayIndex] : null;
 
+        // The frame after today's: what the agent has to come back for tomorrow.
+        public LoginReward TomorrowReward => Length > 0 ? _config.Days[(TodayIndex + 1) % Length] : null;
+
         public int AdMultiplier => _config.AdMultiplier;
 
         // The ad doubles ectoplasm only, so a day of gear alone offers no ad.

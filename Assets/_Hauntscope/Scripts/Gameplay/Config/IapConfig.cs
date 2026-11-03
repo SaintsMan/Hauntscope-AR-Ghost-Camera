@@ -17,6 +17,7 @@ namespace Hauntscope.Gameplay.Config
         [SerializeField, Min(0)] private int _starterOfferAfterHunts = 2;
         [SerializeField, Min(1f)] private float _starterOfferHours = 48f;
         [SerializeField, Min(0)] private int _starterOfferFallbackHunts = 2;
+        [SerializeField] private bool _starterOfferOnCatch = true;
         [SerializeField] private SupplyBundleData _kitOffer;
         [SerializeField, Min(1)] private int _kitOfferEveryDays = 2;
         [SerializeField, Min(0)] private int _premiumOfferAfterHunts = 6;
@@ -62,6 +63,9 @@ namespace Hauntscope.Gameplay.Config
         public float StarterOfferHours => _starterOfferHours;
         // A player who catches every ghost still hears about the kit this many hunts later.
         public int StarterOfferFallbackHunts => _starterOfferFallbackHunts;
+
+        // A catch from the qualifying hunt on is a moment for the kit too, not only a ghost that got away.
+        public bool StarterOfferOnCatch => _starterOfferOnCatch;
         // Pitched after a ghost escaped while no spare battery was left.
         public SupplyBundleData KitOffer => _kitOffer;
         public int KitOfferEveryDays => _kitOfferEveryDays;

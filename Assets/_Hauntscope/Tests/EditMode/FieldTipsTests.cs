@@ -287,7 +287,7 @@ namespace Hauntscope.Tests.EditMode
             var radar = new EmfRadar(_ghost.Camera, new FakeRandom(), new EmfConfig(5, 0.6f, 0f, 0.2f, 1.2f, 0.1f, 1f, 1.3f, 4));
             var pause = new HuntPause(new FakeTrackingStatus(), new FakeApplicationLifecycle(), new TrackingConfig(0.5f), new FakeAdsService());
             _tutorial = new TutorialFlow(_session, radar, _ghost.Camera, pause, new HuntLaunchOptions(), _progress, _repository,
-                new TutorialConfig(1f, 3, 0.5f, 3f));
+                new TutorialConfig(1f, 3, 0.5f, 3f), TestConfigs.Toolbelt(_session, _ghost.Camera), new RemoteTuning(new FakeRemoteValues()));
             _tutorial.Start();
             var context = new FieldTipContext(_session, _beam, radar, _camera, _shift.Shift, _progress, _ghost.Camera, config);
             var rules = new IFieldTipRule[]

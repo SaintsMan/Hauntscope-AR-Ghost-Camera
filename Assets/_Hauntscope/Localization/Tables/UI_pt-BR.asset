@@ -730,7 +730,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 448606265278464
-    m_Localized: "Libera ap\xF3s {0} ca\xE7adas"
+    m_Localized: "Ap\xF3s {0} ca\xE7adas"
     m_Metadata:
       m_Items: []
   - m_Id: 448606265278465
@@ -984,11 +984,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 462155528142849
-    m_Localized: Quadro {0} de {1}
+    m_Localized: Recompensa {0} de {1}
     m_Metadata:
       m_Items: []
   - m_Id: 462155528142850
-    m_Localized: Um dia perdido nunca rebobina a fita
+    m_Localized: "Se faltar um dia, voc\xEA n\xE3o perde o progresso"
     m_Metadata:
       m_Items: []
   - m_Id: 462155528142851
@@ -1194,7 +1194,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 698086231244802
-    m_Localized: "Abre ap\xF3s sua primeira captura"
+    m_Localized: "Ap\xF3s sua primeira captura"
     m_Metadata:
       m_Items: []
   - m_Id: 698086231244803
@@ -1324,7 +1324,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 750341777129491
-    m_Localized: "Abre ap\xF3s sua primeira captura"
+    m_Localized: "Ap\xF3s sua primeira captura"
     m_Metadata:
       m_Items: []
   - m_Id: 750341777129492
@@ -1339,7 +1339,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 750341777129494
-    m_Localized: "Abre ap\xF3s {0} capturas"
+    m_Localized: "Ap\xF3s {0} capturas"
     m_Metadata:
       m_Items: []
   - m_Id: 750341777129495
@@ -1354,7 +1354,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 750341777129497
-    m_Localized: "Abre ap\xF3s {0} capturas"
+    m_Localized: "Ap\xF3s {0} capturas"
     m_Metadata:
       m_Items: []
   - m_Id: 750341777129498
@@ -1369,7 +1369,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 750341777129500
-    m_Localized: "Abre ap\xF3s seu primeiro arquivo desclassificado"
+    m_Localized: "Ap\xF3s seu primeiro arquivo desclassificado"
     m_Metadata:
       m_Items: []
   - m_Id: 750341777129501
@@ -1384,7 +1384,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 750341777129503
-    m_Localized: "Abre ap\xF3s seu primeiro turno da noite"
+    m_Localized: "Ap\xF3s seu primeiro turno da noite"
     m_Metadata:
       m_Items: []
   - m_Id: 750341777129504
@@ -1398,7 +1398,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 750341777129506
-    m_Localized: "Abre ap\xF3s {0} capturas"
+    m_Localized: "Ap\xF3s {0} capturas"
     m_Metadata:
       m_Items: []
   - m_Id: 750341777129507
@@ -1412,7 +1412,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 750341785518080
-    m_Localized: "Abre quando voc\xEA capturar {0} fantasmas diferentes"
+    m_Localized: Capture {0} fantasmas diferentes
     m_Metadata:
       m_Items: []
   - m_Id: 750341785518081
@@ -1431,7 +1431,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4815341386858497
-    m_Localized: "\u2014"
+    m_Localized: "\u2026"
     m_Metadata:
       m_Items: []
   - m_Id: 4815341386858498
@@ -1781,7 +1781,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 9891231654993920
-    m_Localized: CODIGO PROMO
+    m_Localized: "C\xD3DIGO PROMO"
     m_Metadata:
       m_Items: []
   - m_Id: 9891231654993921
@@ -1862,6 +1862,39 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 9891231659188234
     m_Localized: "Este presente j\xE1 est\xE1 no seu kit."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13045038555586560
+    m_Localized: "AMANH\xC3: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13045038689804288
+    m_Localized: TRAZER DE VOLTA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13045038689804289
+    m_Localized: "O Google Play n\xE3o est\xE1 respondendo. Verifique sua conex\xE3o
+      e tente de novo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13045038689804290
+    m_Localized: "O pagamento n\xE3o foi conclu\xEDdo. Tente de novo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13045038689804291
+    m_Localized: "O pagamento est\xE1 pendente. Sua compra chega assim que for confirmada."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13821888286416896
+    m_Localized: Jogue nosso Potter Quiz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13821888357720064
+    m_Localized: Jogue nosso Hawkins Quiz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13821888357720065
+    m_Localized: INSTALAR
     m_Metadata:
       m_Items: []
   references:

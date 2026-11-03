@@ -5,6 +5,7 @@ using Hauntscope.Core.Services;
 using Hauntscope.Gameplay.Engagement;
 using Hauntscope.Gameplay.Feedback;
 using Hauntscope.Gameplay.Onboarding;
+using Hauntscope.UI.Common;
 using VContainer.Unity;
 
 namespace Hauntscope.UI.Menu
@@ -16,7 +17,6 @@ namespace Hauntscope.UI.Menu
         private const string DayKey = "ration.day";
         private const string SubtitleKey = "ration.subtitle";
         private const string HintKey = "ration.hint";
-        private const string TomorrowKey = "ration.tomorrow";
         private const string ClaimKey = "ration.claim";
         private const string DoneKey = "ration.done";
         private const string DoubleKey = "ration.double";
@@ -161,7 +161,7 @@ namespace Hauntscope.UI.Menu
                     : i == today ? RationCellState.Today : RationCellState.Future);
             }
 
-            _view.SetText(Ui(SubtitleKey, today + 1, _calendar.Length), Ui(claimed ? TomorrowKey : HintKey));
+            _view.SetText(Ui(SubtitleKey, today + 1, _calendar.Length), claimed ? RewardLine.Tomorrow(_calendar, _localization) : Ui(HintKey));
             _view.SetClaim(Ui(claimed ? DoneKey : ClaimKey));
             _view.SetDouble(_calendar.IsDoubleOffered, _calendar.CanDouble, Ui(DoubleKey, _calendar.AdMultiplier));
         }

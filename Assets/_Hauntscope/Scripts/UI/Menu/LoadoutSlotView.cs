@@ -17,6 +17,7 @@ namespace Hauntscope.UI.Menu
         [SerializeField] private TMP_Text _countLabel;
         [SerializeField] private GameObject _plus;
         [SerializeField] private Color _offColor = new Color(0.49f, 0.55f, 0.6f, 0.55f);
+        [SerializeField] private Color _countColor = new Color(0.9f, 0.93f, 0.95f, 1f);
         [SerializeField, Range(0f, 1f)] private float _emptyAlpha = 0.25f;
         [SerializeField, Range(0f, 1f)] private float _armedFillAlpha = 0.18f;
 
@@ -40,7 +41,7 @@ namespace Hauntscope.UI.Menu
             if (empty)
                 iconColor.a = _emptyAlpha;
             _icon.color = iconColor;
-            _countLabel.color = armed ? _accent : _offColor;
+            _countLabel.color = armed ? _countColor : _offColor;
             _border.color = armed ? _accent : _offColor;
             var fill = _accent;
             fill.a = armed ? _armedFillAlpha : 0f;

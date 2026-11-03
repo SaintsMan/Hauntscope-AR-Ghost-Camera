@@ -345,7 +345,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 170, y: 110}
+  m_SizeDelta: {x: 170, y: 132}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &4024660224311977626
 MonoBehaviour:
@@ -363,7 +363,7 @@ MonoBehaviour:
   m_MinWidth: -1
   m_MinHeight: -1
   m_PreferredWidth: 170
-  m_PreferredHeight: 110
+  m_PreferredHeight: 132
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
@@ -487,6 +487,7 @@ MonoBehaviour:
   _countLabel: {fileID: 6769282875117841911}
   _plus: {fileID: 2883246714776545809}
   _offColor: {r: 0.49019608, g: 0.54509807, b: 0.6, a: 0.55}
+  _countColor: {r: 0.9, g: 0.93, b: 0.95, a: 1}
   _emptyAlpha: 0.25
   _armedFillAlpha: 0.18
 --- !u!1 &7735581526323696958

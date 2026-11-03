@@ -70,6 +70,7 @@ namespace Hauntscope.Bootstrap
             builder.Register<HuntLoot>(Lifetime.Singleton);
             builder.RegisterEntryPoint<HuntReportBuilder>().AsSelf();
             builder.Register<RewardDoubler>(Lifetime.Singleton);
+            builder.Register<SecondChance>(Lifetime.Singleton);
             builder.Register<PickupFactory>(Lifetime.Singleton).As<IPickupFactory>();
             builder.Register<PickupSpotSelector>(Lifetime.Singleton);
             builder.Register<PickupField>(Lifetime.Singleton);
@@ -137,6 +138,8 @@ namespace Hauntscope.Bootstrap
             builder.RegisterEntryPoint<EmergencyChargePresenter>();
             builder.RegisterComponentInHierarchy<ResultView>();
             builder.RegisterEntryPoint<ResultPresenter>();
+            builder.RegisterComponentInHierarchy<CrossPromoView>();
+            builder.RegisterEntryPoint<CrossPromoPresenter>();
             builder.RegisterComponentInHierarchy<ShiftSummaryView>();
             builder.RegisterEntryPoint<ShiftSummaryPresenter>();
             builder.RegisterComponentInHierarchy<ShiftBreakView>();

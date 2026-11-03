@@ -1,299 +1,487 @@
 {
   "parameters": {
     "interstitial_enabled": {
-      "defaultValue": { "value": "true" },
+      "defaultValue": {
+        "value": "true"
+      },
       "description": "Interstitial between hunts at all (false = only voluntary rewarded ads).",
       "valueType": "BOOLEAN"
     },
     "interstitial_min_sessions": {
-      "defaultValue": { "value": "3" },
+      "defaultValue": {
+        "value": "3"
+      },
       "description": "First interstitial only after this many hunts in total (0-1000).",
       "valueType": "NUMBER"
     },
     "interstitial_every_hunts": {
-      "defaultValue": { "value": "3" },
+      "defaultValue": {
+        "value": "3"
+      },
       "description": "Hunts between two interstitials (1-1000).",
       "valueType": "NUMBER"
     },
     "interstitial_min_interval_s": {
-      "defaultValue": { "value": "150" },
+      "defaultValue": {
+        "value": "150"
+      },
       "description": "Seconds since any ad, rewarded too, before an interstitial (0-86400).",
       "valueType": "NUMBER"
     },
     "offers_enabled": {
-      "defaultValue": { "value": "true" },
+      "defaultValue": {
+        "value": "true"
+      },
       "description": "The menu pitches paid offers after hunts (false = the store still sells, no popups).",
       "valueType": "BOOLEAN"
     },
     "starter_offer_after_hunts": {
-      "defaultValue": { "value": "2" },
+      "defaultValue": {
+        "value": "2"
+      },
       "description": "Rookie kit (starter_pack) offered from this many hunts (0-1000).",
       "valueType": "NUMBER"
     },
     "premium_offer_after_hunts": {
-      "defaultValue": { "value": "6" },
+      "defaultValue": {
+        "value": "6"
+      },
       "description": "Full version offered after an ad break from this many hunts (0-1000).",
       "valueType": "NUMBER"
     },
     "premium_offer_every_days": {
-      "defaultValue": { "value": "3" },
+      "defaultValue": {
+        "value": "3"
+      },
       "description": "Days between two full-version offers (1-365).",
       "valueType": "NUMBER"
     },
     "premium_offer_at_captures": {
-      "defaultValue": { "value": "3" },
+      "defaultValue": {
+        "value": "3"
+      },
       "description": "The catch that brings the full-version offer right after the hunt (0 = only after ad breaks, max 1000). Build 1.0.7+.",
       "valueType": "NUMBER"
     },
     "kit_offer_every_days": {
-      "defaultValue": { "value": "2" },
+      "defaultValue": {
+        "value": "2"
+      },
       "description": "Days between two field-kit offers (1-365).",
       "valueType": "NUMBER"
     },
     "witching_hour_start": {
-      "defaultValue": { "value": "23" },
+      "defaultValue": {
+        "value": "23"
+      },
       "description": "Local hour the witching hour starts (0-23). In-game texts say 23:00.",
       "valueType": "NUMBER"
     },
     "witching_hour_end": {
-      "defaultValue": { "value": "4" },
+      "defaultValue": {
+        "value": "4"
+      },
       "description": "Local hour the witching hour ends (0-23).",
       "valueType": "NUMBER"
     },
     "min_version_code": {
-      "defaultValue": { "value": "0" },
+      "defaultValue": {
+        "value": "0"
+      },
       "description": "Builds with a lower versionCode see the 'update' card in the menu (0 = nobody).",
       "valueType": "NUMBER"
     },
     "season_event": {
-      "defaultValue": { "value": "halloween" },
+      "defaultValue": {
+        "value": "halloween"
+      },
       "description": "Seasonal event in force (halloween): the jack-o-lantern ghost, the candy in the room and the skin shelf run while it says halloween (and until halloween_end). Empty = no event.",
       "valueType": "STRING"
     },
     "progressive_ui": {
-      "defaultValue": { "value": "true" },
+      "defaultValue": {
+        "value": "true"
+      },
       "description": "The menu opens up as the agent plays (false = the whole menu from the first launch). Old saves always see everything.",
       "valueType": "BOOLEAN"
     },
     "unlock_ectoplasm_hunts": {
-      "defaultValue": { "value": "1" },
+      "defaultValue": {
+        "value": "1"
+      },
       "description": "Hunts before the ectoplasm balance shows (0-1000).",
       "valueType": "NUMBER"
     },
     "unlock_ration_hunts": {
-      "defaultValue": { "value": "1" },
+      "defaultValue": {
+        "value": "1"
+      },
       "description": "Hunts before the daily ration icon and its card (0-1000).",
       "valueType": "NUMBER"
     },
     "unlock_contracts_hunts": {
-      "defaultValue": { "value": "1" },
+      "defaultValue": {
+        "value": "1"
+      },
       "description": "Hunts before CONTRACTS (0-1000).",
       "valueType": "NUMBER"
     },
     "unlock_shop_hunts": {
-      "defaultValue": { "value": "2" },
+      "defaultValue": {
+        "value": "2"
+      },
       "description": "Hunts before the SHOP and the loadout row (0-1000).",
       "valueType": "NUMBER"
     },
     "unlock_bestiary_captures": {
-      "defaultValue": { "value": "1" },
+      "defaultValue": {
+        "value": "1"
+      },
       "description": "Catches before the BESTIARY (0-1000).",
       "valueType": "NUMBER"
     },
     "unlock_archive_captures": {
-      "defaultValue": { "value": "1" },
+      "defaultValue": {
+        "value": "1"
+      },
       "description": "Catches before the tape ARCHIVE (0-1000).",
       "valueType": "NUMBER"
     },
     "notify_prompt_after_hunts": {
-      "defaultValue": { "value": "3" },
+      "defaultValue": {
+        "value": "3"
+      },
       "description": "Hunts before the notifications card and the Settings switch for an agent with no catch yet (0-1000). 1.0.7+: 3 (was 1).",
       "valueType": "NUMBER"
     },
     "notify_prompt_after_captures": {
-      "defaultValue": { "value": "1" },
+      "defaultValue": {
+        "value": "1"
+      },
       "description": "Catches that open the notifications card and the Settings switch (0 = hunts only, max 1000). Build 1.0.7+.",
       "valueType": "NUMBER"
     },
     "briefing_starts_hunt": {
-      "defaultValue": { "value": "true" },
+      "defaultValue": {
+        "value": "true"
+      },
       "description": "The last page of the first briefing starts the first hunt (false = it just closes).",
       "valueType": "BOOLEAN"
     },
     "first_hunt_virtual": {
-      "defaultValue": { "value": "true" },
+      "defaultValue": {
+        "value": "true"
+      },
       "description": "The very first hunt goes to the Virtual Room, no camera dialog (true = skip the camera for hunt 1).",
       "valueType": "BOOLEAN"
     },
     "ab_1": {
-      "defaultValue": { "value": "" },
+      "defaultValue": {
+        "value": ""
+      },
       "description": "A/B slot 1: \"<test id>:<variant>\", set by the studio console; mirrored to the GA4 user property ab_1.",
       "valueType": "STRING"
     },
     "ab_2": {
-      "defaultValue": { "value": "" },
+      "defaultValue": {
+        "value": ""
+      },
       "description": "A/B slot 2: \"<test id>:<variant>\", set by the studio console; mirrored to the GA4 user property ab_2.",
       "valueType": "STRING"
     },
     "ab_3": {
-      "defaultValue": { "value": "" },
+      "defaultValue": {
+        "value": ""
+      },
       "description": "A/B slot 3: \"<test id>:<variant>\", set by the studio console; mirrored to the GA4 user property ab_3.",
       "valueType": "STRING"
     },
     "halloween_jack_percent": {
-      "defaultValue": { "value": "35" },
+      "defaultValue": {
+        "value": "35"
+      },
       "description": "Chance, in percent, that a hunt (after the two taught ones) is against the Jack-o-Lantern while the Halloween event runs (0-100).",
       "valueType": "NUMBER"
     },
     "halloween_candy_per_hunt": {
-      "defaultValue": { "value": "" },
+      "defaultValue": {
+        "value": ""
+      },
       "description": "How many candies lie around a hunt (0-10). Empty = the game default (3-5 at random).",
       "valueType": "STRING"
     },
     "halloween_end": {
-      "defaultValue": { "value": "" },
+      "defaultValue": {
+        "value": ""
+      },
       "description": "Last day of the Halloween event, yyyy-MM-dd. Empty = the game default (2026-11-02); candy burns the day after.",
       "valueType": "STRING"
     },
     "halloween_price_beam_pumpkin": {
-      "defaultValue": { "value": "12" },
+      "defaultValue": {
+        "value": "12"
+      },
       "description": "Candy price of the Pumpkin Beam skin (0-1000).",
       "valueType": "NUMBER"
     },
     "halloween_price_lens_cobweb": {
-      "defaultValue": { "value": "20" },
+      "defaultValue": {
+        "value": "20"
+      },
       "description": "Candy price of the Cobweb Lens Frame skin (0-1000).",
       "valueType": "NUMBER"
     },
     "halloween_price_radar_jack": {
-      "defaultValue": { "value": "30" },
+      "defaultValue": {
+        "value": "30"
+      },
       "description": "Candy price of the Jack Radar skin (0-1000).",
       "valueType": "NUMBER"
     },
     "rookie_fade_captures": {
-      "defaultValue": { "value": "12" },
+      "defaultValue": {
+        "value": "12"
+      },
       "description": "Catches over which the rookie help fades to nothing (1-1000). Build 1.0.6+.",
       "valueType": "NUMBER"
     },
     "rookie_capture_rate": {
-      "defaultValue": { "value": "1.5" },
+      "defaultValue": {
+        "value": "1.5"
+      },
       "description": "Beam charge multiplier for a rookie with no catches (0.1-5), fading with catches. Build 1.0.6+.",
       "valueType": "NUMBER"
     },
     "rookie_ghost_speed": {
-      "defaultValue": { "value": "0.8" },
+      "defaultValue": {
+        "value": "0.8"
+      },
       "description": "Ghost speed multiplier for a rookie with no catches (0.1-5). Build 1.0.6+.",
       "valueType": "NUMBER"
     },
     "rookie_beamed_speed": {
-      "defaultValue": { "value": "0.35" },
+      "defaultValue": {
+        "value": "0.35"
+      },
       "description": "Extra speed multiplier of a ghost under the beam for a rookie (0.05-5; 0.35 = it barely moves while held). Build 1.0.6+.",
       "valueType": "NUMBER"
     },
     "rookie_leash_m": {
-      "defaultValue": { "value": "2.5" },
+      "defaultValue": {
+        "value": "2.5"
+      },
       "description": "While beamed, a rookie ghost never gets farther than this from the camera, in metres (0 = off, max 10). Build 1.0.6+.",
       "valueType": "NUMBER"
     },
     "rookie_leash_captures": {
-      "defaultValue": { "value": "6" },
+      "defaultValue": {
+        "value": "6"
+      },
       "description": "Catches the leash lasts for (0 = never). Build 1.0.6+.",
       "valueType": "NUMBER"
     },
     "rookie_free_charge_hunts": {
-      "defaultValue": { "value": "3" },
+      "defaultValue": {
+        "value": "3"
+      },
       "description": "First hunts whose dead battery gets one free recharge on the emergency card (0 = off). Build 1.0.6+.",
       "valueType": "NUMBER"
     },
     "rookie_free_charge": {
-      "defaultValue": { "value": "0.6" },
+      "defaultValue": {
+        "value": "0.6"
+      },
       "description": "Share of the battery the free recharge restores (0-1). Build 1.0.6+.",
       "valueType": "NUMBER"
     },
     "rookie_easy_captures": {
-      "defaultValue": { "value": "4" },
+      "defaultValue": {
+        "value": "4"
+      },
       "description": "First catches with the extra first-hunt help: full on hunt 1, less each catch, gone after this many (0 = off). Build 1.0.7+.",
       "valueType": "NUMBER"
     },
     "rookie_easy_capture_rate": {
-      "defaultValue": { "value": "1.6" },
+      "defaultValue": {
+        "value": "1.6"
+      },
       "description": "Beam charge multiplier of the first-catch help at full strength (0.1-5). Build 1.0.7+.",
       "valueType": "NUMBER"
     },
     "rookie_easy_reticle": {
-      "defaultValue": { "value": "1.5" },
+      "defaultValue": {
+        "value": "1.5"
+      },
       "description": "Beam ring size multiplier of the first-catch help (0.5-5). Build 1.0.7+.",
       "valueType": "NUMBER"
     },
     "rookie_easy_ghost_speed": {
-      "defaultValue": { "value": "0.6" },
+      "defaultValue": {
+        "value": "0.6"
+      },
       "description": "Ghost speed multiplier of the first-catch help (0.1-5). Build 1.0.7+.",
       "valueType": "NUMBER"
     },
     "rookie_easy_beamed_speed": {
-      "defaultValue": { "value": "0.3" },
+      "defaultValue": {
+        "value": "0.3"
+      },
       "description": "Extra speed multiplier of a beamed ghost in the first-catch help (0.05-5). Build 1.0.7+.",
       "valueType": "NUMBER"
     },
     "rookie_easy_drain": {
-      "defaultValue": { "value": "0" },
+      "defaultValue": {
+        "value": "0"
+      },
       "description": "Battery drain multiplier (passive, lens, beam) of the first-catch help; 0 = the battery holds on hunt 1 (0-1). Build 1.0.7+.",
       "valueType": "NUMBER"
     },
     "rookie_easy_emf_range": {
-      "defaultValue": { "value": "1.5" },
+      "defaultValue": {
+        "value": "1.5"
+      },
       "description": "EMF radar range multiplier of the first-catch help (0.5-5). Build 1.0.7+.",
       "valueType": "NUMBER"
     },
     "rookie_easy_lens_angle": {
-      "defaultValue": { "value": "1.6" },
+      "defaultValue": {
+        "value": "1.6"
+      },
       "description": "Lens reveal angle multiplier of the first-catch help (30 degrees x 1.6 = 48; 1-5). Build 1.0.7+.",
       "valueType": "NUMBER"
     },
     "rookie_easy_lens_range": {
-      "defaultValue": { "value": "1.5" },
+      "defaultValue": {
+        "value": "1.5"
+      },
       "description": "Lens reveal distance multiplier of the first-catch help (wisp 3 m x 1.5; 1-5). Build 1.0.7+.",
       "valueType": "NUMBER"
     },
     "rookie_easy_leash_m": {
-      "defaultValue": { "value": "1.5" },
+      "defaultValue": {
+        "value": "1.5"
+      },
       "description": "While beamed, the first ghost stays within this many metres of the camera, easing to rookie_leash_m (0 = off, max 10). Build 1.0.7+.",
       "valueType": "NUMBER"
     },
     "rookie_easy_arrow": {
-      "defaultValue": { "value": "true" },
+      "defaultValue": {
+        "value": "true"
+      },
       "description": "Arrow to the EMF source on the HUD while the first-catch help is at least half strength. Build 1.0.7+.",
       "valueType": "BOOLEAN"
     },
     "review_min_captures": {
-      "defaultValue": { "value": "1" },
+      "defaultValue": {
+        "value": "1"
+      },
       "description": "Catches before the Play review dialog is asked for (1-1000). Build 1.0.6+.",
       "valueType": "NUMBER"
     },
     "review_min_photo_stars": {
-      "defaultValue": { "value": "3" },
+      "defaultValue": {
+        "value": "3"
+      },
       "description": "A kept photo with this many stars asks for the review before any catch (0 = off, 1-3). Build 1.0.6+.",
       "valueType": "NUMBER"
     },
     "halloween_welcome_candy": {
-      "defaultValue": { "value": "10" },
+      "defaultValue": {
+        "value": "10"
+      },
       "description": "Candy every player gets once while the Halloween event runs (0-100). Build 1.0.6+.",
       "valueType": "NUMBER"
     },
     "halloween_jack_from_hunt": {
-      "defaultValue": { "value": "2" },
+      "defaultValue": {
+        "value": "2"
+      },
       "description": "First hunt (1-based, from 2) the Jack-o-Lantern may come to. Build 1.0.6+.",
       "valueType": "NUMBER"
     },
     "rookie_leash_growth_m": {
-      "defaultValue": { "value": "0.1" },
+      "defaultValue": {
+        "value": "0.1"
+      },
       "description": "Metres the leash grows with every catch (0-10), so the help fades gradually. Build 1.0.6+.",
       "valueType": "NUMBER"
     },
     "beamed_flee_scale": {
-      "defaultValue": { "value": "1" },
+      "defaultValue": {
+        "value": "1"
+      },
       "description": "Speed multiplier of every ghost under the beam, before lasers and rookie help (0.05-1; 1 = full flee speed). Build 1.0.6+.",
       "valueType": "NUMBER"
+    },
+    "tutorial_walk_timeout_s": {
+      "defaultValue": {
+        "value": "8"
+      },
+      "description": "Seconds the first hint waits for a step in the Virtual Room before moving on (0 = wait for ever). Build 1.0.8+.",
+      "valueType": "NUMBER"
+    },
+    "tutorial_ghost_call_s": {
+      "defaultValue": {
+        "value": "25"
+      },
+      "description": "Seconds of an unseen ghost in the tutorial hunt before it comes to the camera with the lens on (0 = never). Build 1.0.8+.",
+      "valueType": "NUMBER"
+    },
+    "first_ghost_until_catch": {
+      "defaultValue": {
+        "value": "true"
+      },
+      "description": "Until the first catch every hunt brings the tutorial ghost, not a harder one. Build 1.0.8+.",
+      "valueType": "BOOLEAN"
+    },
+    "first_ghost_distance_m": {
+      "defaultValue": {
+        "value": "0"
+      },
+      "description": "Metres ahead of the camera an agent with no catches meets the ghost (0-10; 0 = random 2-5 m as before). A/B candidate. Build 1.0.8+.",
+      "valueType": "NUMBER"
+    },
+    "starter_offer_on_catch": {
+      "defaultValue": {
+        "value": "true"
+      },
+      "description": "The rookie kit may also be offered right after a catch, from starter_offer_after_hunts on. Build 1.0.8+.",
+      "valueType": "BOOLEAN"
+    },
+    "reminder_morning_hour": {
+      "defaultValue": {
+        "value": "11"
+      },
+      "description": "Local hour of the next-day ration reminder (0-23; quiet hours still apply). A/B candidate. Build 1.0.8+.",
+      "valueType": "NUMBER"
+    },
+    "second_chance_enabled": {
+      "defaultValue": {
+        "value": "true"
+      },
+      "description": "Result card of an escaped ghost offers one more try for a rewarded ad (placement escape). Build 1.0.8+.",
+      "valueType": "BOOLEAN"
+    },
+    "second_chance_battery": {
+      "defaultValue": {
+        "value": "0.5"
+      },
+      "description": "Share of the battery the ghost comes back to (0.05-1). Build 1.0.8+.",
+      "valueType": "NUMBER"
+    },
+    "second_chance_distance_m": {
+      "defaultValue": {
+        "value": "3"
+      },
+      "description": "Metres ahead of the camera the ghost comes back (0-10; 0 = random spot). Build 1.0.8+.",
+      "valueType": "NUMBER"
+    },
+    "crosspromo": {
+      "defaultValue": {
+        "value": ""
+      },
+      "description": "Own cross-promotion card on the catch screen (JSON, see keys.md). Empty = no card. Build 1.0.10+.",
+      "valueType": "STRING"
     }
   }
 }

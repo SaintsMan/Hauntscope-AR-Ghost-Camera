@@ -45,6 +45,11 @@ namespace Hauntscope.Gameplay.Tools
             SetCharge(_config.BatteryMax);
         }
 
+        public void SetShare(float share)
+        {
+            SetCharge(share * _config.BatteryMax);
+        }
+
         private void SetCharge(float charge)
         {
             _charge.Value = Mathf.Clamp(charge, 0f, _config.BatteryMax);

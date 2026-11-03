@@ -29,6 +29,9 @@ namespace Hauntscope.UI.Menu
             _analytics = analytics;
         }
 
+        // How a purchase ended, for whatever shows the reason.
+        public event Action<IapPurchaseStatus> Finished;
+
         public bool IsAvailable(IapProductData product)
         {
             return _paid.PriceOf(product).Length > 0;
@@ -68,6 +71,7 @@ namespace Hauntscope.UI.Menu
                     _ui.PlayDenied();
                 _analytics.Log(AnalyticsNames.IapCheckout, AnalyticsParameter.Of(AnalyticsNames.Product, product.ProductId),
                     AnalyticsParameter.Of(AnalyticsNames.Result, AnalyticsNames.Of(status)));
+                Finished?.Invoke(status);
                 return status;
             }
             finally

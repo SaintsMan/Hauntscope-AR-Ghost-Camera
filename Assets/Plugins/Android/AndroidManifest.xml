@@ -1,5 +1,10 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools" package="com.pavko.hauntscope" android:versionCode="1" android:versionName="1.0">
+  <!-- The cross-promotion card checks that the game it advertises is not already here. Android 11+ shows an app only the packages it lists; this asks for no permission, and never QUERY_ALL_PACKAGES. -->
+  <queries>
+    <package android:name="com.pavko.wizzardpotter" />
+    <package android:name="com.Pavko.HawkinsSecretsQuiz" />
+  </queries>
   <!-- GameActivity needs an AppCompat theme from the very first frame. The activity names one, and the application
        names the same one, so a window the system builds from the application theme (a restored task, an OEM
        launcher wrapper) never falls back to a platform theme and crashes in onCreateSurfaceView (Crashlytics a3142554). -->

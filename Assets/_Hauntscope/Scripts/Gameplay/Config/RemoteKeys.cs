@@ -59,6 +59,19 @@ namespace Hauntscope.Gameplay.Config
         public const string RookieEasyLensRange = "rookie_easy_lens_range";
         public const string RookieEasyLeashMeters = "rookie_easy_leash_m";
         public const string RookieEasyArrow = "rookie_easy_arrow";
+        // The first hunt's rescue (TutorialConfig): a stuck new agent is never left alone with an unseen ghost.
+        public const string TutorialWalkTimeout = "tutorial_walk_timeout_s";
+        public const string TutorialGhostCall = "tutorial_ghost_call_s";
+        public const string FirstGhostUntilCatch = "first_ghost_until_catch";
+        public const string FirstGhostDistance = "first_ghost_distance_m";
+        public const string StarterOfferOnCatch = "starter_offer_on_catch";
+        public const string ReminderMorningHour = "reminder_morning_hour";
+        // One more try for a video after a ghost got away (SecondChanceConfig).
+        public const string SecondChanceEnabled = "second_chance_enabled";
+        public const string SecondChanceBattery = "second_chance_battery";
+        public const string SecondChanceDistance = "second_chance_distance_m";
+        // The studio's own cross-promotion (CrossPromoConfig): one JSON value, silent while it is empty.
+        public const string CrossPromo = "crosspromo";
         public const string ReviewMinCaptures = "review_min_captures";
         public const string ReviewMinPhotoStars = "review_min_photo_stars";
         public const int MaxPhotoStars = 3;
@@ -78,5 +91,6 @@ namespace Hauntscope.Gameplay.Config
         public const int MaxPrice = 1000;
         public const float MaxMultiplier = 5f;
         public const float MaxLeashMeters = 10f;
+        public const float MaxGhostDistance = 10f;
     }
 }

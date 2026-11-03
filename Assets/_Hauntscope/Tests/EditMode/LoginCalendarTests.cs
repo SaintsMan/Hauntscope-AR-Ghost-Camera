@@ -44,6 +44,20 @@ namespace Hauntscope.Tests.EditMode
         }
 
         [Test]
+        public void TomorrowReward_NothingClaimed_IsTheFrameAfterToday()
+        {
+            Assert.AreEqual(_store.Battery, _calendar.TomorrowReward.ToBundle().Gear);
+        }
+
+        [Test]
+        public void TomorrowReward_ClaimedToday_StaysTheFrameAfterToday()
+        {
+            _calendar.Claim();
+
+            Assert.AreEqual(_store.Battery, _calendar.TomorrowReward.ToBundle().Gear);
+        }
+
+        [Test]
         public void Claim_FirstDay_PaysTheFirstFrame()
         {
             var bundle = _calendar.Claim();

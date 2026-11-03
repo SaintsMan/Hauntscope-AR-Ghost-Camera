@@ -45,6 +45,14 @@ namespace Hauntscope.Gameplay.Hunt
             }
         }
 
+        // Until the first catch every hunt brings the tutorial ghost: leaving it behind must not mean a harder one next.
+        public bool HuntsFirstGhost => _progress.TotalCaptures == 0
+            && _tuning.Bool(RemoteKeys.FirstGhostUntilCatch, _config.FirstCatches.FirstGhostUntilCatch);
+
+        // Above zero, an agent with no catches meets the ghost that far ahead instead of somewhere in the room.
+        public float FirstGhostDistance => _progress.TotalCaptures > 0 ? 0f
+            : _tuning.Float(RemoteKeys.FirstGhostDistance, _config.FirstCatches.FirstGhostDistance, 0f, RemoteKeys.MaxGhostDistance);
+
         // Called after the loadout has reset the modifiers for a new hunt and before the ghost reads them.
         public void Apply()
         {

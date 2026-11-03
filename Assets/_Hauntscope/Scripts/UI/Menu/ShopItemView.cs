@@ -76,7 +76,7 @@ namespace Hauntscope.UI.Menu
 
             var forSale = state == ShopItemState.Buy || state == ShopItemState.Paid || state == ShopItemState.FullVersionOnly;
             var active = forSale || state == ShopItemState.Equip;
-            _actionLabel.color = state == ShopItemState.Equipped ? _accent : active ? _textColor : _dimColor;
+            _actionLabel.color = active || state == ShopItemState.Equipped ? _textColor : _dimColor;
             _actionBorder.color = forSale || state == ShopItemState.Equipped ? _accent : active ? _textColor : _idleBorderColor;
             var fill = _accent;
             fill.a = state == ShopItemState.Equipped ? _equippedFillAlpha : 0f;

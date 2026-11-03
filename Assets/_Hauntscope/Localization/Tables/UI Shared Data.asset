@@ -1787,6 +1787,38 @@ MonoBehaviour:
     m_Key: promo.reward.none
     m_Metadata:
       m_Items: []
+  - m_Id: 13045038555586560
+    m_Key: ration.next
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13045038689804288
+    m_Key: result.second_chance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13045038689804289
+    m_Key: iap.notice.store
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13045038689804290
+    m_Key: iap.notice.failed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13045038689804291
+    m_Key: iap.notice.pending
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13821888286416896
+    m_Key: crosspromo.line.potter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13821888357720064
+    m_Key: crosspromo.line.hawkins
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13821888357720065
+    m_Key: crosspromo.open
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

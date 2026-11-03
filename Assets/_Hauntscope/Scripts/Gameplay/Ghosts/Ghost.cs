@@ -276,6 +276,16 @@ namespace Hauntscope.Gameplay.Ghosts
             Teleported?.Invoke(from, Context.Mover.Position);
         }
 
+        // Comes to the camera instead of waiting to be found, at eye level or as near to it as the ghost hovers.
+        public void AppearBeforeCamera(float distance)
+        {
+            var camera = Context.Camera;
+            var spot = camera.Position + camera.Forward * distance;
+            var floor = Context.Planes.FloorHeight;
+            spot.y = Mathf.Clamp(spot.y, floor + Context.Motion.HoverHeightMin, floor + Context.Motion.HoverHeightMax);
+            TeleportTo(spot);
+        }
+
         public void DashTo(Vector3 position)
         {
             if (IsLeaving)

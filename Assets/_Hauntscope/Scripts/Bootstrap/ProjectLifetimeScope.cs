@@ -5,6 +5,7 @@ using Hauntscope.Gameplay.Ads;
 using Hauntscope.Gameplay.Analytics;
 using Hauntscope.Gameplay.Config;
 using Hauntscope.Gameplay.Contracts;
+using Hauntscope.Gameplay.CrossPromo;
 using Hauntscope.Gameplay.Environment;
 using Hauntscope.Gameplay.Engagement;
 using Hauntscope.Gameplay.Feedback;
@@ -77,6 +78,7 @@ namespace Hauntscope.Bootstrap
             RegisterPlayStore(builder);
             RegisterPurchases(builder);
             RegisterPromo(builder);
+            RegisterCrossPromo(builder);
             RegisterAds(builder);
             RegisterNotifications(builder);
             RegisterPhotos(builder);
@@ -110,6 +112,7 @@ namespace Hauntscope.Bootstrap
             builder.RegisterInstance(_gameConfig.Emergency);
             builder.RegisterInstance(_gameConfig.Research);
             builder.RegisterInstance(_gameConfig.Ads);
+            builder.RegisterInstance(_gameConfig.SecondChance);
             builder.RegisterInstance(_gameConfig.AdUnits);
             builder.RegisterInstance(_gameConfig.Capture);
             builder.RegisterInstance(_gameConfig.Photo);
@@ -135,6 +138,7 @@ namespace Hauntscope.Bootstrap
             builder.RegisterInstance(_gameConfig.Onboarding);
             builder.RegisterInstance(_gameConfig.Halloween);
             builder.RegisterInstance(_gameConfig.Promo);
+            builder.RegisterInstance(_gameConfig.CrossPromo);
             builder.RegisterInstance(DemoSwitchesFile.Read(Application.persistentDataPath));
         }
 
@@ -332,6 +336,23 @@ namespace Hauntscope.Bootstrap
             builder.Register<GearPromoReward>(Lifetime.Singleton).As<IPromoRewardHandler>();
             builder.Register<PremiumPromoReward>(Lifetime.Singleton).As<IPromoRewardHandler>();
             builder.Register<PromoRedeemer>(Lifetime.Singleton);
+        }
+
+        // The studio's own cross-promotion (LiveOps/Promo/CROSSPROMO.md): silent until Remote Config sends its value.
+        private static void RegisterCrossPromo(IContainerBuilder builder)
+        {
+#if UNITY_ANDROID && !UNITY_EDITOR
+            builder.Register<AndroidInstalledApps>(Lifetime.Singleton).As<IInstalledApps>();
+            builder.Register<AndroidDeviceRegion>(Lifetime.Singleton).As<IDeviceRegion>();
+            builder.Register<AndroidStorePage>(Lifetime.Singleton).As<IStorePage>();
+#else
+            builder.Register<NullInstalledApps>(Lifetime.Singleton).As<IInstalledApps>();
+            builder.Register<NullDeviceRegion>(Lifetime.Singleton).As<IDeviceRegion>();
+            builder.Register<EditorStorePage>(Lifetime.Singleton).As<IStorePage>();
+#endif
+            builder.Register<CrossPromoLedgerRepository>(Lifetime.Singleton);
+            builder.Register(resolver => resolver.Resolve<CrossPromoLedgerRepository>().Load(), Lifetime.Singleton);
+            builder.Register<CrossPromoOffers>(Lifetime.Singleton);
         }
 
         private static void RegisterNotifications(IContainerBuilder builder)

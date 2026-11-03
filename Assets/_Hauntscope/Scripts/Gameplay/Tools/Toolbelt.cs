@@ -55,6 +55,13 @@ namespace Hauntscope.Gameplay.Tools
                 _lens.Activate();
         }
 
+        // The lesson's rescue: the lens goes on for an agent who never found the button.
+        public void OpenLens()
+        {
+            _lensFromBeam = false;
+            _lens.Activate();
+        }
+
         public void ToggleSpiritBox()
         {
             if (_spiritBox.IsActive.Value)

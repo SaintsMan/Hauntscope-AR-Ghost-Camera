@@ -53,6 +53,8 @@ namespace Hauntscope.Bootstrap
             builder.RegisterComponentInHierarchy<HalloweenView>();
             builder.RegisterEntryPoint<HalloweenPresenter>();
             builder.Register<IapCheckout>(Lifetime.Singleton);
+            builder.RegisterComponentInHierarchy<IapNoticeView>();
+            builder.RegisterEntryPoint<IapNoticePresenter>();
             builder.RegisterComponentInHierarchy<ShopView>();
             builder.RegisterEntryPoint<ShopPresenter>();
             builder.RegisterComponentInHierarchy<SuppliesView>();

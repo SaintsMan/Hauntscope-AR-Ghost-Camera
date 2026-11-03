@@ -728,7 +728,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 448606265278464
-    m_Localized: Terbuka setelah {0} perburuan
+    m_Localized: Setelah {0} perburuan
     m_Metadata:
       m_Items: []
   - m_Id: 448606265278465
@@ -981,11 +981,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 462155528142849
-    m_Localized: Bingkai {0} dari {1}
+    m_Localized: Hadiah {0} dari {1}
     m_Metadata:
       m_Items: []
   - m_Id: 462155528142850
-    m_Localized: Hari yang terlewat tak pernah memutar ulang pita
+    m_Localized: Lewat sehari, progresmu tetap aman
     m_Metadata:
       m_Items: []
   - m_Id: 462155528142851
@@ -1191,7 +1191,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 698086231244802
-    m_Localized: Terbuka setelah tangkapan pertamamu
+    m_Localized: Setelah tangkapan pertama
     m_Metadata:
       m_Items: []
   - m_Id: 698086231244803
@@ -1327,7 +1327,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 750341777129491
-    m_Localized: Terbuka setelah tangkapan pertamamu
+    m_Localized: Setelah tangkapan pertama
     m_Metadata:
       m_Items: []
   - m_Id: 750341777129492
@@ -1345,7 +1345,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 750341777129494
-    m_Localized: Terbuka setelah {0} tangkapan
+    m_Localized: Setelah {0} tangkapan
     m_Metadata:
       m_Items: []
   - m_Id: 750341777129495
@@ -1363,7 +1363,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 750341777129497
-    m_Localized: Terbuka setelah {0} tangkapan
+    m_Localized: Setelah {0} tangkapan
     m_Metadata:
       m_Items: []
   - m_Id: 750341777129498
@@ -1381,7 +1381,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 750341777129500
-    m_Localized: Terbuka setelah berkas pertamamu dibuka
+    m_Localized: Setelah berkas pertamamu dibuka
     m_Metadata:
       m_Items: []
   - m_Id: 750341777129501
@@ -1399,7 +1399,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 750341777129503
-    m_Localized: Terbuka setelah jaga malam pertamamu
+    m_Localized: Setelah jaga malam pertamamu
     m_Metadata:
       m_Items: []
   - m_Id: 750341777129504
@@ -1416,7 +1416,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 750341777129506
-    m_Localized: Terbuka setelah {0} tangkapan
+    m_Localized: Setelah {0} tangkapan
     m_Metadata:
       m_Items: []
   - m_Id: 750341777129507
@@ -1433,7 +1433,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 750341785518080
-    m_Localized: Terbuka saat kamu menangkap {0} hantu berbeda
+    m_Localized: Tangkap {0} hantu berbeda
     m_Metadata:
       m_Items: []
   - m_Id: 750341785518081
@@ -1459,7 +1459,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4815341386858497
-    m_Localized: "\u2014"
+    m_Localized: "\u2026"
     m_Metadata:
       m_Items: []
   - m_Id: 4815341386858498
@@ -1891,6 +1891,38 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 9891231659188234
     m_Localized: Hadiah ini sudah ada di perlengkapanmu.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13045038555586560
+    m_Localized: 'BESOK: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13045038689804288
+    m_Localized: PANGGIL KEMBALI
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13045038689804289
+    m_Localized: Google Play tidak merespons. Periksa koneksimu dan coba lagi.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13045038689804290
+    m_Localized: Pembayaran gagal. Silakan coba lagi.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13045038689804291
+    m_Localized: Pembayaran tertunda. Pembelianmu tiba begitu pembayaran dikonfirmasi.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13821888286416896
+    m_Localized: Coba Potter Quiz kami
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13821888357720064
+    m_Localized: Coba Hawkins Quiz kami
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13821888357720065
+    m_Localized: PASANG
     m_Metadata:
       m_Items: []
   references:

@@ -27,6 +27,24 @@ namespace Hauntscope.Tests.EditMode
         }
 
         [Test]
+        public void SelectAhead_CameraLooksDown_StaysOnTheFloorStraightAhead()
+        {
+            var point = _selector.SelectAhead(new Vector3(1f, 1.5f, 0f), new Vector3(0f, -1f, 1f), 3f);
+
+            Assert.AreEqual(new Vector3(1f, FloorHeight, 3f), point);
+        }
+
+        [Test]
+        public void SelectAhead_CameraStraightDown_FallsBackToTheRandomSpot()
+        {
+            _random.Enqueue(0.8f, 0.5f);
+
+            var point = _selector.SelectAhead(Vector3.zero, Vector3.down, 3f);
+
+            Assert.AreEqual(FloorHeight, point.y, 1e-4f);
+        }
+
+        [Test]
         public void Select_CandidateWithinDistanceRange_ReturnsIt()
         {
             _random.Enqueue(0.8f, 0.5f);

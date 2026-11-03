@@ -1,4 +1,5 @@
 using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,6 +10,7 @@ namespace Hauntscope.UI.Menu
     {
         [SerializeField] private Button _acceptButton;
         [SerializeField] private Button _laterButton;
+        [SerializeField] private TMP_Text _tomorrowLabel;
 
         public event Action AcceptClicked;
         public event Action LaterClicked;
@@ -16,6 +18,12 @@ namespace Hauntscope.UI.Menu
         public void SetVisible(bool visible)
         {
             gameObject.SetActive(visible);
+        }
+
+        // What the first reminder will be about.
+        public void SetTomorrow(string text)
+        {
+            _tomorrowLabel.text = text;
         }
 
         private void Awake()
@@ -47,6 +55,8 @@ namespace Hauntscope.UI.Menu
             _acceptButton = accept != null ? accept.GetComponent<Button>() : null;
             var later = transform.Find("Card/LaterButton");
             _laterButton = later != null ? later.GetComponent<Button>() : null;
+            var tomorrow = transform.Find("Card/Tomorrow");
+            _tomorrowLabel = tomorrow != null ? tomorrow.GetComponent<TMP_Text>() : null;
         }
 #endif
     }

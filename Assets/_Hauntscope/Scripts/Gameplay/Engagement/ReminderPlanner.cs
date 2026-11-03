@@ -16,11 +16,13 @@ namespace Hauntscope.Gameplay.Engagement
         public const string Witching = "witching";
 
         private readonly NotificationConfig _config;
+        private readonly RemoteTuning _tuning;
         private readonly List<PlannedReminder> _candidates = new List<PlannedReminder>();
 
-        public ReminderPlanner(NotificationConfig config)
+        public ReminderPlanner(NotificationConfig config, RemoteTuning tuning)
         {
             _config = config;
+            _tuning = tuning;
         }
 
         public void Plan(ReminderFacts facts, List<PlannedReminder> result)
@@ -30,9 +32,12 @@ namespace Hauntscope.Gameplay.Engagement
             var now = facts.LocalNow;
             var earliest = now.AddMinutes(_config.MinLeadMinutes);
 
+            // Tomorrow always has its ration reminder: an unclaimed one tonight never brought anyone back the next day.
             var evening = now.Date.AddHours(_config.EveningHour);
-            var ration = !facts.RationClaimedToday && evening >= earliest ? evening : now.Date.AddDays(1).AddHours(_config.MorningHour);
-            _candidates.Add(new PlannedReminder(Ration, OutOfQuietHours(ration)));
+            var tomorrow = now.Date.AddDays(1).AddHours(_tuning.Int(RemoteKeys.ReminderMorningHour, _config.MorningHour, 0, RemoteKeys.LastHour));
+            if (!facts.RationClaimedToday && evening >= earliest)
+                _candidates.Add(new PlannedReminder(Ration, OutOfQuietHours(evening)));
+            _candidates.Add(new PlannedReminder(Ration, OutOfQuietHours(tomorrow)));
 
             if (facts.UnheardTapes > 0)
                 _candidates.Add(new PlannedReminder(Tape, OutOfQuietHours(now.Date.AddDays(1).AddHours(_config.TapeHour))));

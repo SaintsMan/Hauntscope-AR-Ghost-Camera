@@ -45,8 +45,8 @@ namespace Hauntscope.Gameplay.Iap
         public DateTime EndsUtc => new DateTime(_history.StarterOfferStartTicks, DateTimeKind.Utc).AddHours(_config.StarterOfferHours);
 
         // The kit is pitched once, on the way back from a hunt: right after a ghost got away (the moment gear matters),
-        // or a couple of hunts later if every ghost so far was caught.
-        public bool ShouldAnnounce(bool ghostEscaped)
+        // right after a catch (the moment the game feels good), or a couple of hunts later whatever happened.
+        public bool ShouldAnnounce(bool ghostEscaped, bool ghostCaptured = false)
         {
             if (Product == null || _history.StarterOfferAnnounced || IsBought)
                 return false;
@@ -55,7 +55,8 @@ namespace Hauntscope.Gameplay.Iap
 
             var hunts = _progress.TotalSessions;
             var afterHunts = AfterHunts;
-            return hunts >= afterHunts && (ghostEscaped || hunts >= afterHunts + _config.StarterOfferFallbackHunts);
+            var joy = ghostCaptured && _tuning.Bool(RemoteKeys.StarterOfferOnCatch, _config.StarterOfferOnCatch);
+            return hunts >= afterHunts && (ghostEscaped || joy || hunts >= afterHunts + _config.StarterOfferFallbackHunts);
         }
 
         private bool IsOpen => Product != null && _history.StarterOfferStartTicks != 0L;

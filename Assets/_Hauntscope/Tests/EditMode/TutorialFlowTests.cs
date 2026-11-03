@@ -16,6 +16,9 @@ namespace Hauntscope.Tests.EditMode
         private const int EmfLevel = 3;
         private const float RevealThreshold = 0.5f;
         private const float HoldBeamStagger = 3f;
+        private const float WalkTimeout = 8f;
+        private const float GhostCallTime = 25f;
+        private const float GhostCallDistance = 1.5f;
 
         private GhostFixture _fixture;
         private HuntSession _session;
@@ -27,6 +30,8 @@ namespace Hauntscope.Tests.EditMode
         private PlayerProgressRepository _repository;
         private PlayerProgress _progress;
         private TutorialFlow _flow;
+        private Toolbelt _toolbelt;
+        private FakeRemoteValues _remote;
 
         [SetUp]
         public void SetUp()
@@ -40,6 +45,8 @@ namespace Hauntscope.Tests.EditMode
             _options = new HuntLaunchOptions();
             _save = new FakeSaveService();
             _repository = new PlayerProgressRepository(_save);
+            _remote = new FakeRemoteValues();
+            _toolbelt = TestConfigs.Toolbelt(_session, _camera);
             CreateFlow(new PlayerProgress());
         }
 
@@ -217,11 +224,108 @@ namespace Hauntscope.Tests.EditMode
             _flow.Tick();
         }
 
+        [Test]
+        public void Tick_NoStepBeforeTheTimeout_MovesOnAndSaysSo()
+        {
+            var rescues = new List<TutorialRescue>();
+            _flow.Rescued += rescues.Add;
+            _options.Select(HuntEnvironment.Virtual);
+            _session.Begin(_fixture.Ghost, null);
+
+            _flow.Tick(WalkTimeout);
+
+            Assert.AreEqual(TutorialStep.FollowEmf, _flow.Step.Value);
+            CollectionAssert.AreEqual(new[] { TutorialRescue.WalkSkipped }, rescues);
+        }
+
+        [Test]
+        public void Tick_WalkTimeoutOffInConsole_WaitsForTheStep()
+        {
+            _remote.Values[RemoteKeys.TutorialWalkTimeout] = "0";
+            _flow.Dispose();
+            CreateFlow(new PlayerProgress());
+            _options.Select(HuntEnvironment.Virtual);
+            _session.Begin(_fixture.Ghost, null);
+
+            _flow.Tick(WalkTimeout * 2f);
+
+            Assert.AreEqual(TutorialStep.Walk, _flow.Step.Value);
+        }
+
+        [Test]
+        public void Tick_GhostUnseenTooLong_ComesToTheCameraWithTheLensOn()
+        {
+            var rescues = new List<TutorialRescue>();
+            _flow.Rescued += rescues.Add;
+            _fixture.Camera.Position = new Vector3(0f, 1.5f, 0f);
+            _fixture.Camera.Forward = Vector3.forward;
+            _fixture.Mover.Teleport(new Vector3(-4f, 1f, -4f));
+            _session.Begin(_fixture.Ghost, null);
+
+            _flow.Tick(GhostCallTime);
+
+            Assert.AreEqual(TutorialStep.UseLens, _flow.Step.Value);
+            Assert.IsTrue(_toolbelt.Lens.IsActive.Value);
+            Assert.AreEqual(GhostCallDistance, _fixture.Ghost.Position.z, 1e-3f);
+            Assert.AreEqual(0f, _fixture.Ghost.Position.x, 1e-3f);
+            Assert.IsTrue(_fixture.Ghost.IsStaggered);
+            CollectionAssert.AreEqual(new[] { TutorialRescue.GhostCalled }, rescues);
+        }
+
+        [Test]
+        public void Tick_GhostSeen_IsNotCalled()
+        {
+            _session.Begin(_fixture.Ghost, null);
+            _radar.Tick(0.1f, new[] { _camera.Position }, 6f);
+            _flow.Tick();
+            _fixture.Ghost.SetReveal(1f);
+            _flow.Tick();
+            var position = _fixture.Ghost.Position;
+
+            _flow.Tick(GhostCallTime);
+
+            Assert.AreEqual(TutorialStep.HoldBeam, _flow.Step.Value);
+            Assert.AreEqual(position, _fixture.Ghost.Position);
+        }
+
+        [Test]
+        public void Tick_GhostCallOffInConsole_NeverCalls()
+        {
+            _remote.Values[RemoteKeys.TutorialGhostCall] = "0";
+            _flow.Dispose();
+            CreateFlow(new PlayerProgress());
+            _session.Begin(_fixture.Ghost, null);
+
+            _flow.Tick(GhostCallTime * 10f);
+
+            Assert.AreEqual(TutorialStep.FollowEmf, _flow.Step.Value);
+            Assert.IsFalse(_toolbelt.Lens.IsActive.Value);
+        }
+
+        [Test]
+        public void Tick_HoldBeamWithoutALock_KeepsTheGhostFrozen()
+        {
+            _session.Begin(_fixture.Ghost, null);
+            _radar.Tick(0.1f, new[] { _camera.Position }, 6f);
+            _flow.Tick();
+            _fixture.Ghost.SetReveal(1f);
+            _flow.Tick();
+
+            for (var i = 0; i < 10; i++)
+            {
+                _fixture.Ghost.Tick(HoldBeamStagger);
+                _flow.Tick();
+            }
+
+            Assert.IsTrue(_fixture.Ghost.IsStaggered);
+        }
+
         private void CreateFlow(PlayerProgress progress)
         {
             _progress = progress;
             _flow = new TutorialFlow(_session, _radar, _camera, _pause, _options, _progress, _repository,
-                new TutorialConfig(WalkDistance, EmfLevel, RevealThreshold, HoldBeamStagger));
+                new TutorialConfig(WalkDistance, EmfLevel, RevealThreshold, HoldBeamStagger, WalkTimeout, GhostCallTime, GhostCallDistance),
+                _toolbelt, new RemoteTuning(_remote));
             _flow.Start();
         }
     }

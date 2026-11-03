@@ -40,6 +40,18 @@ namespace Hauntscope.Gameplay.Ghosts
             return FarthestCorner(origin, bounds, floor);
         }
 
+        // On the floor straight ahead of the camera; the ghost's mover keeps it inside the room.
+        public Vector3 SelectAhead(Vector3 origin, Vector3 forward, float distance)
+        {
+            forward.y = 0f;
+            if (forward.sqrMagnitude <= 0f)
+                return Select(origin);
+
+            var spot = origin + forward.normalized * distance;
+            spot.y = _planes.FloorHeight;
+            return spot;
+        }
+
         private static Vector3 FarthestCorner(Vector3 origin, Bounds bounds, float floor)
         {
             var x = Mathf.Abs(bounds.min.x - origin.x) > Mathf.Abs(bounds.max.x - origin.x) ? bounds.min.x : bounds.max.x;

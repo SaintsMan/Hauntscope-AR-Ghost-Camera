@@ -51,9 +51,12 @@ namespace Hauntscope.Gameplay.Ghosts
             _scare = scare;
         }
 
-        public Ghost Create(GhostData data)
+        // Above zero, the ghost starts that far straight ahead of the camera instead of somewhere in the room.
+        public Ghost Create(GhostData data, float aheadDistance = 0f)
         {
-            var position = _spawnPoints.Select(_camera.Position);
+            var position = aheadDistance > 0f
+                ? _spawnPoints.SelectAhead(_camera.Position, _camera.Forward, aheadDistance)
+                : _spawnPoints.Select(_camera.Position);
             position.y = _planes.FloorHeight + _random.Range(data.Motion.HoverHeightMin, data.Motion.HoverHeightMax);
 
             var mover = new GhostMover(_planes, _config);

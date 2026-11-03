@@ -30,6 +30,10 @@ namespace Hauntscope.Gameplay.Analytics
         // Promo codes from the studio's socials (LiveOps/Promo): every attempt, with the server's error when it fails.
         public const string PromoRedeem = "promo_redeem";
         public const string FirstCapture = "first_capture";
+        // The studio's own cross-promotion, shared with every Pavko game (LiveOps/Promo/CROSSPROMO.md).
+        public const string CrossPromoShown = "crosspromo_shown";
+        public const string CrossPromoClick = "crosspromo_click";
+        public const string CrossPromoDismiss = "crosspromo_dismiss";
 
         // The Halloween event (GDD 5.42).
         public const string CandyCollected = "candy_collected";
@@ -71,7 +75,11 @@ namespace Hauntscope.Gameplay.Analytics
         public const string AdsInit = "ads_init";
         public const string ReviewPrompt = "review_prompt";
         public const string RewardedWatch = "rewarded_watch";
+        public const string RewardedOffer = "rewarded_offer";
+        public const string AdRewardEarned = "ad_reward_earned";
+        public const string TutorialRescue = "tutorial_rescue";
         public const string Placement = "placement";
+        public const string Target = "target";
         public const string Attempt = "attempt";
         public const string Seconds = "t_s";
         public const string SinceInstallSeconds = "since_install_s";

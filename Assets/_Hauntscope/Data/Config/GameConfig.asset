@@ -228,6 +228,9 @@ MonoBehaviour:
     _emfLevel: 3
     _revealThreshold: 0.5
     _holdBeamStagger: 3
+    _walkTimeout: 8
+    _ghostCallTime: 25
+    _ghostCallDistance: 2.2
   _boot:
     _introDuration: 1.4
     _stepMinDuration: 0.5
@@ -660,6 +663,8 @@ MonoBehaviour:
       _lensAngle: 1.6
       _lensRange: 1.5
       _leashDistance: 1.5
+      _firstGhostUntilCatch: 1
+      _firstGhostDistance: 0
   _iap:
     _fullVersion: {fileID: 11400000, guid: 18f75904b441db84d931dfda1c5562a3, type: 2}
     _starterPack: {fileID: 11400000, guid: 8769479f42d21a843bb73850603c650b, type: 2}
@@ -675,6 +680,7 @@ MonoBehaviour:
     _starterOfferAfterHunts: 2
     _starterOfferHours: 48
     _starterOfferFallbackHunts: 2
+    _starterOfferOnCatch: 1
     _kitOffer: {fileID: 11400000, guid: d8fb5e0b46acf8848baf1196768c83e6, type: 2}
     _kitOfferEveryDays: 2
     _premiumOfferAfterHunts: 6
@@ -759,3 +765,22 @@ MonoBehaviour:
     _gameId: hauntscope
     _timeoutSeconds: 10
     _maxCodeLength: 24
+  _crossPromo:
+    _source: hauntscope
+    _minSessions: 5
+    _minGames: 3
+    _cooldownHours: 72
+    _maxShows: 3
+    _targets:
+    - _key: potter
+      _package: com.pavko.wizzardpotter
+      _lineKey: crosspromo.line.potter
+      _icon: {fileID: 21300000, guid: 95e9693d214e8064587741a677a6c830, type: 3}
+    - _key: hawkins
+      _package: com.Pavko.HawkinsSecretsQuiz
+      _lineKey: crosspromo.line.hawkins
+      _icon: {fileID: 21300000, guid: 6d24cf2b39d9db94abf32f717dc55737, type: 3}
+  _secondChance:
+    _enabled: 1
+    _battery: 0.5
+    _distance: 3

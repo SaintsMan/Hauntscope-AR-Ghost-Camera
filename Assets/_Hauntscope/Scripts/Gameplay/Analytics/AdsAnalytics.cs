@@ -1,5 +1,6 @@
 using System;
 using Hauntscope.Core.Services;
+using Hauntscope.Gameplay.Ads;
 using VContainer.Unity;
 
 namespace Hauntscope.Gameplay.Analytics
@@ -37,6 +38,8 @@ namespace Hauntscope.Gameplay.Analytics
             _analytics.Log(AnalyticsNames.RewardedWatch,
                 AnalyticsParameter.Of(AnalyticsNames.Placement, placement),
                 AnalyticsParameter.Of(AnalyticsNames.Result, result));
+            if (result == PremiumAdsService.EarnedResult)
+                _analytics.Log(AnalyticsNames.AdRewardEarned, AnalyticsParameter.Of(AnalyticsNames.Placement, placement));
         }
 
         private void OnReported(string result, int attempt)

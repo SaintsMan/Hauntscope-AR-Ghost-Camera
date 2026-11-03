@@ -29,6 +29,40 @@ namespace Hauntscope.Tests.EditMode
         }
 
         [Test]
+        public void HuntsFirstGhost_NoCatchYet_FollowsTheConsole()
+        {
+            var off = _assist.HuntsFirstGhost;
+            _remote.Values[RemoteKeys.FirstGhostUntilCatch] = "true";
+
+            Assert.IsFalse(off);
+            Assert.IsTrue(_assist.HuntsFirstGhost);
+        }
+
+        [Test]
+        public void HuntsFirstGhost_AfterACatch_IsOver()
+        {
+            _remote.Values[RemoteKeys.FirstGhostUntilCatch] = "true";
+
+            _progress.AddCapture("wisp", 10);
+
+            Assert.IsFalse(_assist.HuntsFirstGhost);
+        }
+
+        [Test]
+        public void FirstGhostDistance_ConsoleValue_LastsUntilTheFirstCatch()
+        {
+            var unset = _assist.FirstGhostDistance;
+            _remote.Values[RemoteKeys.FirstGhostDistance] = "2.5";
+            var set = _assist.FirstGhostDistance;
+
+            _progress.AddCapture("wisp", 10);
+
+            Assert.AreEqual(0f, unset);
+            Assert.AreEqual(2.5f, set, 1e-4f);
+            Assert.AreEqual(0f, _assist.FirstGhostDistance);
+        }
+
+        [Test]
         public void Apply_NoCaptures_AppliesFullAssist()
         {
             _assist.Apply();

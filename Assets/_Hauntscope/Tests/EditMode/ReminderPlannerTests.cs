@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Hauntscope.Gameplay.Config;
 using Hauntscope.Gameplay.Engagement;
+using Hauntscope.Tests.EditMode.Fakes;
 using NUnit.Framework;
 
 namespace Hauntscope.Tests.EditMode
@@ -18,8 +19,32 @@ namespace Hauntscope.Tests.EditMode
         {
             var config = new NotificationConfig(quietStartHour: 21, quietEndHour: 10, eveningHour: 19, morningHour: 11,
                 returnDays: new[] { 3, 7 }, minGapHours: 3f, minLeadMinutes: 30f, offerWarningHours: 3f);
-            _planner = new ReminderPlanner(config);
+            _remote = new FakeRemoteValues();
+            _planner = new ReminderPlanner(config, new RemoteTuning(_remote));
             _plan = new List<PlannedReminder>();
+        }
+
+        private FakeRemoteValues _remote;
+
+        [Test]
+        public void Plan_RationUnclaimed_RemindsTonightAndTomorrowToo()
+        {
+            _planner.Plan(new ReminderFacts(Day.AddHours(14), false, null), _plan);
+
+            Assert.AreEqual(Day.AddHours(19), _plan[0].FireTime);
+            Assert.AreEqual(ReminderPlanner.Ration, _plan[0].Kind);
+            Assert.AreEqual(Day.AddDays(1).AddHours(11), _plan[1].FireTime);
+            Assert.AreEqual(ReminderPlanner.Ration, _plan[1].Kind);
+        }
+
+        [Test]
+        public void Plan_MorningHourFromConsole_MovesTomorrowsReminder()
+        {
+            _remote.Values[RemoteKeys.ReminderMorningHour] = "18";
+
+            _planner.Plan(new ReminderFacts(Day.AddHours(14), true, null), _plan);
+
+            Assert.AreEqual(Day.AddDays(1).AddHours(18), Find(ReminderPlanner.Ration).FireTime);
         }
 
         [Test]
@@ -77,7 +102,7 @@ namespace Hauntscope.Tests.EditMode
             _planner.Plan(new ReminderFacts(Day.AddHours(12), false, Day.AddHours(21)), _plan);
 
             Assert.IsTrue(Contains(ReminderPlanner.Offer));
-            Assert.IsFalse(Contains(ReminderPlanner.Ration));
+            Assert.AreEqual(Day.AddDays(1).AddHours(11), Find(ReminderPlanner.Ration).FireTime);
         }
 
         [Test]

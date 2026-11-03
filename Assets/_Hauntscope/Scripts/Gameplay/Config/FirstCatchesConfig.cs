@@ -29,13 +29,18 @@ namespace Hauntscope.Gameplay.Config
         [SerializeField, Min(1f)] private float _lensAngle = 1.6f;
         [SerializeField, Min(1f)] private float _lensRange = 1.5f;
         [SerializeField, Min(0f)] private float _leashDistance = 1.5f;
+        [SerializeField] private bool _firstGhostUntilCatch = true;
+        [SerializeField, Min(0f)] private float _firstGhostDistance;
 
         public FirstCatchesConfig()
         {
         }
 
-        public FirstCatchesConfig(int captures, HuntModifierSet assist, float lensAngle = 1f, float lensRange = 1f, float leashDistance = 0f)
+        public FirstCatchesConfig(int captures, HuntModifierSet assist, float lensAngle = 1f, float lensRange = 1f, float leashDistance = 0f,
+            bool firstGhostUntilCatch = false, float firstGhostDistance = 0f)
         {
+            _firstGhostUntilCatch = firstGhostUntilCatch;
+            _firstGhostDistance = firstGhostDistance;
             _captures = captures;
             _assist = assist;
             _lensAngle = lensAngle;
@@ -59,5 +64,11 @@ namespace Hauntscope.Gameplay.Config
         // While the beam is on it, the first ghost stays within this distance of the camera; it eases back to the
         // ordinary rookie leash catch by catch.
         public float LeashDistance => _leashDistance;
+
+        // Until the first catch the tutorial ghost comes back every hunt.
+        public bool FirstGhostUntilCatch => _firstGhostUntilCatch;
+
+        // Metres ahead of the camera an agent with no catches meets the ghost; 0 keeps the random spawn.
+        public float FirstGhostDistance => _firstGhostDistance;
     }
 }

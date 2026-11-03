@@ -115,6 +115,17 @@ namespace Hauntscope.Tests.EditMode
         }
 
         [Test]
+        public void StarterShouldAnnounce_CatchFromTheQualifyingHunt_IsAMoment()
+        {
+            var tooEarly = _fixture.Starter.ShouldAnnounce(false, true);
+
+            _fixture.PlayHunts(IapFixture.StarterAfterHunts);
+
+            Assert.IsFalse(tooEarly);
+            Assert.IsTrue(_fixture.Starter.ShouldAnnounce(false, true));
+        }
+
+        [Test]
         public void Pick_ColdStart_OffersNothing()
         {
             _fixture.PlayHunts(IapFixture.PremiumAfterHunts);

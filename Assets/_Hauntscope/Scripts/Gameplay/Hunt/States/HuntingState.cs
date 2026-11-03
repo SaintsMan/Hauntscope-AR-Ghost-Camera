@@ -1,4 +1,5 @@
 using Hauntscope.Core.StateMachines;
+using Hauntscope.Gameplay.Ads;
 using Hauntscope.Gameplay.Config;
 using Hauntscope.Gameplay.Environment;
 using Hauntscope.Gameplay.Ghosts;
@@ -36,6 +37,7 @@ namespace Hauntscope.Gameplay.Hunt.States
         private readonly HuntReportBuilder _report;
         private readonly FieldTips _tips;
         private readonly RookieAssist _rookie;
+        private readonly SecondChance _secondChance;
 
         public HuntingState(
             HuntSession session,
@@ -59,8 +61,10 @@ namespace Hauntscope.Gameplay.Hunt.States
             NightShift shift,
             HuntReportBuilder report,
             FieldTips tips,
-            RookieAssist rookie)
+            RookieAssist rookie,
+            SecondChance secondChance)
         {
+            _secondChance = secondChance;
             _rookie = rookie;
             _tips = tips;
             _report = report;
@@ -90,10 +94,13 @@ namespace Hauntscope.Gameplay.Hunt.States
             if (_session.Ghost.Value != null)
                 return;
 
-            var consumeBoosters = _shift.BeginRound();
+            var rematch = _session.TakeRematch();
+            var isRematch = rematch != null;
+            var consumeBoosters = _shift.BeginRound() && !isRematch;
             var isFirstHunt = _progress.IsFirstSession;
-            var data = _selector.Select(_progress.TotalSessions, _shift.Weights);
-            _progress.RegisterSession();
+            var data = rematch ?? _selector.Select(_rookie.HuntsFirstGhost ? 0 : _progress.TotalSessions, _shift.Weights);
+            if (!isRematch)
+                _progress.RegisterSession();
             _loot.Reset();
             _loadout.Begin(consumeBoosters);
             _rookie.Apply();
@@ -101,7 +108,8 @@ namespace Hauntscope.Gameplay.Hunt.States
             _shift.ApplyRound();
             _emergency.ResetForHunt();
             _spiritCamera.BeginHunt(_shift.ExtraFilm);
-            _session.Begin(_factory.Create(data), data, isFirstHunt, _witchingHour.IsActive);
+            var ahead = isRematch ? _secondChance.Distance : _rookie.FirstGhostDistance;
+            _session.Begin(_factory.Create(data, ahead), data, isFirstHunt, _witchingHour.IsActive, isRematch);
             _pickups.Begin();
         }
 

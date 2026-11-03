@@ -34,7 +34,7 @@ namespace Hauntscope.Tests.EditMode
             var tapes = new TapeArchive(_iap.Store.Progress, _iap.Store.ProgressRepository,
                 new GhostResearch(_iap.Store.Progress, new ResearchConfig(5, 0f)), new GhostConfig(), new StoryConfig());
             _reminders = new Reminders(_notifications, _lifecycle, new FakeLocalization(), _iap.Clock, _optIn, calendar, _iap.Starter,
-                new ReminderPlanner(config), config, tapes, _iap.Store.Progress);
+                new ReminderPlanner(config, new RemoteTuning(new FakeRemoteValues())), config, tapes, _iap.Store.Progress);
             _reminders.Start();
         }
 

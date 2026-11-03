@@ -1,8 +1,10 @@
 using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
+using Hauntscope.Core.Services;
 using Hauntscope.Gameplay.Engagement;
 using Hauntscope.Gameplay.Feedback;
+using Hauntscope.UI.Common;
 using VContainer.Unity;
 
 namespace Hauntscope.UI.Menu
@@ -14,10 +16,15 @@ namespace Hauntscope.UI.Menu
         private readonly MenuPopupQueue _popups;
         private readonly NotificationOptIn _optIn;
         private readonly UiFeedback _ui;
+        private readonly LoginCalendar _calendar;
+        private readonly ILocalizationService _localization;
         private readonly CancellationTokenSource _lifetime = new CancellationTokenSource();
 
-        public NotificationPromptPresenter(NotificationPromptView view, MenuPopupQueue popups, NotificationOptIn optIn, UiFeedback ui)
+        public NotificationPromptPresenter(NotificationPromptView view, MenuPopupQueue popups, NotificationOptIn optIn, UiFeedback ui,
+            LoginCalendar calendar, ILocalizationService localization)
         {
+            _calendar = calendar;
+            _localization = localization;
             _view = view;
             _popups = popups;
             _optIn = optIn;
@@ -44,6 +51,7 @@ namespace Hauntscope.UI.Menu
 
         public void Open()
         {
+            _view.SetTomorrow(RewardLine.Tomorrow(_calendar, _localization));
             _view.SetVisible(true);
         }
 
