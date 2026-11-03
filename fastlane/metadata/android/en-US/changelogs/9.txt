@@ -1,0 +1,5 @@
+Field report 1.0.8, Agent:
+• Your first hunt is shorter: lost the ghost? It comes to you, and it stays put until the beam has it.
+• A ghost got away? Bring it back for a video.
+• See tomorrow's ration right after a catch.
+• Clear messages when a payment can't go through.

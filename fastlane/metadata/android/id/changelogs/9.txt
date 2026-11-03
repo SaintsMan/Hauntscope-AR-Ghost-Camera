@@ -1,0 +1,5 @@
+Laporan lapangan 1.0.8, Agen:
+• Perburuan pertamamu lebih singkat: kehilangan hantu? Ia datang padamu dan menunggu sinar.
+• Hantu kabur? Panggil kembali dengan video.
+• Lihat jatah besok langsung setelah menangkap.
+• Pesan yang jelas jika pembayaran gagal.

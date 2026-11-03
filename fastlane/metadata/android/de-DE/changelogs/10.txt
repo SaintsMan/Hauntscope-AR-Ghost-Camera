@@ -1,0 +1,5 @@
+Einsatzbericht 1.0.9, Agent:
+• Größere Schrift und besser treffbare Tasten auf allen Bildschirmen.
+• Jagdergebnis, Laden und Tagesration sind auf einen Blick lesbar.
+• Hinweise bei der Jagd bleiben auf jedem Hintergrund gut lesbar.
+• Klarere Texte in allen Sprachen.

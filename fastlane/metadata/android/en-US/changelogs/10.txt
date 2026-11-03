@@ -1,0 +1,5 @@
+Field report 1.0.9, Agent:
+• Bigger text and easier buttons on every screen.
+• Hunt results, the shop and the daily ration now read at a glance.
+• Hunt hints stay readable against any background.
+• Clearer wording in every language.

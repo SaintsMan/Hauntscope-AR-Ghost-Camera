@@ -1,0 +1,5 @@
+Relatório de campo 1.0.9, agente:
+• Textos maiores e botões mais fáceis de tocar em todas as telas.
+• Resultados, loja e ração diária agora se leem num relance.
+• As dicas da caçada ficam legíveis em qualquer fundo.
+• Textos mais claros em todos os idiomas.

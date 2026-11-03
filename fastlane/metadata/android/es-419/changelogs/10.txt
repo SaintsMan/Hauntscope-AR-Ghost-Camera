@@ -1,0 +1,5 @@
+Informe de campo 1.0.9, agente:
+• Textos más grandes y botones más cómodos en todas las pantallas.
+• Los resultados, la tienda y la ración diaria se leen de un vistazo.
+• Las pistas de la cacería se leen sobre cualquier fondo.
+• Textos más claros en todos los idiomas.

@@ -1,0 +1,5 @@
+Laporan lapangan 1.0.9, Agen:
+• Teks lebih besar dan tombol lebih mudah ditekan di semua layar.
+• Hasil perburuan, toko, dan ransum harian kini mudah dibaca sekilas.
+• Petunjuk perburuan tetap terbaca di latar apa pun.
+• Teks lebih jelas di semua bahasa.

@@ -1,0 +1,5 @@
+Einsatzbericht 1.0.8, Agent:
+• Deine erste Jagd ist kürzer: Geist verloren? Er kommt zu dir und wartet auf den Strahl.
+• Ein Geist ist entkommen? Hol ihn mit einem Video zurück.
+• Die Ration von morgen siehst du direkt nach einem Fang.
+• Klare Hinweise, wenn eine Zahlung nicht klappt.
