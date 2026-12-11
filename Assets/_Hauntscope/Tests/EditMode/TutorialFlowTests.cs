@@ -19,6 +19,7 @@ namespace Hauntscope.Tests.EditMode
         private const float WalkTimeout = 8f;
         private const float GhostCallTime = 25f;
         private const float GhostCallDistance = 1.5f;
+        private const float BeamAssistTime = 6f;
 
         private GhostFixture _fixture;
         private HuntSession _session;
@@ -67,14 +68,23 @@ namespace Hauntscope.Tests.EditMode
         }
 
         [Test]
-        public void GhostSpawned_Virtual_StartsAtWalk()
+        public void GhostSpawned_Virtual_StartsAtFollowEmfWithTheWalkCue()
         {
             _options.Select(HuntEnvironment.Virtual);
 
             _session.Begin(_fixture.Ghost, null);
 
-            Assert.AreEqual(TutorialStep.Walk, _flow.Step.Value);
-            Assert.AreEqual(5, _flow.StepCount);
+            Assert.AreEqual(TutorialStep.FollowEmf, _flow.Step.Value);
+            Assert.IsTrue(_flow.WalkHint.Value);
+            Assert.AreEqual(4, _flow.StepCount);
+        }
+
+        [Test]
+        public void GhostSpawned_Ar_ShowsNoWalkCue()
+        {
+            _session.Begin(_fixture.Ghost, null);
+
+            Assert.IsFalse(_flow.WalkHint.Value);
         }
 
         [Test]
@@ -89,7 +99,7 @@ namespace Hauntscope.Tests.EditMode
         }
 
         [Test]
-        public void Tick_WalkedFarEnough_MovesToFollowEmf()
+        public void Tick_WalkedFarEnough_HidesTheWalkCue()
         {
             _options.Select(HuntEnvironment.Virtual);
             _session.Begin(_fixture.Ghost, null);
@@ -97,11 +107,11 @@ namespace Hauntscope.Tests.EditMode
 
             _flow.Tick();
 
-            Assert.AreEqual(TutorialStep.FollowEmf, _flow.Step.Value);
+            Assert.IsFalse(_flow.WalkHint.Value);
         }
 
         [Test]
-        public void Tick_OnlyLookedAround_StaysOnWalk()
+        public void Tick_OnlyLookedAround_KeepsTheWalkCue()
         {
             _options.Select(HuntEnvironment.Virtual);
             _session.Begin(_fixture.Ghost, null);
@@ -109,7 +119,19 @@ namespace Hauntscope.Tests.EditMode
 
             _flow.Tick();
 
-            Assert.AreEqual(TutorialStep.Walk, _flow.Step.Value);
+            Assert.IsTrue(_flow.WalkHint.Value);
+        }
+
+        [Test]
+        public void Tick_EmfHighBeforeWalking_MovesOnWithoutWaiting()
+        {
+            _options.Select(HuntEnvironment.Virtual);
+            _session.Begin(_fixture.Ghost, null);
+            _radar.Tick(0.1f, _camera.Position + Vector3.forward * 0.5f, 6f);
+
+            _flow.Tick();
+
+            Assert.AreEqual(TutorialStep.UseLens, _flow.Step.Value);
         }
 
         [Test]
@@ -225,21 +247,19 @@ namespace Hauntscope.Tests.EditMode
         }
 
         [Test]
-        public void Tick_NoStepBeforeTheTimeout_MovesOnAndSaysSo()
+        public void Tick_NoStepBeforeTheTimeout_HidesTheWalkCue()
         {
-            var rescues = new List<TutorialRescue>();
-            _flow.Rescued += rescues.Add;
             _options.Select(HuntEnvironment.Virtual);
             _session.Begin(_fixture.Ghost, null);
 
             _flow.Tick(WalkTimeout);
 
+            Assert.IsFalse(_flow.WalkHint.Value);
             Assert.AreEqual(TutorialStep.FollowEmf, _flow.Step.Value);
-            CollectionAssert.AreEqual(new[] { TutorialRescue.WalkSkipped }, rescues);
         }
 
         [Test]
-        public void Tick_WalkTimeoutOffInConsole_WaitsForTheStep()
+        public void Tick_WalkTimeoutOffInConsole_KeepsTheCueUntilTheStep()
         {
             _remote.Values[RemoteKeys.TutorialWalkTimeout] = "0";
             _flow.Dispose();
@@ -249,7 +269,61 @@ namespace Hauntscope.Tests.EditMode
 
             _flow.Tick(WalkTimeout * 2f);
 
-            Assert.AreEqual(TutorialStep.Walk, _flow.Step.Value);
+            Assert.IsTrue(_flow.WalkHint.Value);
+        }
+
+        [Test]
+        public void Tick_FrozenGhostNotBeamedInTime_FiresTheBeamForTheAgent()
+        {
+            var rescues = new List<TutorialRescue>();
+            Reveal();
+            _flow.Rescued += rescues.Add;
+
+            _flow.Tick(BeamAssistTime);
+
+            Assert.IsTrue(_toolbelt.Beam.IsActive.Value);
+            Assert.IsTrue(_fixture.Ghost.IsStaggered);
+            CollectionAssert.AreEqual(new[] { TutorialRescue.BeamAssisted }, rescues);
+        }
+
+        [Test]
+        public void Tick_FrozenGhostBeforeTheBeamAssist_WaitsForTheAgent()
+        {
+            Reveal();
+
+            _flow.Tick(BeamAssistTime - 0.5f);
+
+            Assert.IsFalse(_toolbelt.Beam.IsActive.Value);
+            Assert.AreEqual(TutorialStep.HoldBeam, _flow.Step.Value);
+        }
+
+        [Test]
+        public void Tick_BeamAssistOffInConsole_NeverFires()
+        {
+            _remote.Values[RemoteKeys.TutorialBeamAssist] = "0";
+            _flow.Dispose();
+            CreateFlow(new PlayerProgress());
+            Reveal();
+
+            _flow.Tick(BeamAssistTime * 10f);
+
+            Assert.IsFalse(_toolbelt.Beam.IsActive.Value);
+        }
+
+        [Test]
+        public void HuntLeftFromThePauseMenu_DoesNotCompleteAndStartsOverWithTheNextGhost()
+        {
+            Reveal();
+            _session.MarkLeft(QuitReason.Pause);
+
+            _session.Finish(HuntOutcome.Escaped);
+            var afterLeaving = _flow.Step.Value;
+            _session.Reset();
+            _session.Begin(_fixture.Ghost, null);
+
+            Assert.AreEqual(TutorialStep.None, afterLeaving);
+            Assert.IsFalse(_progress.TutorialCompleted);
+            Assert.AreEqual(TutorialStep.FollowEmf, _flow.Step.Value);
         }
 
         [Test]
@@ -275,6 +349,9 @@ namespace Hauntscope.Tests.EditMode
         [Test]
         public void Tick_GhostSeen_IsNotCalled()
         {
+            _remote.Values[RemoteKeys.TutorialBeamAssist] = "0";
+            _flow.Dispose();
+            CreateFlow(new PlayerProgress());
             _session.Begin(_fixture.Ghost, null);
             _radar.Tick(0.1f, new[] { _camera.Position }, 6f);
             _flow.Tick();
@@ -324,7 +401,8 @@ namespace Hauntscope.Tests.EditMode
         {
             _progress = progress;
             _flow = new TutorialFlow(_session, _radar, _camera, _pause, _options, _progress, _repository,
-                new TutorialConfig(WalkDistance, EmfLevel, RevealThreshold, HoldBeamStagger, WalkTimeout, GhostCallTime, GhostCallDistance),
+                new TutorialConfig(WalkDistance, EmfLevel, RevealThreshold, HoldBeamStagger, WalkTimeout, GhostCallTime, GhostCallDistance,
+                    BeamAssistTime),
                 _toolbelt, new RemoteTuning(_remote));
             _flow.Start();
         }

@@ -106,7 +106,9 @@ def main():
             return 0
         for lang, listing, texts, image_work in work:
             if texts:
-                play.call('PUT', '/edits/%s/listings/%s' % (edit, lang), body=listing)
+                # The update replaces the whole record: without `video` Play erases the promo video.
+                video = remote.get(lang, {}).get('video')
+                play.call('PUT', '/edits/%s/listings/%s' % (edit, lang), body=dict(listing, video=video) if video else listing)
             for kind, files, old in image_work:
                 if old:
                     play.call('DELETE', '/edits/%s/listings/%s/%s' % (edit, lang, kind))

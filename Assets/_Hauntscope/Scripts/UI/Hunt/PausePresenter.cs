@@ -25,6 +25,7 @@ namespace Hauntscope.UI.Hunt
         private readonly IBackButton _backButton;
         private readonly HuntSession _session;
         private readonly UiFeedback _ui;
+        private readonly HuntExit _exit;
         private readonly CancellationTokenSource _lifetime = new CancellationTokenSource();
 
         private bool _settingsShown;
@@ -39,8 +40,10 @@ namespace Hauntscope.UI.Hunt
             ISceneLoader sceneLoader,
             IBackButton backButton,
             HuntSession session,
-            UiFeedback ui)
+            UiFeedback ui,
+            HuntExit exit)
         {
+            _exit = exit;
             _view = view;
             _pause = pause;
             _settings = settings;
@@ -144,9 +147,14 @@ namespace Hauntscope.UI.Hunt
             _view.ShowSettings(settings);
         }
 
+        // A single hunt with its ghost still there ends on the escape card (second chance, menu, offer); otherwise
+        // the scene is left as before.
         private void OnQuitClicked()
         {
             _ui.PlayBack();
+            if (_exit.TryLeaveThroughResult(_pause.MenuOpenedBy))
+                return;
+
             _sceneLoader.LoadAsync(SceneId.MainMenu, _lifetime.Token).Forget();
         }
 

@@ -29,12 +29,14 @@ namespace Hauntscope.Gameplay.Engagement
         private readonly NotificationConfig _config;
         private readonly TapeArchive _tapes;
         private readonly PlayerProgress _progress;
+        private readonly Holiday.HolidayCollection _holiday;
         private readonly List<PlannedReminder> _plan = new List<PlannedReminder>();
 
         public Reminders(ILocalNotifications notifications, IApplicationLifecycle lifecycle, ILocalizationService localization,
             IClock clock, NotificationOptIn optIn, LoginCalendar calendar, StarterOffer starter, ReminderPlanner planner,
-            NotificationConfig config, TapeArchive tapes, PlayerProgress progress)
+            NotificationConfig config, TapeArchive tapes, PlayerProgress progress, Holiday.HolidayCollection holiday = null)
         {
+            _holiday = holiday;
             _tapes = tapes;
             _progress = progress;
             _notifications = notifications;
@@ -80,7 +82,7 @@ namespace Hauntscope.Gameplay.Engagement
             // Only an offer the player has already seen gets a warning; the clock is never started from here.
             DateTime? offerEnds = _starter.IsActive ? _clock.LocalNow + _starter.Remaining : (DateTime?)null;
             _planner.Plan(new ReminderFacts(_clock.LocalNow, _calendar.IsClaimedToday, offerEnds, _tapes.UnheardCount,
-                _progress.TotalCaptures), _plan);
+                _progress.TotalCaptures, _holiday != null && _holiday.IsRunning && _holiday.DaysLeft > 0), _plan);
             foreach (var reminder in _plan)
             {
                 var stem = $"notify.{reminder.Kind}.{_planner.Variant(reminder)}";

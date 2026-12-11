@@ -70,25 +70,7 @@ namespace Hauntscope.UI.Hunt
         // Scaled on the GPU to the album width, so a 1440p screen becomes a light, share-ready JPEG.
         private byte[] Encode(Texture2D screen)
         {
-            var width = Mathf.Min(_config.Width, screen.width);
-            var height = Mathf.RoundToInt(screen.height * (width / (float)screen.width));
-            var target = RenderTexture.GetTemporary(width, height, 0, RenderTextureFormat.ARGB32);
-            var previous = RenderTexture.active;
-            var photo = new Texture2D(width, height, TextureFormat.RGB24, false);
-            try
-            {
-                Graphics.Blit(screen, target);
-                RenderTexture.active = target;
-                photo.ReadPixels(new Rect(0, 0, width, height), 0, 0);
-                photo.Apply(false);
-                return photo.EncodeToJPG(_config.JpegQuality);
-            }
-            finally
-            {
-                RenderTexture.active = previous;
-                RenderTexture.ReleaseTemporary(target);
-                Object.Destroy(photo);
-            }
+            return ScreenJpeg.Encode(screen, _config.Width, _config.JpegQuality);
         }
     }
 }

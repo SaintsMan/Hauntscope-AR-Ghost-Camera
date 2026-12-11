@@ -49,6 +49,8 @@ namespace Hauntscope.Infrastructure.Purchases
 
         public event Action<IapFailure> PurchaseFailed;
 
+        public event Action<string> ConnectFailed;
+
         public void Initialize(IReadOnlyList<IapProduct> products, Func<IapOrder, bool> deliver)
         {
             _deliver = deliver;
@@ -133,17 +135,18 @@ namespace Hauntscope.Infrastructure.Purchases
             catch (Exception exception)
             {
                 Debug.LogWarning($"Hauntscope: the store did not connect ({exception.Message}).");
-                _reporter.RecordNonFatal(CrashKeys.IapArea, exception);
                 _isBusy = false;
                 ScheduleRetry();
+                ConnectFailed?.Invoke(exception.GetType().Name + ": " + exception.Message);
             }
         }
 
+        // Quiet retries that grow 5 s, 30 s, 2 min, then every 5 min (Pavko 2026-11-22), for as long as the game runs;
+        // a return from the background tries again at once.
         private void ScheduleRetry()
         {
             _failures++;
-            if (_failures <= _config.StoreRetries)
-                RetryAsync(_lifetime.Token).Forget();
+            RetryAsync(_lifetime.Token).Forget();
         }
 
         private async UniTaskVoid RetryAsync(CancellationToken cancellationToken)
@@ -152,7 +155,7 @@ namespace Hauntscope.Infrastructure.Purchases
                 return;
 
             _isRetryScheduled = true;
-            var delay = _config.StoreRetryDelay * (1 << Math.Min(_failures - 1, _config.StoreRetries));
+            var delay = _config.StoreRetryDelayFor(_failures);
             await UniTask.Delay((int)(delay * MillisecondsPerSecond), true, cancellationToken: cancellationToken);
             _isRetryScheduled = false;
             ConnectAsync().Forget();
@@ -177,9 +180,9 @@ namespace Hauntscope.Infrastructure.Purchases
         private void OnProductsFetchFailed(ProductFetchFailed failure)
         {
             Debug.LogWarning($"Hauntscope: store products unavailable ({failure.FailureReason}).");
-            _reporter.RecordNonFatal(CrashKeys.IapArea, $"products unavailable: {failure.FailureReason}");
             _isBusy = false;
             ScheduleRetry();
+            ConnectFailed?.Invoke(failure.FailureReason.ToString());
         }
 
         private void OnPurchasePending(PendingOrder order)
@@ -236,6 +239,7 @@ namespace Hauntscope.Infrastructure.Purchases
             _isBusy = false;
             Changed?.Invoke();
             ScheduleRetry();
+            ConnectFailed?.Invoke(failure.Message);
         }
 
         private void Complete(string productId, IapPurchaseStatus status)

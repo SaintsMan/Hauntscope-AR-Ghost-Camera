@@ -19,6 +19,9 @@ namespace Hauntscope.Infrastructure.Ads
         private const string ShowFailed = "show_failed";
         private const int MillisecondsPerSecond = 1000;
         private const string InitError = "error";
+        private const string InitOk = "ok";
+        // Started without UMP's answer, non-personalised, where no consent is needed (AdsBridge.needsConsent).
+        private const string InitLimited = "limited";
 
         private readonly AdUnitsConfig _units;
         private readonly AdsConfig _config;
@@ -45,6 +48,8 @@ namespace Hauntscope.Infrastructure.Ads
         }
 
         public event Action<string, int> Reported;
+
+        public event Action<string, int> ConsentFailed;
 
         public bool IsRewardedReady { get; private set; }
 
@@ -114,7 +119,7 @@ namespace Hauntscope.Infrastructure.Ads
                 _bridge = new AndroidJavaObject(BridgeClass, AndroidApplication.currentActivity, _units.RewardedUnitId,
                     _units.InterstitialUnitId, new AdsBridgeListener(OnEvent));
                 _attempt = 1;
-                _bridge.Call("initialize");
+                _bridge.Call("initialize", (long)(_config.ConsentTimeout * MillisecondsPerSecond));
             }
             catch (Exception exception)
             {
@@ -144,9 +149,11 @@ namespace Hauntscope.Infrastructure.Ads
                 case "init":
                     OnInitialized(detail);
                     break;
+                // A consent request that fails is a network matter, not a bug: analytics, not a Crashlytics non-fatal.
                 case "consent_error":
                     Debug.LogWarning($"Hauntscope: consent form unavailable ({detail}).");
-                    _reporter.RecordNonFatal(CrashKeys.AdsArea, $"consent: {detail}");
+                    _reporter.Log($"ads consent: {detail}");
+                    ConsentFailed?.Invoke(detail, _attempt);
                     break;
                 case "rewarded_loaded":
                     IsRewardedReady = true;
@@ -179,25 +186,44 @@ namespace Hauntscope.Infrastructure.Ads
         }
 
         // The first answer releases the boot (and the analytics consent); a failed request keeps being retried, so ads
-        // start later in the same run instead of never (17 consent errors, 9 rewarded shows in 285 requests).
+        // start later in the same run instead of never (17 consent errors, 9 rewarded shows in 285 requests). Ads that
+        // started without UMP's answer keep asking too, to lift the non-personalised limit.
         private void OnInitialized(string result)
         {
-            _initialized.TrySetResult(result == "ok");
+            _initialized.TrySetResult(result == InitOk || result == InitLimited);
             Reported?.Invoke(result, _attempt);
-            _needsConsentRetry = result == InitError;
-            if (_needsConsentRetry && _attempt <= _config.ConsentRetries)
-                RetryConsentAsync(_lifetime.Token).Forget();
+            _needsConsentRetry = result == InitError || result == InitLimited;
+            if (_needsConsentRetry)
+                RetryConsentAsync(_attempt <= _config.ConsentRetries, _lifetime.Token).Forget();
         }
 
-        private async UniTaskVoid RetryConsentAsync(CancellationToken cancellationToken)
+        // After the back-off (while attempts are left) the retry waits for a network: a phone that went offline asks
+        // again the moment it is back, not at the next pause.
+        private async UniTaskVoid RetryConsentAsync(bool backOff, CancellationToken cancellationToken)
         {
             if (_isRetryScheduled)
                 return;
 
             _isRetryScheduled = true;
-            var delay = _config.ConsentRetryDelay * (1 << Math.Min(_attempt - 1, _config.ConsentRetries));
-            await UniTask.Delay((int)(delay * MillisecondsPerSecond), true, cancellationToken: cancellationToken);
-            _isRetryScheduled = false;
+            try
+            {
+                if (backOff)
+                {
+                    var delay = _config.ConsentRetryDelay * (1 << Math.Min(_attempt - 1, _config.ConsentRetries));
+                    await UniTask.Delay((int)(delay * MillisecondsPerSecond), true, cancellationToken: cancellationToken);
+                }
+
+                var wasOffline = Application.internetReachability == NetworkReachability.NotReachable;
+                await UniTask.WaitUntil(() => Application.internetReachability != NetworkReachability.NotReachable,
+                    cancellationToken: cancellationToken);
+                if (!backOff && !wasOffline)
+                    return;
+            }
+            finally
+            {
+                _isRetryScheduled = false;
+            }
+
             RetryConsent();
         }
 

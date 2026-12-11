@@ -15,6 +15,8 @@ namespace Hauntscope.Gameplay.Config
         [SerializeField, Min(0f)] private float _legendaryWeight = 10f;
         [SerializeField, Min(0f)] private float _wanderIntervalMin = 3f;
         [SerializeField, Min(0f)] private float _wanderIntervalMax = 6f;
+        [SerializeField, Range(0f, 1f)] private float _anchorPull = 0.55f;
+        [SerializeField, Min(0f)] private float _anchorSpread = 0.7f;
         [SerializeField, Min(0.01f)] private float _moveSmoothTime = 0.8f;
         [SerializeField, Min(0f)] private float _bobAmplitude = 0.05f;
         [SerializeField, Min(0f)] private float _bobFrequency = 0.5f;
@@ -104,6 +106,12 @@ namespace Hauntscope.Gameplay.Config
         public float WanderIntervalMin => _wanderIntervalMin;
 
         public float WanderIntervalMax => _wanderIntervalMax;
+
+        // Share of wander targets picked beside a haunt anchor (a festive prop, an AR lure) when the room has any.
+        public float AnchorPull => _anchorPull;
+
+        // How far (meters) around the anchor such a target may lie.
+        public float AnchorSpread => _anchorSpread;
 
         public float MoveSmoothTime => _moveSmoothTime;
 

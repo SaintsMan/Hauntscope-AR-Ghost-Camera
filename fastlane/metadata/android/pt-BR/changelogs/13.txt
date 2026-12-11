@@ -1,0 +1,5 @@
+Uma atualização pequena, a 1.1.1, principalmente para quem acabou de começar.
+• O primeiro fantasma é pego mais rápido: o tutorial tem menos etapas e as dicas aparecem antes.
+• Se a etapa do RAIO não der certo, o jogo traz o fantasma para perto e liga o raio para você.
+• "Encerrar caçada" na pausa agora abre o cartão ESCAPOU: segunda chance com um vídeo, tentar de novo ou voltar ao menu.
+• Corrigi casos em que os anúncios não abriam e o vídeo de bônus ficava indisponível.

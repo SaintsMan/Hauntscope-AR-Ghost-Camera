@@ -22,8 +22,10 @@ namespace Hauntscope.Gameplay.Ghosts
             IHideSpotProvider hideSpots = null,
             bool canHide = false,
             bool photoOnly = false,
-            ILensSight lens = null)
+            ILensSight lens = null,
+            IHauntAnchors anchors = null)
         {
+            Anchors = anchors ?? new NullHauntAnchors();
             Motion = motion;
             Detection = detection;
             Capture = capture;
@@ -40,6 +42,9 @@ namespace Hauntscope.Gameplay.Ghosts
             PhotoOnly = photoOnly;
             Lens = lens ?? NullLensSight.Instance;
         }
+
+        // Festive props or lures the ghost is drawn to (GDD 5.45).
+        public IHauntAnchors Anchors { get; }
 
         public GhostMotion Motion { get; }
 

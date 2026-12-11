@@ -42,6 +42,12 @@ namespace Hauntscope.UI.Menu
         private async UniTaskVoid RunAsync(CancellationToken cancellationToken)
         {
             await UniTask.DelayFrame(SettleFrames, cancellationToken: cancellationToken);
+            if (_demo.FestiveRoom)
+            {
+                await _launcher.LaunchFestiveAsync(cancellationToken);
+                return;
+            }
+
             _settings.SetEnvironment(_demo.VirtualRoom ? HuntEnvironment.Virtual : HuntEnvironment.Ar);
             await _launcher.LaunchAsync(cancellationToken);
         }

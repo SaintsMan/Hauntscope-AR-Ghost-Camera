@@ -46,6 +46,40 @@ namespace Hauntscope.Tests.EditMode
         }
 
         [Test]
+        public void PauseManually_Always_RemembersThePauseButton()
+        {
+            _pause.PauseManually();
+
+            Assert.AreEqual(QuitReason.Pause, _pause.MenuOpenedBy);
+        }
+
+        [Test]
+        public void TogglePause_FromTheHunt_RemembersBack()
+        {
+            _pause.TogglePause();
+
+            Assert.AreEqual(QuitReason.Back, _pause.MenuOpenedBy);
+        }
+
+        [Test]
+        public void ApplicationPaused_MenuAlreadyOpen_KeepsWhatOpenedIt()
+        {
+            _pause.PauseManually();
+
+            _lifecycle.Pause();
+
+            Assert.AreEqual(QuitReason.Pause, _pause.MenuOpenedBy);
+        }
+
+        [Test]
+        public void ApplicationPaused_DuringTheHunt_RemembersBackground()
+        {
+            _lifecycle.Pause();
+
+            Assert.AreEqual(QuitReason.Background, _pause.MenuOpenedBy);
+        }
+
+        [Test]
         public void Resume_AfterManualPause_IsNotPaused()
         {
             _pause.PauseManually();

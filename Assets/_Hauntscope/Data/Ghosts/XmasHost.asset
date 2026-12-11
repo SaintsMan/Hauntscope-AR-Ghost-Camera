@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6498942b478c1142b53ff236e671a09, type: 3}
+  m_Name: XmasHost
+  m_EditorClassIdentifier: Hauntscope.Gameplay::Hauntscope.Gameplay.Config.GhostData
+  _id: xmas_host
+  _nameKey: ghost.xmas_host.name
+  _descriptionKey: ghost.xmas_host.description
+  _icon: {fileID: 21300000, guid: 880c70c6613233f40b3c5b1c27b0ceb2, type: 3}
+  _rarity: 2
+  _prefab: {fileID: 8024714304413427048, guid: 121ddb38aeb88ce49925060bc74f380b, type: 3}
+  _rimColor: {r: 1, g: 0.47843137, b: 0.101960786, a: 1}
+  _voice:
+    _whisper: {fileID: 8300000, guid: acf78421e87ae2c4a8ca529e53f54787, type: 3}
+    _ability: {fileID: 8300000, guid: bffbfe9262203384aa68c8a315afc6f8, type: 3}
+    _scare: {fileID: 8300000, guid: e06dcc65d80f54f4d92bb2eb9e956e9c, type: 3}
+    _capture: {fileID: 8300000, guid: cffde53cf1f0df44b92b9341a8e54ea1, type: 3}
+    _escape: {fileID: 8300000, guid: 6bed01c095596f54ea81bf22a4331954, type: 3}
+    _stagger: {fileID: 8300000, guid: b5d3ac55c5c331044a923a08ea0f9144, type: 3}
+    _evp: {fileID: 8300000, guid: 8a8af998977e06449bf5481b431a2111, type: 3}
+  _canHide: 0
+  _canScare: 0
+  _nightOnly: 0
+  _photoOnly: 0
+  _hasOwnHide: 0
+  _seasonEvent: xmas
+  _carvesFace: 0
+  _hide:
+    _chance: 0.3
+    _cooldown: 20
+    _durationMin: 6
+    _durationMax: 10
+    _floorClearanceMin: 0.02
+    _floorClearanceMax: 0.15
+    _revealRange: 1.2
+    _flushStagger: 1
+    _minDistance: 2
+    _wallOffset: 0.35
+    _cornerInset: 0.4
+  _motion:
+    _moveSpeed: 0.55
+    _fleeSpeed: 1.8
+    _hoverHeightMin: 0.4
+    _hoverHeightMax: 0.8
+    _bodyBottom: -0.36
+    _bodyTop: 0.3101657
+  _detection:
+    _emfRange: 6
+    _revealRange: 3
+  _capture:
+    _resistance: 1.5
+    _reward: 120
+    _surgeJerk: 0.3
+  _dossier:
+    _rumorKey: ghost.xmas_host.rumor
+    _behaviorKey: ghost.xmas_host.behavior
+    _tacticsKey: ghost.xmas_host.tactics
+    _classifiedKey: ghost.xmas_host.classified
+    _tipKey: ghost.xmas_host.tip
+    _bestToolKey: ghost.xmas_host.best_tool
+    _threat: 4
+  _abilities:
+  - {fileID: 11400000, guid: 1d2ba7b8a5f048d4da7456e112c6cebb, type: 2}

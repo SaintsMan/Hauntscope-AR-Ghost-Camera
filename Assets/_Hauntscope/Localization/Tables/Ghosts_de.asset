@@ -573,6 +573,208 @@ MonoBehaviour:
       mit der Linse in kurzen St\xF6\xDFen."
     m_Metadata:
       m_Items: []
+  - m_Id: 23907832008007680
+    m_Localized: "Schneefl\xE4mmchen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832117059584
+    m_Localized: Eine scheue Lichtflocke, die die Lichter am Baum liebt.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832117059585
+    m_Localized: "Die Nachbarn schw\xF6ren: Nach Mitternacht blinken die Lichter
+      am Baum von allein."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832117059586
+    m_Localized: "Schwebt zwischen Baum und Fenster und hinterl\xE4sst eine Spur
+      winziger Frostflocken."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832117059587
+    m_Localized: "Warte am Baum: Es kehrt immer zu den Lichtern zur\xFCck."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832117059588
+    m_Localized: Linse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832117059589
+    m_Localized: "Zerflie\xDFt zu warmem Licht, wenn man es f\xE4ngt. Harmlos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832117059590
+    m_Localized: "Das Schneefl\xE4mmchen liebt den Baum. Such es dort."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832117059591
+    m_Localized: Frost-Poltergeist
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832117059592
+    m_Localized: "L\xE4sst die Kugeln klirren und malt Frost aufs Glas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832117059593
+    m_Localized: "Jedes Jahr landet eine Kugel auf dem Boden. Niemand hat sie ber\xFChrt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832117059594
+    m_Localized: 'Spielt mit Festlichem: Achte auf klirrende Kugeln und ein Klopfen.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253888
+    m_Localized: Es springt von Ort zu Ort. Halte den Strahl auf ihn, sobald er sichtbar
+      wird.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253889
+    m_Localized: EMF und der Strahl
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253890
+    m_Localized: "Liebt Geschenkboxen. Ein Geschenkk\xF6der h\xE4lt ihn auf Trab."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253891
+    m_Localized: "H\xF6rst du die Kugeln klirren? Der Poltergeist ist am Baum."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253892
+    m_Localized: Kerzengeist
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253893
+    m_Localized: Ein warmes Flackern, das sich versteckt, sobald man es direkt ansieht.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253894
+    m_Localized: "In der alten Villa z\xFCnden sich die Kerzen in langen Wintern\xE4chten
+      von selbst an."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253895
+    m_Localized: "Erlischt wie eine ausgepustete Kerze und flammt in der N\xE4he
+      wieder auf."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253896
+    m_Localized: Beobachte, wo das Licht wiederkehrt, und richte die Linse dorthin.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253897
+    m_Localized: Linse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253898
+    m_Localized: "Sanftm\xFCtig. Alte Aufzeichnungen nennen ihn den H\xFCter der
+      Kerzen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253899
+    m_Localized: "Der Kerzengeist erlischt. Achte auf das n\xE4chste Flackern."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253900
+    m_Localized: Schneesturm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253901
+    m_Localized: Ein Schneewirbel mit Augen. Schnell, kalt, nie still.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253902
+    m_Localized: "In windstillen N\xE4chten schwingen T\xFCren auf und ein kalter
+      Zug fegt durchs Haus."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253903
+    m_Localized: "Rast in pl\xF6tzlichen Schneeb\xF6en durch den Raum."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253904
+    m_Localized: "Lass ihn rasen und fang ihn, w\xE4hrend er verschnauft."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253905
+    m_Localized: Der Strahl
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253906
+    m_Localized: "Beruhigt sich am Kamin. Niemand wei\xDF, warum."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253907
+    m_Localized: Nach einem Spurt wird der Schneesturm langsamer. Das ist dein Moment.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253908
+    m_Localized: Sterngast
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253909
+    m_Localized: Ein goldener Funke, der von der Baumspitze gefallen ist.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253910
+    m_Localized: "Er besucht nur Leute, die den Adventskalender sieben Tage in Folge
+      \xF6ffnen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253911
+    m_Localized: "H\xFCpft in einem Schauer goldener Funken von Ort zu Ort."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253912
+    m_Localized: 'Folge den Funken: Er taucht dort wieder auf, wo sie sich legen.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253913
+    m_Localized: EMF
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253914
+    m_Localized: Ein seltener Gast der Saison. Erschreckt niemanden.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253915
+    m_Localized: Der Sterngast springt umher. Achte darauf, wo die Funken fallen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253916
+    m_Localized: Herr der Stube
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253917
+    m_Localized: "Der alte Hausgeist, der die Stube jeden Winter warm h\xE4lt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253918
+    m_Localized: Er zeigt sich nur, wenn die ganze Winterschar versammelt ist.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253919
+    m_Localized: "Geht vom Baum zum Kamin und pr\xFCft, ob alles an seinem Platz
+      ist."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253920
+    m_Localized: Er ist stark, aber langsam. Halte den Strahl und lass nicht los.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253921
+    m_Localized: Der Strahl
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253922
+    m_Localized: "Erscheint nach 12 gefangenen Wintergeistern. Fang ihn f\xFCr den
+      Event-Pokal."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253923
+    m_Localized: "Der Herr der Stube ist z\xE4h. Halte den Strahl auf ihn."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

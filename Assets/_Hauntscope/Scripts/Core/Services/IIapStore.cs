@@ -17,6 +17,10 @@ namespace Hauntscope.Core.Services
         // A purchase the player started did not go through: closed by the player, or refused by the store.
         event Action<IapFailure> PurchaseFailed;
 
+        // Connecting to the store (or fetching its products) failed; the store retries by itself. The reason is the
+        // store's own word for it ("PurchasingUnavailable", "BillingUnavailable", "NoProductsAvailable"...).
+        event Action<string> ConnectFailed;
+
         void Initialize(IReadOnlyList<IapProduct> products, Func<IapOrder, bool> deliver);
 
         // The store's localized price, or empty while it is unknown.

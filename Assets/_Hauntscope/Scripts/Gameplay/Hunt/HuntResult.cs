@@ -20,8 +20,10 @@ namespace Hauntscope.Gameplay.Hunt
             int photoEvidence = 0,
             float nightMultiplier = 1f,
             float shiftMultiplier = 1f,
-            bool evpEvidence = false)
+            bool evpEvidence = false,
+            QuitReason quitReason = QuitReason.None)
         {
+            QuitReason = quitReason;
             EvpEvidence = evpEvidence;
             NightMultiplier = nightMultiplier;
             ShiftMultiplier = shiftMultiplier;
@@ -76,6 +78,11 @@ namespace Hauntscope.Gameplay.Hunt
         // A take with the ghost's voice on it: evidence towards declassifying its file.
         public bool EvpEvidence { get; }
 
+        // The player walked out of the hunt from the pause menu: the ghost left, the card shows it as an escape.
+        public QuitReason QuitReason { get; }
+
+        public bool IsAbandoned => QuitReason != QuitReason.None;
+
         public int BaseReward => Outcome == HuntOutcome.Captured ? Ghost.Capture.Reward : 0;
 
         public int CaptureReward => Mathf.RoundToInt(BaseReward * RewardMultiplier * NightMultiplier * ShiftMultiplier) * Doubling;
@@ -95,7 +102,7 @@ namespace Hauntscope.Gameplay.Hunt
         public HuntResult WithDoubledCapture()
         {
             return new HuntResult(Outcome, Ghost, Duration, IsFirstCapture, Found, RewardMultiplier, true, IsDeclassified,
-                BestPhoto, PhotoReward, PhotoEvidence, NightMultiplier, ShiftMultiplier, EvpEvidence);
+                BestPhoto, PhotoReward, PhotoEvidence, NightMultiplier, ShiftMultiplier, EvpEvidence, QuitReason);
         }
     }
 }

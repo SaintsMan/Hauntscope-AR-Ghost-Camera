@@ -14,6 +14,8 @@ namespace Hauntscope.Gameplay.Season
         [SerializeField] private bool _virtualRoom = true;
         [SerializeField, Min(0)] private int _candy;
         [SerializeField] private bool _quiet = true;
+        [SerializeField] private bool _holiday;
+        [SerializeField] private bool _festiveRoom;
 
         public static DemoSwitches Off => new DemoSwitches();
 
@@ -35,6 +37,12 @@ namespace Hauntscope.Gameplay.Season
         // No tutorial cards, field tips or menu popups on the way.
         public bool Quiet => _quiet;
 
-        public bool IsOn => _halloween || _autoStart || _candy > 0 || !string.IsNullOrEmpty(_ghost);
+        // «Holiday Nights» runs whatever Remote Config and the calendar say.
+        public bool Holiday => _holiday;
+
+        // The auto-started Virtual Room hunt goes to the festive parlor instead of the studio.
+        public bool FestiveRoom => _festiveRoom;
+
+        public bool IsOn => _halloween || _holiday || _autoStart || _candy > 0 || !string.IsNullOrEmpty(_ghost);
     }
 }

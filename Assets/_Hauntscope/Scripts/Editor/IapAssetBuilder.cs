@@ -19,6 +19,10 @@ namespace Hauntscope.Editor
         private const string FieldKitId = "field_kit";
         private const string LaserSpectreId = "laser_spectre";
 
+        // The «Holiday bundle» of Holiday Nights: its asset is made by HolidayAssetBuilder (GDD 5.45), listed here so the
+        // Play catalog check (Tools/PlayIap) finds every product the game sells.
+        internal const string HolidayBundleId = "holiday_bundle";
+
         private static readonly PackRecipe[] Packs =
         {
             new PackRecipe("ecto_vial", "IapEctoVial", 0.99f, 500, 0, string.Empty),

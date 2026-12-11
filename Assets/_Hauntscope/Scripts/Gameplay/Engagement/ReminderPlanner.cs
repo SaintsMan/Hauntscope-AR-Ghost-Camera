@@ -15,6 +15,9 @@ namespace Hauntscope.Gameplay.Engagement
         public const string Tape = "tape";
         public const string Witching = "witching";
 
+        // Also the deep link the tap follows (DeepLinks.Advent).
+        public const string Advent = "advent";
+
         private readonly NotificationConfig _config;
         private readonly RemoteTuning _tuning;
         private readonly List<PlannedReminder> _candidates = new List<PlannedReminder>();
@@ -38,6 +41,10 @@ namespace Hauntscope.Gameplay.Engagement
             if (!facts.RationClaimedToday && evening >= earliest)
                 _candidates.Add(new PlannedReminder(Ration, OutOfQuietHours(evening)));
             _candidates.Add(new PlannedReminder(Ration, OutOfQuietHours(tomorrow)));
+
+            // The advent window of tomorrow, in the evening so it does not crowd the morning ration.
+            if (facts.AdventTomorrow)
+                _candidates.Add(new PlannedReminder(Advent, OutOfQuietHours(now.Date.AddDays(1).AddHours(_config.EveningHour))));
 
             if (facts.UnheardTapes > 0)
                 _candidates.Add(new PlannedReminder(Tape, OutOfQuietHours(now.Date.AddDays(1).AddHours(_config.TapeHour))));

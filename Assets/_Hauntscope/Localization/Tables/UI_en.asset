@@ -211,7 +211,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 70994242174978
-    m_Localized: QUIT TO MENU
+    m_Localized: END HUNT
     m_Metadata:
       m_Items: []
   - m_Id: 70994242174979
@@ -1919,6 +1919,300 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 13821888357720065
     m_Localized: INSTALL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833207578624
+    m_Localized: HOLIDAY NIGHTS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933696
+    m_Localized: 'DAYS LEFT: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933697
+    m_Localized: LAST DAY!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933698
+    m_Localized: GHOSTS {0}/{1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933699
+    m_Localized: TROPHY WON
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933700
+    m_Localized: HOLIDAY NIGHTS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933701
+    m_Localized: Event ends in {0} days
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933702
+    m_Localized: Last day of the event!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933703
+    m_Localized: The event is over. Skins and the trophy stay yours.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933704
+    m_Localized: WINTER GHOSTS {0}/{1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933705
+    m_Localized: '{0} more and the Parlor Host appears'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933706
+    m_Localized: The Parlor Host is waiting in the parlor!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933707
+    m_Localized: 'Trophy won: the Parlor Host'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933708
+    m_Localized: ENTER THE PARLOR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933709
+    m_Localized: ADVENT CALENDAR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933710
+    m_Localized: BUNDLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933711
+    m_Localized: AR LURE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933712
+    m_Localized: DAILY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933713
+    m_Localized: FILTER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933714
+    m_Localized: HUD SKIN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933715
+    m_Localized: '{0} - BUY'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933716
+    m_Localized: '{0} ECTO - BUY'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933717
+    m_Localized: YOU HAVE {0} - MORE FOR {1} ECTO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933718
+    m_Localized: Free gift lure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933719
+    m_Localized: WATCH A VIDEO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933720
+    m_Localized: "Video is loading\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933721
+    m_Localized: NEXT ONE TOMORROW
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933722
+    m_Localized: TAP TO WEAR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128000
+    m_Localized: WORN - TAP TO TAKE OFF
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128001
+    m_Localized: '{0} ECTO - BUY'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128002
+    m_Localized: EVENT IS OVER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128003
+    m_Localized: Christmas tree
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128004
+    m_Localized: Gift box
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128005
+    m_Localized: Candle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128006
+    m_Localized: Sled
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128007
+    m_Localized: Frosted lens
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128008
+    m_Localized: Snow in the shot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128009
+    m_Localized: Festive frame
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128010
+    m_Localized: Frosty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128011
+    m_Localized: Garland
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128012
+    m_Localized: LURE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128013
+    m_Localized: ADVENT CALENDAR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128014
+    m_Localized: A new window every day. Missed one? You can still open it tomorrow.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128015
+    m_Localized: STREAK {0}/{1} - STAR GUEST
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128016
+    m_Localized: STAR GUEST EARNED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128017
+    m_Localized: OPEN THE WINDOW
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128018
+    m_Localized: SEE YOU TOMORROW
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128019
+    m_Localized: The next window opens tomorrow.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128020
+    m_Localized: +{0} ECTOPLASM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128021
+    m_Localized: "Lure \xAB{0}\xBB \xD7{1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128022
+    m_Localized: "Filter \xAB{0}\xBB"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128023
+    m_Localized: 'Guest of the day: {0}. Comes to your next hunt.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128024
+    m_Localized: "{0} \xD7{1} and +{2} ectoplasm"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128025
+    m_Localized: 7 days in a row! {0} comes to your next hunt.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128026
+    m_Localized: WINTER GHOSTS {0}/{1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128027
+    m_Localized: +{0} ECTO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128028
+    m_Localized: GIFT +{0} ECTO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128029
+    m_Localized: 'GIFT: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128030
+    m_Localized: 'TROPHY: THE PARLOR HOST'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128031
+    m_Localized: THE PARLOR HOST IS WAITING!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128032
+    m_Localized: "\xD72 GIFT"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128033
+    m_Localized: +{0} ECTO RECEIVED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128034
+    m_Localized: POSTCARD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128035
+    m_Localized: HOLIDAY NIGHTS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128036
+    m_Localized: I caught {0} on a Holiday Night! Hunted with Hauntscope. {1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128037
+    m_Localized: Share the postcard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128038
+    m_Localized: A new advent window is open
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128039
+    m_Localized: A winter gift is waiting. Open it today or tomorrow to keep your
+      streak.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833593454592
+    m_Localized: A winter gift is waiting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833593454593
+    m_Localized: Open today's advent window before the streak breaks.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833593454594
+    m_Localized: "Connecting to the store\u2026 Payment will open in a moment."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833593454595
+    m_Localized: Purchases need the latest Google Play. Update it in the Play Store
+      and try again.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 27862291742449664
+    m_Localized: The ghost is still nearby. Tap HUNT AGAIN.
     m_Metadata:
       m_Items: []
   references:

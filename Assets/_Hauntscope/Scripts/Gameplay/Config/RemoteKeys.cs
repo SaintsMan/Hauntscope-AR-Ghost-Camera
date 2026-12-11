@@ -36,6 +36,14 @@ namespace Hauntscope.Gameplay.Config
         public const string HalloweenPricePrefix = "halloween_price_";
         public const string HalloweenWelcomeCandy = "halloween_welcome_candy";
         public const string HalloweenJackFromHunt = "halloween_jack_from_hunt";
+        // «Holiday Nights» (GDD 5.45): runs on HolidayConfig's dates unless the console moves or switches it off.
+        public const string XmasEnabled = "xmas_enabled";
+        public const string XmasStart = "xmas_start";
+        public const string XmasEnd = "xmas_end";
+        public const string XmasGhostPercent = "xmas_ghost_percent";
+        public const string XmasGhostFromHunt = "xmas_ghost_from_hunt";
+        public const string XmasGoal = "xmas_goal";
+        public const string XmasPricePrefix = "xmas_price_";
         // The first-catch balance (RookieConfig): how much help a new agent gets and for how long.
         public const string BeamedFleeScale = "beamed_flee_scale";
         public const string RookieFadeCaptures = "rookie_fade_captures";
@@ -62,6 +70,7 @@ namespace Hauntscope.Gameplay.Config
         // The first hunt's rescue (TutorialConfig): a stuck new agent is never left alone with an unseen ghost.
         public const string TutorialWalkTimeout = "tutorial_walk_timeout_s";
         public const string TutorialGhostCall = "tutorial_ghost_call_s";
+        public const string TutorialBeamAssist = "tutorial_beam_assist_s";
         public const string FirstGhostUntilCatch = "first_ghost_until_catch";
         public const string FirstGhostDistance = "first_ghost_distance_m";
         public const string StarterOfferOnCatch = "starter_offer_on_catch";
@@ -89,6 +98,8 @@ namespace Hauntscope.Gameplay.Config
         public const int MaxCandyPerHunt = 10;
         public const int MaxWelcomeCandy = 100;
         public const int MaxPrice = 1000;
+        public const int MaxEctoplasmPrice = 100000;
+        public const int MaxHolidayGoal = 100;
         public const float MaxMultiplier = 5f;
         public const float MaxLeashMeters = 10f;
         public const float MaxGhostDistance = 10f;

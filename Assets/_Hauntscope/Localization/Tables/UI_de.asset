@@ -215,7 +215,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 70994242174978
-    m_Localized: "ZUM MEN\xDC"
+    m_Localized: JAGD BEENDEN
     m_Metadata:
       m_Items: []
   - m_Id: 70994242174979
@@ -1899,6 +1899,302 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 13821888357720065
     m_Localized: INSTALLIEREN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833207578624
+    m_Localized: "FESTN\xC4CHTE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933696
+    m_Localized: NOCH {0} TAGE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933697
+    m_Localized: LETZTER TAG!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933698
+    m_Localized: GEISTER {0}/{1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933699
+    m_Localized: POKAL GEHOLT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933700
+    m_Localized: "FESTN\xC4CHTE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933701
+    m_Localized: 'Tage bis zum Event-Ende: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933702
+    m_Localized: Letzter Tag des Events!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933703
+    m_Localized: Das Event ist vorbei. Skins und Pokal bleiben dir erhalten.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933704
+    m_Localized: WINTERGEISTER {0}/{1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933705
+    m_Localized: Noch {0} und der Herr der Stube erscheint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933706
+    m_Localized: Der Herr der Stube wartet in der Stube!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933707
+    m_Localized: 'Pokal gewonnen: Herr der Stube'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933708
+    m_Localized: IN DIE STUBE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933709
+    m_Localized: ADVENTSKALENDER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933710
+    m_Localized: SET
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933711
+    m_Localized: "AR-K\xD6DER"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933712
+    m_Localized: "T\xC4GLICH"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933713
+    m_Localized: FILTER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933714
+    m_Localized: HUD-SKIN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933715
+    m_Localized: '{0} - KAUFEN'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933716
+    m_Localized: '{0} EKTO - KAUFEN'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933717
+    m_Localized: "DU HAST {0} - MEHR F\xDCR {1} EKTO"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933718
+    m_Localized: "Gratis-Geschenkk\xF6der"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933719
+    m_Localized: VIDEO ANSEHEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933720
+    m_Localized: "Video l\xE4dt\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933721
+    m_Localized: "N\xC4CHSTER: MORGEN"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933722
+    m_Localized: ZUM ANLEGEN TIPPEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128000
+    m_Localized: ANGELEGT - ZUM ABLEGEN TIPPEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128001
+    m_Localized: '{0} EKTO - KAUFEN'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128002
+    m_Localized: EVENT BEENDET
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128003
+    m_Localized: Tannenbaum
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128004
+    m_Localized: Geschenk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128005
+    m_Localized: Kerze
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128006
+    m_Localized: Schlitten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128007
+    m_Localized: Eisige Linse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128008
+    m_Localized: Schnee im Bild
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128009
+    m_Localized: Festlicher Rahmen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128010
+    m_Localized: Frostig
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128011
+    m_Localized: Girlande
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128012
+    m_Localized: "K\xD6DER"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128013
+    m_Localized: ADVENTSKALENDER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128014
+    m_Localized: "Jeden Tag ein neues T\xFCrchen. Eins verpasst? Du kannst es morgen
+      noch \xF6ffnen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128015
+    m_Localized: SERIE {0}/{1} - STERNGAST
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128016
+    m_Localized: STERNGAST ERHALTEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128017
+    m_Localized: "T\xDCRCHEN \xD6FFNEN"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128018
+    m_Localized: BIS MORGEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128019
+    m_Localized: "Das n\xE4chste T\xFCrchen \xF6ffnet sich morgen."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128020
+    m_Localized: +{0} EKTOPLASMA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128021
+    m_Localized: "K\xF6der \u201E{0}\u201C \xD7{1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128022
+    m_Localized: "Filter \u201E{0}\u201C"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128023
+    m_Localized: "Gast des Tages: {0}. Kommt bei deiner n\xE4chsten Jagd."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128024
+    m_Localized: "{0} \xD7{1} und +{2} Ektoplasma"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128025
+    m_Localized: "7 Tage in Folge! {0} kommt bei deiner n\xE4chsten Jagd."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128026
+    m_Localized: WINTERGEISTER {0}/{1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128027
+    m_Localized: +{0} EKTO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128028
+    m_Localized: GESCHENK +{0} EKTO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128029
+    m_Localized: 'GESCHENK: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128030
+    m_Localized: 'POKAL: HERR DER STUBE'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128031
+    m_Localized: DER HERR DER STUBE WARTET!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128032
+    m_Localized: "\xD72 GESCHENK"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128033
+    m_Localized: +{0} EKTO ERHALTEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128034
+    m_Localized: POSTKARTE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128035
+    m_Localized: "FESTN\xC4CHTE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128036
+    m_Localized: Ich habe {0} in einer Festnacht gefangen! Gejagt mit Hauntscope.
+      {1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128037
+    m_Localized: Postkarte teilen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128038
+    m_Localized: "Ein neues Adventst\xFCrchen ist offen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128039
+    m_Localized: "Ein Wintergeschenk wartet auf dich. \xD6ffne es heute oder morgen,
+      damit deine Serie nicht rei\xDFt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833593454592
+    m_Localized: Ein Wintergeschenk wartet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833593454593
+    m_Localized: "\xD6ffne das heutige T\xFCrchen, bevor deine Serie rei\xDFt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833593454594
+    m_Localized: "Verbinde mit dem Store\u2026 Die Zahlung \xF6ffnet sich gleich."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833593454595
+    m_Localized: "F\xFCr K\xE4ufe wird das neueste Google Play ben\xF6tigt. Aktualisiere
+      es im Play Store und versuche es erneut."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 27862291742449664
+    m_Localized: "Der Geist ist noch in der N\xE4he. Tippe auf NOCH MAL."
     m_Metadata:
       m_Items: []
   references:

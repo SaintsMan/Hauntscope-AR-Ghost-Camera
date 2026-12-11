@@ -1,0 +1,5 @@
+Ein kleines Update 1.1.1, vor allem für Neueinsteiger.
+• Den ersten Geist fängst du schneller: Das Tutorial hat weniger Schritte, Hinweise kommen früher.
+• Klappt der STRAHL-Schritt nicht, holt das Spiel den Geist näher heran und schaltet den Strahl selbst ein.
+• „Jagd beenden“ im Pausenmenü öffnet jetzt die Karte ENTKOMMEN: zweite Chance per Video, noch mal versuchen oder zurück ins Menü.
+• Behoben: Manchmal starteten keine Werbevideos und der Bonus war nicht verfügbar.

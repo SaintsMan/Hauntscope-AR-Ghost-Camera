@@ -9,5 +9,7 @@ namespace Hauntscope.Gameplay.Ads
         public const string Contract = "contract";
         public const string Emergency = "emergency";
         public const string Escape = "escape";
+        public const string HolidayGift = "holiday_gift";
+        public const string HolidayLure = "holiday_lure";
     }
 }

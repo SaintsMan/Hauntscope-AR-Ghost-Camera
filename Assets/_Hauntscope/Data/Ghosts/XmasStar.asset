@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6498942b478c1142b53ff236e671a09, type: 3}
+  m_Name: XmasStar
+  m_EditorClassIdentifier: Hauntscope.Gameplay::Hauntscope.Gameplay.Config.GhostData
+  _id: xmas_star
+  _nameKey: ghost.xmas_star.name
+  _descriptionKey: ghost.xmas_star.description
+  _icon: {fileID: 21300000, guid: b7f93e64e72ab2e45b054ee3f6902231, type: 3}
+  _rarity: 1
+  _prefab: {fileID: 5023945639416516653, guid: 21521c798107f3642a1f2aae000dc4c1, type: 3}
+  _rimColor: {r: 1, g: 0.81960785, b: 0.4, a: 1}
+  _voice:
+    _whisper: {fileID: 8300000, guid: e90af1287e2981f47a4c83ce23f0f531, type: 3}
+    _ability: {fileID: 0}
+    _scare: {fileID: 8300000, guid: 1877396589f32704484706fdb7d91a19, type: 3}
+    _capture: {fileID: 8300000, guid: 9bb640e006e0c554dafee79c1b9a364d, type: 3}
+    _escape: {fileID: 8300000, guid: b8396b4df1219d144844a92e5c68cc3a, type: 3}
+    _stagger: {fileID: 8300000, guid: 32c15b1ccb8d44e409b5a27f23470ab5, type: 3}
+    _evp: {fileID: 8300000, guid: 30ffec9e6268bb044bbf587b9b802110, type: 3}
+  _canHide: 0
+  _canScare: 0
+  _nightOnly: 0
+  _photoOnly: 0
+  _hasOwnHide: 0
+  _seasonEvent: xmas
+  _carvesFace: 0
+  _hide:
+    _chance: 0.3
+    _cooldown: 20
+    _durationMin: 6
+    _durationMax: 10
+    _floorClearanceMin: 0.02
+    _floorClearanceMax: 0.15
+    _revealRange: 1.2
+    _flushStagger: 1
+    _minDistance: 2
+    _wallOffset: 0.35
+    _cornerInset: 0.4
+  _motion:
+    _moveSpeed: 0.55
+    _fleeSpeed: 1.6
+    _hoverHeightMin: 0.9
+    _hoverHeightMax: 1.6
+    _bodyBottom: -0.275
+    _bodyTop: 0.275
+  _detection:
+    _emfRange: 6
+    _revealRange: 3
+  _capture:
+    _resistance: 1
+    _reward: 40
+    _surgeJerk: 0.15
+  _dossier:
+    _rumorKey: ghost.xmas_star.rumor
+    _behaviorKey: ghost.xmas_star.behavior
+    _tacticsKey: ghost.xmas_star.tactics
+    _classifiedKey: ghost.xmas_star.classified
+    _tipKey: ghost.xmas_star.tip
+    _bestToolKey: ghost.xmas_star.best_tool
+    _threat: 2
+  _abilities:
+  - {fileID: 11400000, guid: 91930946d8c997145addb90787fd4e01, type: 2}

@@ -4,6 +4,7 @@ using Hauntscope.Gameplay.Environment;
 using Hauntscope.Gameplay.Hunt;
 using Hauntscope.Gameplay.Progress;
 using Hauntscope.Gameplay.Store;
+using Hauntscope.Gameplay.Tools;
 using Hauntscope.Tests.EditMode.Fakes;
 using NUnit.Framework;
 using UnityEditor;
@@ -24,6 +25,8 @@ namespace Hauntscope.Tests.EditMode
         private FakeSaveService _save;
         private UnfinishedHuntLog _log;
         private PlayerProgress _progress;
+        private HuntPause _pause;
+        private TutorialFlow _tutorial;
 
         [SetUp]
         public void SetUp()
@@ -42,13 +45,82 @@ namespace Hauntscope.Tests.EditMode
             _log = new UnfinishedHuntLog(_save, _analytics);
             _progress = new PlayerProgress();
             var beam = TestConfigs.Beam(_session, _fixture.Camera, TestConfigs.Tools(), new HuntModifiers());
-            _hunt = new HuntAnalytics(_session, _options, _analytics, _reporter, beam, _progress, _lifecycle, _log);
+            _pause = new HuntPause(new FakeTrackingStatus(), _lifecycle, new TrackingConfig(0.5f), new FakeAdsService());
+            _pause.Start();
+            var camera = new FakeCameraPose { Position = new Vector3(0f, 1.5f, 0f), Forward = Vector3.forward };
+            var radar = new EmfRadar(camera, new FakeRandom(), new EmfConfig(5, 0.6f, 0f, 0.2f, 1.2f, 0.1f, 1f, 1.3f, 4));
+            _tutorial = new TutorialFlow(_session, radar, camera, _pause, _options, _progress, new PlayerProgressRepository(_save),
+                new TutorialConfig(1f, 3, 0.5f, 3f), TestConfigs.Toolbelt(_session, camera), new RemoteTuning(new FakeRemoteValues()));
+            _hunt = new HuntAnalytics(_session, _options, _analytics, _reporter, beam, _progress, _lifecycle, _log, _pause, _tutorial);
         }
 
         [TearDown]
         public void TearDown()
         {
+            _pause.Dispose();
             Object.DestroyImmediate(_data);
+        }
+
+        [Test]
+        public void Finish_LeftFromThePauseMenu_LogsQuitWithTheReason()
+        {
+            _hunt.Start();
+            _session.Begin(_fixture.Ghost, _data);
+            _session.MarkLeft(QuitReason.Back);
+
+            _session.Finish(HuntOutcome.Escaped);
+
+            Assert.AreEqual("quit", _analytics.ParameterOf(AnalyticsNames.HuntEnd, AnalyticsNames.Outcome));
+            Assert.AreEqual("back", _analytics.ParameterOf(AnalyticsNames.HuntEnd, AnalyticsNames.QuitReasonParameter));
+        }
+
+        [Test]
+        public void Finish_Escaped_HasNoQuitReason()
+        {
+            _hunt.Start();
+            _session.Begin(_fixture.Ghost, _data);
+
+            _session.Finish(HuntOutcome.Escaped);
+
+            Assert.AreEqual("escaped", _analytics.ParameterOf(AnalyticsNames.HuntEnd, AnalyticsNames.Outcome));
+            Assert.IsNull(_analytics.ParameterOf(AnalyticsNames.HuntEnd, AnalyticsNames.QuitReasonParameter));
+        }
+
+        [Test]
+        public void Dispose_MidHuntFromThePauseButton_LogsQuitWithPause()
+        {
+            _hunt.Start();
+            _session.Begin(_fixture.Ghost, _data);
+            _pause.PauseManually();
+
+            _hunt.Dispose();
+
+            Assert.AreEqual("pause", _analytics.ParameterOf(AnalyticsNames.HuntEnd, AnalyticsNames.QuitReasonParameter));
+        }
+
+        [Test]
+        public void Finish_FirstHuntMidLesson_LogsTheLessonStep()
+        {
+            _tutorial.Start();
+            _hunt.Start();
+            _session.Begin(_fixture.Ghost, _data);
+
+            _session.Finish(HuntOutcome.Escaped);
+
+            Assert.AreEqual("follow_emf", _analytics.ParameterOf(AnalyticsNames.HuntEnd, AnalyticsNames.Step));
+        }
+
+        [Test]
+        public void Paused_MidHunt_TheNextLaunchLogsBackgroundAsTheReason()
+        {
+            _hunt.Start();
+            _session.Begin(_fixture.Ghost, _data);
+            _lifecycle.Pause();
+            var analytics = new FakeAnalyticsService();
+
+            new UnfinishedHuntLog(_save, analytics).Start();
+
+            Assert.AreEqual("background", analytics.ParameterOf(AnalyticsNames.HuntEnd, AnalyticsNames.QuitReasonParameter));
         }
 
         [Test]

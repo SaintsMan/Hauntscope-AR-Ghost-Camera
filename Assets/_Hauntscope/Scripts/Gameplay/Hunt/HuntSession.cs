@@ -36,6 +36,9 @@ namespace Hauntscope.Gameplay.Hunt
 
         public bool HasScared { get; private set; }
 
+        // Set when the player left from the pause menu and the ghost is on its way out; the result carries it.
+        public QuitReason LeftBy { get; private set; }
+
         public event Action Scared;
 
         // The lens revealed the ghost for the first time this hunt.
@@ -44,6 +47,7 @@ namespace Hauntscope.Gameplay.Hunt
         public void Begin(Ghost ghost, GhostData data, bool isPlayersFirstHunt = false, bool isWitchingHour = false, bool isRematch = false)
         {
             IsRematch = isRematch;
+            LeftBy = QuitReason.None;
             IsWitchingHour = isWitchingHour;
             GhostData = data;
             Elapsed = 0f;
@@ -70,7 +74,14 @@ namespace Hauntscope.Gameplay.Hunt
         {
             var captured = outcome == HuntOutcome.Captured;
             _result.Value = new HuntResult(outcome, GhostData, Elapsed, isFirstCapture && captured, found, rewardMultiplier, false,
-                isDeclassified, bestPhoto, photoReward, photoEvidence, nightMultiplier, shiftMultiplier, evpEvidence);
+                isDeclassified, bestPhoto, photoReward, photoEvidence, nightMultiplier, shiftMultiplier, evpEvidence,
+                captured ? QuitReason.None : LeftBy);
+        }
+
+        public void MarkLeft(QuitReason reason)
+        {
+            if (_result.Value == null)
+                LeftBy = reason;
         }
 
         // The ghost was revealed in the lens during this hunt: its Bestiary file opens its behaviour section.
@@ -125,6 +136,7 @@ namespace Hauntscope.Gameplay.Hunt
             Elapsed = 0f;
             IsHuntAgainRequested = false;
             HasScared = false;
+            LeftBy = QuitReason.None;
             _result.Value = null;
         }
     }

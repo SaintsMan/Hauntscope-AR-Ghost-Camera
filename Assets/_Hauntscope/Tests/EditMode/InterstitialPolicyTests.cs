@@ -10,9 +10,9 @@ namespace Hauntscope.Tests.EditMode
 {
     public sealed class InterstitialPolicyTests
     {
-        private const int EveryHunts = 3;
-        private const float MinInterval = 150f;
-        private const int MinSessions = 3;
+        private const int EveryHunts = 1;
+        private const float MinInterval = 60f;
+        private const int MinSessions = 1;
 
         private AdPacing _pacing;
         private FakeClock _clock;
@@ -27,10 +27,61 @@ namespace Hauntscope.Tests.EditMode
         }
 
         [Test]
-        public void ShouldShow_NewPlayer_IsFalse()
+        public void ShouldShow_BeforeTheFirstHunt_IsFalse()
         {
             var policy = CreatePolicy(sessions: MinSessions - 1);
             Hunts(EveryHunts);
+
+            Assert.IsFalse(policy.ShouldShow());
+        }
+
+        [Test]
+        public void ShouldShow_AfterTheFirstHunt_IsTrue()
+        {
+            var policy = CreatePolicy(sessions: 1);
+            Hunts(1);
+
+            Assert.IsTrue(policy.ShouldShow());
+        }
+
+        [Test]
+        public void ShouldShow_NextHuntWithinAMinuteOfTheLastAd_IsFalse()
+        {
+            var policy = CreatePolicy(sessions: 2);
+            _pacing.MarkShown(_clock.UtcNow, true);
+            Hunts(1);
+            _clock.Advance(TimeSpan.FromSeconds(MinInterval - 1f));
+
+            Assert.IsFalse(policy.ShouldShow());
+        }
+
+        [Test]
+        public void ShouldShow_NextHuntAMinuteAfterTheLastAd_IsTrue()
+        {
+            var policy = CreatePolicy(sessions: 2);
+            _pacing.MarkShown(_clock.UtcNow, true);
+            Hunts(1);
+            _clock.Advance(TimeSpan.FromSeconds(MinInterval));
+
+            Assert.IsTrue(policy.ShouldShow());
+        }
+
+        [Test]
+        public void ShouldShow_DefaultConfig_FollowsPavkosRule()
+        {
+            var config = new AdsConfig();
+
+            Assert.AreEqual(1, config.InterstitialMinSessions);
+            Assert.AreEqual(1, config.InterstitialEveryHunts);
+            Assert.AreEqual(60f, config.InterstitialMinInterval);
+        }
+
+        [Test]
+        public void ShouldShow_RemoteAsksForMoreSessions_WaitsForThem()
+        {
+            var policy = CreatePolicy(sessions: 1);
+            Hunts(1);
+            _remote.Values[RemoteKeys.InterstitialMinSessions] = "3";
 
             Assert.IsFalse(policy.ShouldShow());
         }

@@ -11,6 +11,8 @@ namespace Hauntscope.UI.Menu
         Contracts,
         Archive,
         Halloween,
-        Promo
+        Promo,
+        Holiday,
+        Advent
     }
 }

@@ -17,5 +17,7 @@ namespace Hauntscope.Gameplay.Analytics
         public int HuntNumber;
         public int MaxProgress;
         public int DistanceOnLostDm = -1;
+        public string QuitReason = string.Empty;
+        public string TutorialStep = string.Empty;
     }
 }

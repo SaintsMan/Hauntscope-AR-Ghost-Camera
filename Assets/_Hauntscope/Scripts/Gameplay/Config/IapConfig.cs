@@ -19,6 +19,9 @@ namespace Hauntscope.Gameplay.Config
         [SerializeField, Min(0)] private int _starterOfferFallbackHunts = 2;
         [SerializeField] private bool _starterOfferOnCatch = true;
         [SerializeField] private SupplyBundleData _kitOffer;
+        [SerializeField] private HolidayBundleData _holidayBundle;
+        [SerializeField] private float[] _storeRetrySchedule = { 5f, 30f, 120f, 300f };
+        [SerializeField, Min(1f)] private float _buyWaitSeconds = 10f;
         [SerializeField, Min(1)] private int _kitOfferEveryDays = 2;
         [SerializeField, Min(0)] private int _premiumOfferAfterHunts = 6;
         [SerializeField, Min(1)] private int _premiumOfferEveryDays = 3;
@@ -68,6 +71,9 @@ namespace Hauntscope.Gameplay.Config
         public bool StarterOfferOnCatch => _starterOfferOnCatch;
         // Pitched after a ghost escaped while no spare battery was left.
         public SupplyBundleData KitOffer => _kitOffer;
+
+        // The «Holiday bundle» of Holiday Nights (GDD 5.45): sold only on the event screen, and only once the store knows it.
+        public HolidayBundleData HolidayBundle => _holidayBundle;
         public int KitOfferEveryDays => _kitOfferEveryDays;
         public int PremiumOfferAfterHunts => _premiumOfferAfterHunts;
         public int PremiumOfferEveryDays => _premiumOfferEveryDays;
@@ -80,6 +86,19 @@ namespace Hauntscope.Gameplay.Config
         // Seconds before the store connection or the product list is tried again, doubled with each attempt.
         public float StoreRetryDelay => _storeRetryDelay;
 
+        // The pause before the n-th (1-based) reconnect: the schedule grows and then holds its last step.
+        public float StoreRetryDelayFor(int attempt)
+        {
+            if (_storeRetrySchedule == null || _storeRetrySchedule.Length == 0)
+                return _storeRetryDelay;
+
+            var index = attempt < 1 ? 0 : attempt - 1;
+            return _storeRetrySchedule[index < _storeRetrySchedule.Length ? index : _storeRetrySchedule.Length - 1];
+        }
+
+        // How long a tap on «buy» waits for a store that is still connecting before it says so.
+        public float BuyWaitSeconds => _buyWaitSeconds;
+
         // Timed retries per run; coming back to the game always tries once more.
         public int StoreRetries => _storeRetries;
 
@@ -91,6 +110,7 @@ namespace Hauntscope.Gameplay.Config
                 Add(result, pack);
             foreach (var product in _supplies)
                 Add(result, product);
+            Add(result, _holidayBundle);
         }
 
         private static void Add(List<IapProductData> result, IapProductData product)

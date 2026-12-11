@@ -9,12 +9,17 @@ namespace Hauntscope.Gameplay.Ghosts
     {
         private const int MaxAttempts = 30;
 
+        // Meters around an anchor a ghost may appear: close enough that the prop is in the same shot.
+        private const float AnchorSpawnSpread = 0.9f;
+
         private readonly IPlaneProvider _planes;
         private readonly IRandom _random;
         private readonly RoomConfig _config;
+        private readonly IHauntAnchors _anchors;
 
-        public SpawnPointSelector(IPlaneProvider planes, IRandom random, RoomConfig config)
+        public SpawnPointSelector(IPlaneProvider planes, IRandom random, RoomConfig config, IHauntAnchors anchors = null)
         {
+            _anchors = anchors;
             _planes = planes;
             _random = random;
             _config = config;
@@ -24,6 +29,22 @@ namespace Hauntscope.Gameplay.Ghosts
         {
             var bounds = _planes.RoomBounds;
             var floor = _planes.FloorHeight;
+
+            // Ghosts turn up beside a festive prop or a lure when the room has one (GDD 5.45).
+            var anchors = _anchors != null ? _anchors.Positions : null;
+            if (anchors != null && anchors.Count > 0)
+            {
+                for (var attempt = 0; attempt < MaxAttempts; attempt++)
+                {
+                    var anchor = anchors[_random.Range(0, anchors.Count)];
+                    var candidate = new Vector3(
+                        Mathf.Clamp(anchor.x + _random.Range(-AnchorSpawnSpread, AnchorSpawnSpread), bounds.min.x, bounds.max.x),
+                        floor,
+                        Mathf.Clamp(anchor.z + _random.Range(-AnchorSpawnSpread, AnchorSpawnSpread), bounds.min.z, bounds.max.z));
+                    if (HorizontalDistance(origin, candidate) >= _config.SpawnMinDistance)
+                        return candidate;
+                }
+            }
 
             for (var attempt = 0; attempt < MaxAttempts; attempt++)
             {

@@ -1819,6 +1819,298 @@ MonoBehaviour:
     m_Key: crosspromo.open
     m_Metadata:
       m_Items: []
+  - m_Id: 23907833207578624
+    m_Key: holiday.banner.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933696
+    m_Key: holiday.banner.days
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933697
+    m_Key: holiday.banner.last_day
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933698
+    m_Key: holiday.banner.progress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933699
+    m_Key: holiday.banner.trophy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933700
+    m_Key: holiday.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933701
+    m_Key: holiday.days
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933702
+    m_Key: holiday.last_day
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933703
+    m_Key: holiday.over
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933704
+    m_Key: holiday.goal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933705
+    m_Key: holiday.host.waiting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933706
+    m_Key: holiday.host.called
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933707
+    m_Key: holiday.host.trophy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933708
+    m_Key: holiday.enter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933709
+    m_Key: holiday.advent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933710
+    m_Key: holiday.slot.bundle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933711
+    m_Key: holiday.slot.lure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933712
+    m_Key: holiday.slot.daily
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933713
+    m_Key: holiday.slot.filter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933714
+    m_Key: holiday.slot.hud
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933715
+    m_Key: holiday.bundle.status
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933716
+    m_Key: holiday.lure.buy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933717
+    m_Key: holiday.lure.owned
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933718
+    m_Key: holiday.ad_lure.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933719
+    m_Key: holiday.ad_lure.watch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933720
+    m_Key: holiday.ad_lure.loading
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933721
+    m_Key: holiday.ad_lure.tomorrow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933722
+    m_Key: holiday.state.wear
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128000
+    m_Key: holiday.state.worn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128001
+    m_Key: holiday.state.buy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128002
+    m_Key: holiday.state.over
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128003
+    m_Key: holiday.lure.tree
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128004
+    m_Key: holiday.lure.gift
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128005
+    m_Key: holiday.lure.candle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128006
+    m_Key: holiday.lure.sled
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128007
+    m_Key: holiday.skin.frost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128008
+    m_Key: holiday.skin.snow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128009
+    m_Key: holiday.skin.frame
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128010
+    m_Key: holiday.skin.frosty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128011
+    m_Key: holiday.skin.garland
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128012
+    m_Key: holiday.lure_hud
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128013
+    m_Key: advent.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128014
+    m_Key: advent.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128015
+    m_Key: advent.streak
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128016
+    m_Key: advent.star_earned
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128017
+    m_Key: advent.claim
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128018
+    m_Key: advent.claimed_today
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128019
+    m_Key: advent.come_back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128020
+    m_Key: advent.reward.ectoplasm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128021
+    m_Key: advent.reward.lure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128022
+    m_Key: advent.reward.skin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128023
+    m_Key: advent.reward.ghost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128024
+    m_Key: advent.reward.gear
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128025
+    m_Key: advent.star_now
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128026
+    m_Key: holiday.result.progress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128027
+    m_Key: holiday.result.bonus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128028
+    m_Key: holiday.result.gift_ecto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128029
+    m_Key: holiday.result.gift_lure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128030
+    m_Key: holiday.result.trophy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128031
+    m_Key: holiday.result.host_called
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128032
+    m_Key: holiday.result.double
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128033
+    m_Key: holiday.result.doubled
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128034
+    m_Key: postcard.button
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128035
+    m_Key: postcard.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128036
+    m_Key: postcard.share_text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128037
+    m_Key: postcard.share_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128038
+    m_Key: notify.advent.0.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128039
+    m_Key: notify.advent.0.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833593454592
+    m_Key: notify.advent.1.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833593454593
+    m_Key: notify.advent.1.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833593454594
+    m_Key: iap.notice.connecting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833593454595
+    m_Key: iap.notice.update_play
+    m_Metadata:
+      m_Items: []
+  - m_Id: 27862291742449664
+    m_Key: result.tip.left
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

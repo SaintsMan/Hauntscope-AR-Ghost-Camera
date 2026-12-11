@@ -14,6 +14,7 @@ using Hauntscope.Gameplay.Hunt;
 using Hauntscope.Gameplay.Iap;
 using Hauntscope.Gameplay.Onboarding;
 using Hauntscope.Gameplay.Photo;
+using Hauntscope.Gameplay.Holiday;
 using Hauntscope.Gameplay.Season;
 using Hauntscope.Gameplay.Progress;
 using Hauntscope.Gameplay.Promo;
@@ -137,6 +138,7 @@ namespace Hauntscope.Bootstrap
             builder.RegisterInstance(_gameConfig.LiveOps);
             builder.RegisterInstance(_gameConfig.Onboarding);
             builder.RegisterInstance(_gameConfig.Halloween);
+            builder.RegisterInstance(_gameConfig.Holiday);
             builder.RegisterInstance(_gameConfig.Promo);
             builder.RegisterInstance(_gameConfig.CrossPromo);
             builder.RegisterInstance(DemoSwitchesFile.Read(Application.persistentDataPath));
@@ -182,6 +184,17 @@ namespace Hauntscope.Bootstrap
             builder.Register(resolver => resolver.Resolve<HalloweenRepository>().Load(), Lifetime.Singleton);
             builder.RegisterEntryPoint<HalloweenCollection>().AsSelf();
             builder.RegisterEntryPoint<HalloweenAnalytics>().AsSelf();
+            RegisterHoliday(builder);
+        }
+
+        // Holiday Nights (GDD 5.45): the event switch, the progress with its advent calendar, lures and skins, and what it reports.
+        private static void RegisterHoliday(IContainerBuilder builder)
+        {
+            builder.Register<HolidayEvent>(Lifetime.Singleton);
+            builder.Register<HolidayRepository>(Lifetime.Singleton);
+            builder.Register(resolver => resolver.Resolve<HolidayRepository>().Load(), Lifetime.Singleton);
+            builder.RegisterEntryPoint<HolidayCollection>().AsSelf();
+            builder.RegisterEntryPoint<HolidayAnalytics>().AsSelf();
         }
 
         // The album is loaded once for the whole game: the hunt adds to it, the Bestiary shows its evidence. Decoding
@@ -317,8 +330,10 @@ namespace Hauntscope.Bootstrap
             builder.Register<PurchaseHistoryRepository>(Lifetime.Singleton);
             builder.Register(resolver => resolver.Resolve<PurchaseHistoryRepository>().Load(), Lifetime.Singleton);
             builder.Register<IapGrant>(Lifetime.Singleton);
+            builder.Register<IapPriceCache>(Lifetime.Singleton);
             builder.RegisterEntryPoint<PaidStore>().AsSelf();
             builder.RegisterEntryPoint<PurchaseAnalytics>();
+            builder.RegisterEntryPoint<StoreAnalytics>();
             builder.Register<StarterOffer>(Lifetime.Singleton);
             builder.Register<PremiumOffer>(Lifetime.Singleton);
             builder.Register<OfferMoments>(Lifetime.Singleton);
@@ -368,6 +383,7 @@ namespace Hauntscope.Bootstrap
             builder.Register<ReminderPlanner>(Lifetime.Singleton);
             builder.RegisterEntryPoint<Reminders>();
             builder.RegisterEntryPoint<PushTopics>().AsSelf();
+            builder.Register<DeepLinks>(Lifetime.Singleton);
             builder.RegisterEntryPoint<NotificationAnalytics>();
         }
 

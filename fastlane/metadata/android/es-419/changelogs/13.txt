@@ -1,0 +1,5 @@
+Una actualización pequeña, la 1.1.1, sobre todo para quienes recién empiezan.
+• El primer fantasma se atrapa más rápido: el tutorial tiene menos pasos y las pistas salen antes.
+• Si el paso del RAYO no te sale, el juego acerca al fantasma y enciende el rayo por ti.
+• «Terminar cacería» en la pausa ahora abre la tarjeta ESCAPÓ: segunda oportunidad con un video, reintentar o ir al menú.
+• Arreglé casos en los que los anuncios no arrancaban y el video de bonus no estaba disponible.

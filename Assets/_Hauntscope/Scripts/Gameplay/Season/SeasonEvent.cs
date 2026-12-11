@@ -2,6 +2,7 @@ using System;
 using System.Globalization;
 using Hauntscope.Core.Services;
 using Hauntscope.Gameplay.Config;
+using Hauntscope.Gameplay.Holiday;
 
 namespace Hauntscope.Gameplay.Season
 {
@@ -19,9 +20,18 @@ namespace Hauntscope.Gameplay.Season
         private readonly HalloweenConfig _halloween;
         private readonly IClock _clock;
         private readonly DemoSwitches _demo;
+        private readonly HolidayEvent _holiday;
 
         public SeasonEvent(RemoteTuning tuning, LiveOpsConfig liveOps, HalloweenConfig halloween, IClock clock, DemoSwitches demo)
+            : this(tuning, liveOps, halloween, clock, demo, null)
         {
+        }
+
+        // Holiday Nights keeps its own calendar (GDD 5.45); here it only answers whether its season runs.
+        public SeasonEvent(RemoteTuning tuning, LiveOpsConfig liveOps, HalloweenConfig halloween, IClock clock, DemoSwitches demo,
+            HolidayEvent holiday)
+        {
+            _holiday = holiday;
             _tuning = tuning;
             _liveOps = liveOps;
             _halloween = halloween;
@@ -86,6 +96,9 @@ namespace Hauntscope.Gameplay.Season
 
         private bool IsRunning(string season)
         {
+            if (string.Equals(season, HolidayEvent.Season, StringComparison.OrdinalIgnoreCase))
+                return _holiday != null && _holiday.IsRunning;
+
             if (_demo.Halloween && string.Equals(season, Halloween, StringComparison.OrdinalIgnoreCase))
                 return true;
 

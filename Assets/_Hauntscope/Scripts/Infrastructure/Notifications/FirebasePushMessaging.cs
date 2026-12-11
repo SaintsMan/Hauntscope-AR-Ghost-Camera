@@ -19,6 +19,7 @@ namespace Hauntscope.Infrastructure.Notifications
     public sealed class FirebasePushMessaging : IPushMessaging, IStartable, IDisposable
     {
         private const string TopicPrefix = "/topics/";
+        private const string DeepLinkKey = "deeplink";
 
         private readonly FirebaseGate _gate;
         private readonly CancellationTokenSource _lifetime = new CancellationTokenSource();
@@ -76,7 +77,8 @@ namespace Hauntscope.Infrastructure.Notifications
 
             var from = message.From ?? string.Empty;
             var topic = from.StartsWith(TopicPrefix, StringComparison.Ordinal) ? from.Substring(TopicPrefix.Length) : string.Empty;
-            RaiseAsync(new PushMessage(topic, message.NotificationOpened)).Forget();
+            var link = message.Data != null && message.Data.TryGetValue(DeepLinkKey, out var value) ? value : string.Empty;
+            RaiseAsync(new PushMessage(topic, message.NotificationOpened, link)).Forget();
         }
 
         private async UniTaskVoid RaiseAsync(PushMessage message)

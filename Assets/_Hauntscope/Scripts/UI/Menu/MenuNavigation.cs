@@ -34,6 +34,9 @@ namespace Hauntscope.UI.Menu
                 case MenuScreen.BestiaryCard:
                     _current.Value = MenuScreen.Bestiary;
                     break;
+                case MenuScreen.Advent:
+                    _current.Value = MenuScreen.Holiday;
+                    break;
                 default:
                     _current.Value = MenuScreen.Main;
                     break;

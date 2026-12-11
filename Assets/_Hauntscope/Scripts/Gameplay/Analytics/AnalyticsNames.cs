@@ -22,6 +22,12 @@ namespace Hauntscope.Gameplay.Analytics
         public const string ReminderOpen = "reminder_open";
         public const string PurchaseCancelled = "purchase_cancelled";
         public const string PurchaseFailed = "purchase_failed";
+        // The store funnel (Pavko 2026-11-22): start and pending per product, how fast the store gets ready, why it did not.
+        public const string PurchaseStart = "purchase_start";
+        public const string PurchasePending = "purchase_pending";
+        public const string StoreReady = "store_ready";
+        public const string IapInitFailed = "iap_init_failed";
+        public const string Milliseconds = "ms";
         // The first minutes: where new players drop out (onboarding_step, tutorial_step) and how the menu opens up to them.
         public const string OnboardingStep = "onboarding_step";
         public const string TutorialStep = "tutorial_step";
@@ -39,6 +45,18 @@ namespace Hauntscope.Gameplay.Analytics
         public const string CandyCollected = "candy_collected";
         public const string SkinUnlocked = "skin_unlocked";
         public const string HalloweenEventOpen = "halloween_event_open";
+        // Holiday Nights (GDD 5.45).
+        public const string EventJoin = "event_join";
+        public const string AdventClaim = "advent_claim";
+        public const string LurePlace = "lure_place";
+        public const string XmasCapture = "xmas_capture";
+        public const string PostcardShare = "postcard_share";
+        public const string Source = "source";
+        public const string Day = "day";
+        public const string Streak = "streak";
+        public const string IsHost = "is_host";
+        public const string EventId = "event_id";
+        public const string HolidayEventId = "xmas";
         public const string Count = "count";
         public const string Environment = "environment";
         public const string Mode = "mode";
@@ -71,6 +89,10 @@ namespace Hauntscope.Gameplay.Analytics
         // Decimetres from the camera to the ghost when the beam last lost it; -1 when it never held it.
         public const string DistanceOnLost = "distance_on_lost";
         public const string Background = "background";
+        // What opened the pause menu a hunt was left from (pause / back / background), and the first hunt's lesson step.
+        public const string QuitReasonParameter = "quit_reason";
+        public const string ResultAction = "result_action";
+        public const string AdsConsentError = "ads_consent_error";
         public const string HuntPhase = "hunt_phase";
         public const string AdsInit = "ads_init";
         public const string ReviewPrompt = "review_prompt";

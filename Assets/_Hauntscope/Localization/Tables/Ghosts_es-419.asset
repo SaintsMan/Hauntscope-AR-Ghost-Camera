@@ -571,6 +571,213 @@ MonoBehaviour:
       con la lente en r\xE1fagas cortas."
     m_Metadata:
       m_Items: []
+  - m_Id: 23907832008007680
+    m_Localized: Chispa de Nieve
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832117059584
+    m_Localized: "Un copo de luz t\xEDmido que adora las luces del \xE1rbol."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832117059585
+    m_Localized: "Los vecinos juran que las luces del \xE1rbol parpadean solas despu\xE9s
+      de medianoche."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832117059586
+    m_Localized: "Flota entre el \xE1rbol y la ventana y deja un rastro de diminutos
+      copos de escarcha."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832117059587
+    m_Localized: "Espera junto al \xE1rbol: siempre vuelve a las luces."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832117059588
+    m_Localized: Lente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832117059589
+    m_Localized: "Se derrite en luz c\xE1lida al ser atrapada. Inofensiva."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832117059590
+    m_Localized: "La Chispa de Nieve adora el \xE1rbol. B\xFAscala ah\xED."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832117059591
+    m_Localized: "Poltergeist G\xE9lido"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832117059592
+    m_Localized: Hace tintinear los adornos y deja escarcha en el vidrio.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832117059593
+    m_Localized: "Cada a\xF1o un adorno acaba en el suelo. Nadie lo toc\xF3."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832117059594
+    m_Localized: 'Juega con cosas festivas: escucha el tintineo de los adornos y
+      un golpeteo.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253888
+    m_Localized: "Salta de un lugar a otro. Mant\xE9n el haz sobre \xE9l en cuanto
+      se revele."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253889
+    m_Localized: EMF y el haz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253890
+    m_Localized: "Ama las cajas de regalo. Un se\xF1uelo de regalo lo mantiene ocupado."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253891
+    m_Localized: "\xBFOyes tintinear los adornos? El poltergeist est\xE1 junto al
+      \xE1rbol."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253892
+    m_Localized: "Esp\xEDritu de la Vela"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253893
+    m_Localized: "Un parpadeo c\xE1lido que se esconde cuando lo miras directo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253894
+    m_Localized: En la vieja villa, las velas se encienden solas en las largas noches
+      de invierno.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253895
+    m_Localized: Se apaga como una vela soplada y vuelve a encenderse cerca.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253896
+    m_Localized: "Observa d\xF3nde vuelve la luz y apunta la lente hacia all\xED."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253897
+    m_Localized: Lente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253898
+    m_Localized: "Apacible. Las notas antiguas lo llaman el guardi\xE1n de las velas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253899
+    m_Localized: "El Esp\xEDritu de la Vela se apaga. Atento al pr\xF3ximo parpadeo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253900
+    m_Localized: Ventisca
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253901
+    m_Localized: "Una r\xE1faga de nieve con ojos. R\xE1pida, fr\xEDa, siempre en
+      movimiento."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253902
+    m_Localized: "En noches sin viento, las puertas se abren solas y una corriente
+      fr\xEDa recorre la casa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253903
+    m_Localized: "Cruza la habitaci\xF3n a toda velocidad en repentinas r\xE1fagas
+      de nieve."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253904
+    m_Localized: "D\xE9jala correr y atr\xE1pala mientras recupera el aliento."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253905
+    m_Localized: El haz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253906
+    m_Localized: "Se calma junto a la chimenea. Nadie sabe por qu\xE9."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253907
+    m_Localized: Tras cada embestida, la Ventisca se ralentiza. Es tu momento.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253908
+    m_Localized: Invitado Estelar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253909
+    m_Localized: "Una chispa dorada que cay\xF3 de la punta del \xE1rbol."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253910
+    m_Localized: "Solo visita a quienes abren el calendario de adviento siete d\xEDas
+      seguidos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253911
+    m_Localized: "Salta de un lugar a otro en una explosi\xF3n de chispas doradas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253912
+    m_Localized: 'Sigue las chispas: reaparece donde se posan.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253913
+    m_Localized: EMF
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253914
+    m_Localized: Un invitado raro de la temporada. Nunca asusta a nadie.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253915
+    m_Localized: "El Invitado Estelar salta de un lado a otro. F\xEDjate d\xF3nde
+      caen las chispas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253916
+    m_Localized: "Anfitri\xF3n del Sal\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253917
+    m_Localized: "El viejo esp\xEDritu de la casa que mantiene c\xE1lido el sal\xF3n
+      cada invierno."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253918
+    m_Localized: Solo sale cuando se ha reunido toda la tropa invernal.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253919
+    m_Localized: "Camina del \xE1rbol a la chimenea, revisando que todo est\xE9 en
+      su lugar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253920
+    m_Localized: "Es fuerte pero lento. Mant\xE9n el haz y no lo sueltes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253921
+    m_Localized: El haz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253922
+    m_Localized: "Aparece tras 12 capturas invernales. Atr\xE1palo para ganar el
+      trofeo del evento."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253923
+    m_Localized: "El Anfitri\xF3n del Sal\xF3n es duro de roer. No apartes el haz
+      de \xE9l."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

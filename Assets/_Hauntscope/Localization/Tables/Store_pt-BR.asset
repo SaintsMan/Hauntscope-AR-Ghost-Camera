@@ -172,6 +172,15 @@ MonoBehaviour:
       anel mais largo, queda mais lenta."
     m_Metadata:
       m_Items: []
+  - m_Id: 23565950149189632
+    m_Localized: Pacote Festivo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23565950228881408
+    m_Localized: "Skins de HUD \xABGelada\xBB e \xABGuirlanda\xBB, 1.500 de ectoplasma
+      e 3 de cada isca."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

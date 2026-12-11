@@ -36,6 +36,9 @@ namespace Hauntscope.Gameplay.Hunt
 
         public bool IsMenuRequested => Has(MenuReasons);
 
+        // What brought the pause menu up the last time it opened, for the analytics of a hunt left from it.
+        public QuitReason MenuOpenedBy { get; private set; } = QuitReason.None;
+
         public bool Has(PauseReason reason)
         {
             return (_reasons.Value & reason) != 0;
@@ -66,7 +69,7 @@ namespace Hauntscope.Gameplay.Hunt
 
         public void PauseManually()
         {
-            Add(PauseReason.Manual);
+            OpenMenu(PauseReason.Manual, QuitReason.Pause);
         }
 
         public void Resume()
@@ -80,7 +83,7 @@ namespace Hauntscope.Gameplay.Hunt
             if (IsMenuRequested)
                 Resume();
             else
-                PauseManually();
+                OpenMenu(PauseReason.Manual, QuitReason.Back);
         }
 
         // The emergency charge card holds the hunt while the player decides what to do with a dead battery.
@@ -113,7 +116,14 @@ namespace Hauntscope.Gameplay.Hunt
             if (_ads.IsShowing)
                 return;
 
-            Add(PauseReason.Background);
+            OpenMenu(PauseReason.Background, QuitReason.Background);
+        }
+
+        private void OpenMenu(PauseReason reason, QuitReason openedBy)
+        {
+            if (!IsMenuRequested)
+                MenuOpenedBy = openedBy;
+            Add(reason);
         }
 
         private void Add(PauseReason reason)

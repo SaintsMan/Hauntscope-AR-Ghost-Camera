@@ -1,0 +1,5 @@
+A small 1.1.1 update, mostly for people who just started playing.
+• The first ghost is quicker to catch: fewer tutorial steps, and hints show up sooner.
+• If the BEAM step isn't working out, the game now brings the ghost closer and turns the beam on for you.
+• "End hunt" in the pause menu now opens the ESCAPED card, where you can take a second chance for a video, try again or go to the menu.
+• Fixed cases where ads didn't start and the bonus video wasn't available.

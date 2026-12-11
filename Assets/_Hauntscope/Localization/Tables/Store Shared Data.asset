@@ -159,6 +159,14 @@ MonoBehaviour:
     m_Key: laser.aurum.description
     m_Metadata:
       m_Items: []
+  - m_Id: 23565950149189632
+    m_Key: iap.holiday_bundle.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23565950228881408
+    m_Key: iap.holiday_bundle.description
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

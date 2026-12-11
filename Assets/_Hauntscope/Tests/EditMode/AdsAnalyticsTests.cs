@@ -37,6 +37,23 @@ namespace Hauntscope.Tests.EditMode
         }
 
         [Test]
+        public void ConsentFailed_Timeout_LogsAnEventWithReasonAndAttempt()
+        {
+            _report.FailConsent("timeout", 1);
+
+            Assert.AreEqual("timeout", _analytics.ParameterOf(AnalyticsNames.AdsConsentError, AnalyticsNames.Reason));
+            Assert.AreEqual("1", _analytics.ParameterOf(AnalyticsNames.AdsConsentError, AnalyticsNames.Attempt));
+        }
+
+        [Test]
+        public void Reported_Limited_LogsAdsInitLimited()
+        {
+            _report.Report("limited", 1);
+
+            Assert.AreEqual("limited", _analytics.ParameterOf(AnalyticsNames.AdsInit, AnalyticsNames.Result));
+        }
+
+        [Test]
         public void Watched_Doubler_LogsRewardedWatchWithPlacement()
         {
             _rewarded.Report("doubler", "earned");

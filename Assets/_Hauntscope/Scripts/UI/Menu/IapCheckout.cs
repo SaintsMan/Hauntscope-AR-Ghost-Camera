@@ -64,7 +64,10 @@ namespace Hauntscope.UI.Menu
             try
             {
                 _ui.PlayClick();
+                _analytics.Log(AnalyticsNames.PurchaseStart, AnalyticsParameter.Of(AnalyticsNames.ProductId, product.ProductId));
                 var status = await _paid.BuyAsync(product, cancellationToken);
+                if (status == IapPurchaseStatus.Pending)
+                    _analytics.Log(AnalyticsNames.PurchasePending, AnalyticsParameter.Of(AnalyticsNames.ProductId, product.ProductId));
                 if (status == IapPurchaseStatus.Purchased)
                     _ui.PlayPurchase();
                 else if (status == IapPurchaseStatus.Failed || status == IapPurchaseStatus.Unavailable)

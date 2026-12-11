@@ -6,6 +6,7 @@ using Hauntscope.Gameplay.Config;
 using Hauntscope.Gameplay.Environment;
 using Hauntscope.Gameplay.Feedback;
 using Hauntscope.Gameplay.Ghosts;
+using Hauntscope.Gameplay.Holiday;
 using Hauntscope.Gameplay.Hunt;
 using Hauntscope.Gameplay.Iap;
 using Hauntscope.Gameplay.Onboarding;
@@ -38,19 +39,26 @@ namespace Hauntscope.Bootstrap
         [SerializeField] private Collider _virtualFloor;
         [SerializeField] private VirtualPointerInput _virtualInput;
         [SerializeField] private VirtualJoystick _virtualJoystick;
+        [SerializeField] private GameObject _studioRoom;
+        [SerializeField] private GameObject _festiveRoom;
+        [SerializeField] private Collider _festiveFloor;
+        [SerializeField] private Transform _festiveCameraStart;
+        [SerializeField] private Light _virtualIlluminator;
 
         protected override void Configure(IContainerBuilder builder)
         {
             // The only place that knows which environment is live: everything below talks to the same interfaces.
-            var environment = Parent.Container.Resolve<HuntLaunchOptions>().Environment;
+            var options = Parent.Container.Resolve<HuntLaunchOptions>();
+            var environment = options.Environment;
             _arRig.SetActive(environment == HuntEnvironment.Ar);
             _virtualRig.SetActive(environment == HuntEnvironment.Virtual);
             _virtualJoystick.gameObject.SetActive(environment == HuntEnvironment.Virtual);
             if (environment == HuntEnvironment.Ar)
                 RegisterArEnvironment(builder);
             else
-                RegisterVirtualEnvironment(builder);
+                RegisterVirtualEnvironment(builder, options.IsFestive && _festiveRoom != null);
             builder.RegisterEntryPoint<OcclusionSync>();
+            RegisterHoliday(builder);
 
             builder.Register<RoomCalibration>(Lifetime.Singleton);
             builder.Register<SpawnPointSelector>(Lifetime.Singleton);
@@ -71,12 +79,14 @@ namespace Hauntscope.Bootstrap
             builder.RegisterEntryPoint<HuntReportBuilder>().AsSelf();
             builder.Register<RewardDoubler>(Lifetime.Singleton);
             builder.Register<SecondChance>(Lifetime.Singleton);
+            builder.Register<ResultCardAnalytics>(Lifetime.Singleton);
             builder.Register<PickupFactory>(Lifetime.Singleton).As<IPickupFactory>();
             builder.Register<PickupSpotSelector>(Lifetime.Singleton);
             builder.Register<PickupField>(Lifetime.Singleton);
             builder.RegisterEntryPoint<PickupFeedback>();
             builder.RegisterEntryPoint<EmergencyCharge>().AsSelf();
             builder.RegisterEntryPoint<HuntPause>().AsSelf();
+            builder.Register<HuntExit>(Lifetime.Singleton);
             builder.Register<GhostLens>(Lifetime.Singleton).As<ILensSight>().AsSelf();
             builder.RegisterEntryPoint<CandyPayout>().AsSelf();
             builder.Register<SpiritBox>(Lifetime.Singleton);
@@ -233,6 +243,8 @@ namespace Hauntscope.Bootstrap
 
         private static void RegisterArEnvironment(IContainerBuilder builder)
         {
+            // In AR the lures the agent sets down are what draws the ghosts.
+            builder.Register<LureField>(Lifetime.Singleton).AsSelf().As<IHauntAnchors>();
             builder.RegisterComponentInHierarchy<ARPlaneManager>();
             builder.RegisterComponentInHierarchy<XROrigin>();
             builder.Register<ArPlaneProvider>(Lifetime.Singleton).As<IPlaneProvider>();
@@ -249,16 +261,52 @@ namespace Hauntscope.Bootstrap
             builder.RegisterBuildCallback(container => container.Resolve<ArSessionShutdown>());
         }
 
-        private void RegisterVirtualEnvironment(IContainerBuilder builder)
+        // Holiday Nights in the hunt (GDD 5.45): the winter ghost draw, lures in AR and what a winter catch pays.
+        private static void RegisterHoliday(IContainerBuilder builder)
         {
+            builder.Register<HolidayGhostPicker>(Lifetime.Singleton);
+            builder.Register<LureViewFactory>(Lifetime.Singleton).As<ILureViewFactory>();
+            builder.RegisterEntryPoint<HolidayHuntRewards>().AsSelf();
+            builder.RegisterComponentInHierarchy<LureHudView>();
+            builder.RegisterEntryPoint<LureHudPresenter>();
+            builder.RegisterComponentInHierarchy<HolidayHudView>();
+            builder.RegisterEntryPoint<HolidayHudPresenter>();
+            builder.RegisterComponentInHierarchy<PostcardFrameView>();
+            builder.RegisterEntryPoint<PostcardCapture>().AsSelf();
+            builder.RegisterComponentInHierarchy<HolidayResultView>();
+            builder.RegisterEntryPoint<HolidayResultPresenter>();
+        }
+
+        // The festive parlor stands in the same place as the studio; only the one in use is switched on.
+        private void RegisterVirtualEnvironment(IContainerBuilder builder, bool festive)
+        {
+            // The studio root carries the pointer input both rooms share, so only its parts are switched off.
+            if (_studioRoom != null)
+            {
+                foreach (Transform part in _studioRoom.transform)
+                    part.gameObject.SetActive(!festive);
+            }
+
+            // The parlor is lit by its fire, candles and tree: the camcorder lamp would flatten it.
+            if (_virtualIlluminator != null)
+                _virtualIlluminator.enabled = !festive;
+            if (_festiveRoom != null)
+                _festiveRoom.SetActive(festive);
+            if (festive && _festiveCameraStart != null)
+                _virtualCamera.transform.SetPositionAndRotation(_festiveCameraStart.position, _festiveCameraStart.rotation);
+
+            var studio = _studioRoom != null ? _studioRoom.transform : _virtualRig.transform;
+            var room = festive ? _festiveRoom.transform : studio;
+            builder.Register<LureField>(Lifetime.Singleton);
+            builder.Register<VirtualHauntAnchors>(Lifetime.Singleton).As<IHauntAnchors>().WithParameter(room);
             builder.RegisterComponent(_virtualInput);
             builder.RegisterComponent(_virtualJoystick);
-            builder.Register<VirtualPlaneProvider>(Lifetime.Singleton).As<IPlaneProvider>().WithParameter(_virtualFloor);
+            builder.Register<VirtualPlaneProvider>(Lifetime.Singleton).As<IPlaneProvider>().WithParameter(festive ? _festiveFloor : _virtualFloor);
             builder.Register<VirtualCameraPose>(Lifetime.Singleton).As<ICameraPose>().WithParameter(_virtualCamera);
             builder.Register<VirtualTrackingStatus>(Lifetime.Singleton).As<ITrackingStatus>();
             builder.Register<NullOcclusionService>(Lifetime.Singleton).As<IOcclusionService>();
             builder.RegisterEntryPoint<VirtualCameraController>().WithParameter(_virtualCamera);
-            builder.Register<VirtualHideSpotProvider>(Lifetime.Singleton).As<IHideSpotProvider>().WithParameter(_virtualRig.transform);
+            builder.Register<VirtualHideSpotProvider>(Lifetime.Singleton).As<IHideSpotProvider>().WithParameter(room);
         }
     }
 }

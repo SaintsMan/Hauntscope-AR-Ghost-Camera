@@ -1,0 +1,5 @@
+Pembaruan kecil 1.1.1, terutama untuk kamu yang baru mulai main.
+• Hantu pertama lebih cepat ditangkap: langkah tutorial lebih sedikit dan petunjuk muncul lebih awal.
+• Kalau langkah SINAR belum berhasil, game akan mendekatkan hantu dan menyalakan sinar untukmu.
+• "Akhiri perburuan" di menu jeda kini membuka kartu KABUR: ambil kesempatan kedua lewat video, coba lagi, atau kembali ke menu.
+• Memperbaiki kasus iklan tidak mau mulai dan video bonus tidak tersedia.

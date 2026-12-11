@@ -6,8 +6,9 @@ namespace Hauntscope.Gameplay.Engagement
     public readonly struct ReminderFacts
     {
         public ReminderFacts(DateTime localNow, bool rationClaimedToday, DateTime? offerEndsLocal, int unheardTapes = 0,
-            int totalCaptures = 0)
+            int totalCaptures = 0, bool adventTomorrow = false)
         {
+            AdventTomorrow = adventTomorrow;
             UnheardTapes = unheardTapes;
             TotalCaptures = totalCaptures;
             LocalNow = localNow;
@@ -26,5 +27,8 @@ namespace Hauntscope.Gameplay.Engagement
         public int UnheardTapes { get; }
 
         public int TotalCaptures { get; }
+
+        // Holiday Nights runs tomorrow too, so a new advent window opens (GDD 5.45).
+        public bool AdventTomorrow { get; }
     }
 }

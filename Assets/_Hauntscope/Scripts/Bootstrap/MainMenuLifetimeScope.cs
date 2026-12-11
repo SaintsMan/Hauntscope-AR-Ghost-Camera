@@ -52,6 +52,14 @@ namespace Hauntscope.Bootstrap
             builder.RegisterEntryPoint<HalloweenBannerPresenter>();
             builder.RegisterComponentInHierarchy<HalloweenView>();
             builder.RegisterEntryPoint<HalloweenPresenter>();
+            // Holiday Nights (GDD 5.45): the menu card, the event screen, the advent calendar and deep links to them.
+            builder.RegisterComponentInHierarchy<HolidayBannerView>();
+            builder.RegisterEntryPoint<HolidayBannerPresenter>();
+            builder.RegisterComponentInHierarchy<HolidayView>();
+            builder.RegisterEntryPoint<HolidayPresenter>();
+            builder.RegisterComponentInHierarchy<AdventView>();
+            builder.RegisterEntryPoint<AdventPresenter>();
+            builder.RegisterEntryPoint<DeepLinkPresenter>();
             builder.Register<IapCheckout>(Lifetime.Singleton);
             builder.RegisterComponentInHierarchy<IapNoticeView>();
             builder.RegisterEntryPoint<IapNoticePresenter>();

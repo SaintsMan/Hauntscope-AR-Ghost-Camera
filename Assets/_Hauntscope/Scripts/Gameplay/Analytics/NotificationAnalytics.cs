@@ -14,10 +14,19 @@ namespace Hauntscope.Gameplay.Analytics
         private readonly PushTopics _topics;
         private readonly ILocalNotifications _notifications;
         private readonly IApplicationLifecycle _lifecycle;
+        private readonly DeepLinks _links;
 
         public NotificationAnalytics(IAnalyticsService analytics, IPushMessaging push, PushTopics topics, ILocalNotifications notifications,
             IApplicationLifecycle lifecycle)
+            : this(analytics, push, topics, notifications, lifecycle, null)
         {
+        }
+
+        // The opened push or reminder is read here once, so this is also where its deep link is handed on.
+        public NotificationAnalytics(IAnalyticsService analytics, IPushMessaging push, PushTopics topics, ILocalNotifications notifications,
+            IApplicationLifecycle lifecycle, DeepLinks links)
+        {
+            _links = links;
             _analytics = analytics;
             _push = push;
             _topics = topics;
@@ -44,6 +53,8 @@ namespace Hauntscope.Gameplay.Analytics
         {
             _analytics.Log(message.Opened ? AnalyticsNames.PushOpen : AnalyticsNames.PushReceived,
                 AnalyticsParameter.Of(AnalyticsNames.Topic, message.Topic));
+            if (message.Opened)
+                _links?.Offer(message.Link);
         }
 
         private void OnSubscribed(string language)
@@ -54,8 +65,12 @@ namespace Hauntscope.Gameplay.Analytics
         // A tap on a reminder either starts the game or brings it back from the background.
         private void OnResumed()
         {
-            if (_notifications.TryTakeOpenedKind(out var kind))
-                _analytics.Log(AnalyticsNames.ReminderOpen, AnalyticsParameter.Of(AnalyticsNames.Kind, kind));
+            if (!_notifications.TryTakeOpenedKind(out var kind))
+                return;
+
+            _analytics.Log(AnalyticsNames.ReminderOpen, AnalyticsParameter.Of(AnalyticsNames.Kind, kind));
+            if (kind == DeepLinks.Advent || kind == DeepLinks.Event)
+                _links?.Offer(kind);
         }
     }
 }

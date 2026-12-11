@@ -28,6 +28,7 @@ namespace Hauntscope.Gameplay.Hunt
         private readonly CancellationTokenSource _lifetime = new CancellationTokenSource();
 
         private bool _isBusy;
+        private bool _festive;
 
         public HuntLauncher(
             IArAvailability arAvailability,
@@ -72,6 +73,12 @@ namespace Hauntscope.Gameplay.Hunt
         public UniTask LaunchAsync(CancellationToken cancellationToken)
         {
             return RunExclusiveAsync(ResolveEnvironmentAsync, cancellationToken);
+        }
+
+        // The festive parlor of Holiday Nights (GDD 5.45): a Virtual Room hunt that needs no camera, whatever the menu mode.
+        public UniTask LaunchFestiveAsync(CancellationToken cancellationToken)
+        {
+            return RunExclusiveAsync(LoadFestiveAsync, cancellationToken);
         }
 
         public UniTask AllowCameraAsync(CancellationToken cancellationToken)
@@ -225,6 +232,10 @@ namespace Hauntscope.Gameplay.Hunt
         {
             _funnel.Step(OnboardingFunnel.LaunchChoice, environment == HuntEnvironment.Ar ? OnboardingFunnel.ChoiceAr : OnboardingFunnel.ChoiceVirtual);
             _options.Select(environment);
+            _options.SelectRoom(environment == HuntEnvironment.Virtual && _festive ? VirtualRoomId.FestiveParlor : VirtualRoomId.Studio);
+            if (_festive)
+                _options.SelectMode(HuntMode.Single);
+            _festive = false;
             try
             {
                 await _sceneLoader.LoadAsync(SceneId.Hunt, cancellationToken);
@@ -233,6 +244,12 @@ namespace Hauntscope.Gameplay.Hunt
             {
                 _prompt.Value = LaunchPrompt.None;
             }
+        }
+
+        private UniTask LoadFestiveAsync(CancellationToken cancellationToken)
+        {
+            _festive = true;
+            return LoadAsync(HuntEnvironment.Virtual, cancellationToken);
         }
 
         private void OnResumed()

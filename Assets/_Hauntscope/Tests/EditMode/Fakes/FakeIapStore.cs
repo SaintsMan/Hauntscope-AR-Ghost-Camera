@@ -22,6 +22,19 @@ namespace Hauntscope.Tests.EditMode.Fakes
 
         public event Action<IapFailure> PurchaseFailed;
 
+        public event Action<string> ConnectFailed;
+
+        public void FailConnect(string reason)
+        {
+            ConnectFailed?.Invoke(reason);
+        }
+
+        public void BecomeReady()
+        {
+            IsReady = true;
+            Changed?.Invoke();
+        }
+
         public void Initialize(IReadOnlyList<IapProduct> products, Func<IapOrder, bool> deliver)
         {
             Products.AddRange(products);

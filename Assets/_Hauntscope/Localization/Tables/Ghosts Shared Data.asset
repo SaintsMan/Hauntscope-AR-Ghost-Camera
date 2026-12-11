@@ -431,6 +431,198 @@ MonoBehaviour:
     m_Key: ghost.jack_o_lantern.tip
     m_Metadata:
       m_Items: []
+  - m_Id: 23907832008007680
+    m_Key: ghost.xmas_snow_wisp.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832117059584
+    m_Key: ghost.xmas_snow_wisp.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832117059585
+    m_Key: ghost.xmas_snow_wisp.rumor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832117059586
+    m_Key: ghost.xmas_snow_wisp.behavior
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832117059587
+    m_Key: ghost.xmas_snow_wisp.tactics
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832117059588
+    m_Key: ghost.xmas_snow_wisp.best_tool
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832117059589
+    m_Key: ghost.xmas_snow_wisp.classified
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832117059590
+    m_Key: ghost.xmas_snow_wisp.tip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832117059591
+    m_Key: ghost.xmas_frost_poltergeist.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832117059592
+    m_Key: ghost.xmas_frost_poltergeist.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832117059593
+    m_Key: ghost.xmas_frost_poltergeist.rumor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832117059594
+    m_Key: ghost.xmas_frost_poltergeist.behavior
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253888
+    m_Key: ghost.xmas_frost_poltergeist.tactics
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253889
+    m_Key: ghost.xmas_frost_poltergeist.best_tool
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253890
+    m_Key: ghost.xmas_frost_poltergeist.classified
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253891
+    m_Key: ghost.xmas_frost_poltergeist.tip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253892
+    m_Key: ghost.xmas_candle.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253893
+    m_Key: ghost.xmas_candle.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253894
+    m_Key: ghost.xmas_candle.rumor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253895
+    m_Key: ghost.xmas_candle.behavior
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253896
+    m_Key: ghost.xmas_candle.tactics
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253897
+    m_Key: ghost.xmas_candle.best_tool
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253898
+    m_Key: ghost.xmas_candle.classified
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253899
+    m_Key: ghost.xmas_candle.tip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253900
+    m_Key: ghost.xmas_blizzard.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253901
+    m_Key: ghost.xmas_blizzard.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253902
+    m_Key: ghost.xmas_blizzard.rumor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253903
+    m_Key: ghost.xmas_blizzard.behavior
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253904
+    m_Key: ghost.xmas_blizzard.tactics
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253905
+    m_Key: ghost.xmas_blizzard.best_tool
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253906
+    m_Key: ghost.xmas_blizzard.classified
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253907
+    m_Key: ghost.xmas_blizzard.tip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253908
+    m_Key: ghost.xmas_star.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253909
+    m_Key: ghost.xmas_star.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253910
+    m_Key: ghost.xmas_star.rumor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253911
+    m_Key: ghost.xmas_star.behavior
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253912
+    m_Key: ghost.xmas_star.tactics
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253913
+    m_Key: ghost.xmas_star.best_tool
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253914
+    m_Key: ghost.xmas_star.classified
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253915
+    m_Key: ghost.xmas_star.tip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253916
+    m_Key: ghost.xmas_host.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253917
+    m_Key: ghost.xmas_host.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253918
+    m_Key: ghost.xmas_host.rumor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253919
+    m_Key: ghost.xmas_host.behavior
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253920
+    m_Key: ghost.xmas_host.tactics
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253921
+    m_Key: ghost.xmas_host.best_tool
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253922
+    m_Key: ghost.xmas_host.classified
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907832121253923
+    m_Key: ghost.xmas_host.tip
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Hauntscope.Core.Services;
 using Hauntscope.Gameplay.Config;
+using Hauntscope.Gameplay.Holiday;
 using Hauntscope.Gameplay.Season;
 
 namespace Hauntscope.Gameplay.Ghosts
@@ -13,6 +14,7 @@ namespace Hauntscope.Gameplay.Ghosts
         private readonly WitchingHour _witchingHour;
         private readonly SeasonEvent _season;
         private readonly DemoSwitches _demo;
+        private readonly HolidayGhostPicker _holiday;
 
         // Tests of the ordinary draw: no season runs and nothing is forced.
         public GhostSelector(GhostConfig config, IRandom random, WitchingHour witchingHour)
@@ -21,7 +23,14 @@ namespace Hauntscope.Gameplay.Ghosts
         }
 
         public GhostSelector(GhostConfig config, IRandom random, WitchingHour witchingHour, SeasonEvent season, DemoSwitches demo)
+            : this(config, random, witchingHour, season, demo, null)
         {
+        }
+
+        public GhostSelector(GhostConfig config, IRandom random, WitchingHour witchingHour, SeasonEvent season, DemoSwitches demo,
+            HolidayGhostPicker holiday)
+        {
+            _holiday = holiday;
             _config = config;
             _random = random;
             _witchingHour = witchingHour;
@@ -44,6 +53,11 @@ namespace Hauntscope.Gameplay.Ghosts
             var first = huntsPlayed == 0 ? FindById(_config.FirstGhostId) : null;
             if (first != null)
                 return first;
+
+            // Holiday Nights (GDD 5.45): invited ghosts, the festive parlor and the winter chance of an ordinary hunt.
+            var winter = _holiday?.Pick(huntsPlayed + 1);
+            if (winter != null)
+                return winter;
 
             // A season's ghost may take the second hunt's place: the event is short and new agents play few hunts.
             var seasonal = PickSeasonal(ghosts, huntsPlayed + 1);

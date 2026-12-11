@@ -169,6 +169,14 @@ MonoBehaviour:
       a slower fade.'
     m_Metadata:
       m_Items: []
+  - m_Id: 23565950149189632
+    m_Localized: Holiday Bundle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23565950228881408
+    m_Localized: Frosty and Garland HUD skins, 1,500 ectoplasm and 3 of every lure.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -8,7 +8,6 @@ namespace Hauntscope.UI.Hunt
     public sealed class TutorialPresenter : IStartable, IDisposable
     {
         private const string CounterKey = "tutorial.counter";
-        private const string WalkKey = "tutorial.walk";
         private const string EmfKey = "tutorial.emf";
         private const string LensKey = "tutorial.lens";
         private const string BeamKey = "tutorial.beam";
@@ -28,6 +27,7 @@ namespace Hauntscope.UI.Hunt
         public void Start()
         {
             _flow.Step.Changed += OnStepChanged;
+            _flow.WalkHint.Changed += OnWalkHintChanged;
             _localization.Changed += OnLanguageChanged;
             OnStepChanged(_flow.Step.Value);
         }
@@ -35,6 +35,7 @@ namespace Hauntscope.UI.Hunt
         public void Dispose()
         {
             _flow.Step.Changed -= OnStepChanged;
+            _flow.WalkHint.Changed -= OnWalkHintChanged;
             _localization.Changed -= OnLanguageChanged;
         }
 
@@ -42,7 +43,7 @@ namespace Hauntscope.UI.Hunt
         {
             var key = HintKey(step);
             _view.SetVisible(key != null);
-            _view.SetWalkCue(step == TutorialStep.Walk);
+            OnWalkHintChanged(_flow.WalkHint.Value);
             _view.SetEmfCue(step == TutorialStep.FollowEmf);
             _view.SetLensCue(step == TutorialStep.UseLens);
             _view.SetBeamCue(step == TutorialStep.HoldBeam || step == TutorialStep.Surge);
@@ -51,6 +52,11 @@ namespace Hauntscope.UI.Hunt
 
             _view.SetHint(_localization.Get(LocalizationTable.Ui, key));
             _view.SetCounter(_localization.Get(LocalizationTable.Ui, CounterKey, _flow.StepNumber, _flow.StepCount));
+        }
+
+        private void OnWalkHintChanged(bool visible)
+        {
+            _view.SetWalkCue(visible && _flow.IsRunning);
         }
 
         private void OnLanguageChanged()
@@ -62,8 +68,6 @@ namespace Hauntscope.UI.Hunt
         {
             switch (step)
             {
-                case TutorialStep.Walk:
-                    return WalkKey;
                 case TutorialStep.FollowEmf:
                     return EmfKey;
                 case TutorialStep.UseLens:

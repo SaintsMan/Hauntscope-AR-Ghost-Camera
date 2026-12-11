@@ -41,10 +41,17 @@ namespace Hauntscope.Gameplay.Ghosts.States
         {
             var bounds = _context.Planes.RoomBounds;
             var random = _context.Random;
-            var target = new Vector3(
-                random.Range(bounds.min.x, bounds.max.x),
-                _context.Planes.FloorHeight + random.Range(_context.Motion.HoverHeightMin, _context.Motion.HoverHeightMax),
-                random.Range(bounds.min.z, bounds.max.z));
+            var height = _context.Planes.FloorHeight + random.Range(_context.Motion.HoverHeightMin, _context.Motion.HoverHeightMax);
+            var target = new Vector3(random.Range(bounds.min.x, bounds.max.x), height, random.Range(bounds.min.z, bounds.max.z));
+
+            // A festive prop or a lure draws the ghost: most wander targets fall beside one.
+            var anchors = _context.Anchors.Positions;
+            if (anchors.Count > 0 && random.Range(0f, 1f) < _context.Config.AnchorPull)
+            {
+                var anchor = anchors[random.Range(0, anchors.Count)];
+                var spread = _context.Config.AnchorSpread;
+                target = new Vector3(anchor.x + random.Range(-spread, spread), height, anchor.z + random.Range(-spread, spread));
+            }
 
             _context.Mover.SetTarget(target);
             _timeUntilNextTarget = random.Range(_context.Config.WanderIntervalMin, _context.Config.WanderIntervalMax);

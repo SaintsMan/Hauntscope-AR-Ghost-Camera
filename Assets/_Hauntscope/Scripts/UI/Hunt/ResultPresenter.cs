@@ -3,6 +3,7 @@ using System.Threading;
 using Cysharp.Threading.Tasks;
 using Hauntscope.Core.Services;
 using Hauntscope.Gameplay.Ads;
+using Hauntscope.Gameplay.Analytics;
 using Hauntscope.Gameplay.Engagement;
 using Hauntscope.Gameplay.Feedback;
 using Hauntscope.Gameplay.Hunt;
@@ -21,6 +22,7 @@ namespace Hauntscope.UI.Hunt
         private const string RewardKey = "result.reward";
         private const string TimeKey = "result.time";
         private const string BatteryTipKey = "result.tip.battery";
+        private const string LeftTipKey = "result.tip.left";
         private const string CaptureKey = "result.breakdown.capture";
         private const string ResearchKey = "result.breakdown.research";
         private const string FoundKey = "result.breakdown.found";
@@ -53,6 +55,7 @@ namespace Hauntscope.UI.Hunt
         private readonly HuntLoot _loot;
         private readonly SecondChance _secondChance;
         private readonly LoginCalendar _calendar;
+        private readonly ResultCardAnalytics _cardAnalytics;
 
         private Texture2D _photo;
         private PhotoShot _shownPhoto;
@@ -74,8 +77,10 @@ namespace Hauntscope.UI.Hunt
             NightShift shift,
             HuntLoot loot,
             SecondChance secondChance,
-            LoginCalendar calendar)
+            LoginCalendar calendar,
+            ResultCardAnalytics cardAnalytics)
         {
+            _cardAnalytics = cardAnalytics;
             _secondChance = secondChance;
             _calendar = calendar;
             _loot = loot;
@@ -153,6 +158,7 @@ namespace Hauntscope.UI.Hunt
                 return;
 
             _ui.PlayClick();
+            _cardAnalytics.Report(ResultCardAnalytics.HuntAgain);
             LeaveAsync(false, _lifetime.Token).Forget();
         }
 
@@ -162,17 +168,20 @@ namespace Hauntscope.UI.Hunt
                 return;
 
             _ui.PlayBack();
+            _cardAnalytics.Report(ResultCardAnalytics.Menu);
             LeaveAsync(true, _lifetime.Token).Forget();
         }
 
-        // An interstitial (when the policy allows one) plays on the way out of the card, never during a hunt.
+        // An interstitial (when the policy allows one) plays on the way out of the card, never during a hunt, and not
+        // after a hunt the player walked out of: that card is there to bring them back, not to sell an ad.
         private async UniTaskVoid LeaveAsync(bool toMenu, System.Threading.CancellationToken cancellationToken)
         {
             _isLeaving = true;
             try
             {
                 // Never an ad between the rounds of a night shift, only once it is over (GDD 5.27).
-                if (toMenu || _shift.Phase.Value != ShiftPhase.BetweenRounds)
+                var abandoned = _session.Result.Value?.IsAbandoned ?? false;
+                if (!abandoned && (toMenu || _shift.Phase.Value != ShiftPhase.BetweenRounds))
                     await _adBreak.TryShowAsync(toMenu, cancellationToken);
                 if (toMenu)
                     await _sceneLoader.LoadAsync(SceneId.MainMenu, cancellationToken);
@@ -252,6 +261,7 @@ namespace Hauntscope.UI.Hunt
                 return;
 
             _ui.PlayClick();
+            _cardAnalytics.Report(ResultCardAnalytics.SecondChance);
             RetryAsync(_lifetime.Token).Forget();
         }
 
@@ -286,6 +296,9 @@ namespace Hauntscope.UI.Hunt
         // got away because the battery died, so the tip is about making a charge last.
         private string Tip(HuntResult result)
         {
+            if (result.IsAbandoned)
+                return _localization.Get(LocalizationTable.Ui, LeftTipKey);
+
             var tipKey = result.Ghost.Dossier.TipKey;
             return _session.IsSighted && !string.IsNullOrEmpty(tipKey)
                 ? _localization.Get(LocalizationTable.Ghosts, tipKey)

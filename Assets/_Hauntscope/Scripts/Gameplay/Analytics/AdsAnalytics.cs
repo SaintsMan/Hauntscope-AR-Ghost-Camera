@@ -5,8 +5,9 @@ using VContainer.Unity;
 
 namespace Hauntscope.Gameplay.Analytics
 {
-    // ads_init per attempt to start ads (result ok / no_consent / error, attempt n): the share of sessions that never
-    // get ads was only visible as a non-fatal in Crashlytics. rewarded_watch per rewarded ad a placement asked for
+    // ads_init per attempt to start ads (result ok / limited / no_consent / error, attempt n): the share of sessions
+    // that never get ads was only visible as a non-fatal in Crashlytics. ads_consent_error (reason, attempt) per failed
+    // consent request, instead of the non-fatal it used to be. rewarded_watch per rewarded ad a placement asked for
     // (placement, result), since GA4's own ad_reward has no context.
     public sealed class AdsAnalytics : IStartable, IDisposable
     {
@@ -24,12 +25,14 @@ namespace Hauntscope.Gameplay.Analytics
         public void Start()
         {
             _report.Reported += OnReported;
+            _report.ConsentFailed += OnConsentFailed;
             _rewarded.Watched += OnWatched;
         }
 
         public void Dispose()
         {
             _report.Reported -= OnReported;
+            _report.ConsentFailed -= OnConsentFailed;
             _rewarded.Watched -= OnWatched;
         }
 
@@ -40,6 +43,13 @@ namespace Hauntscope.Gameplay.Analytics
                 AnalyticsParameter.Of(AnalyticsNames.Result, result));
             if (result == PremiumAdsService.EarnedResult)
                 _analytics.Log(AnalyticsNames.AdRewardEarned, AnalyticsParameter.Of(AnalyticsNames.Placement, placement));
+        }
+
+        private void OnConsentFailed(string reason, int attempt)
+        {
+            _analytics.Log(AnalyticsNames.AdsConsentError,
+                AnalyticsParameter.Of(AnalyticsNames.Reason, reason),
+                AnalyticsParameter.Of(AnalyticsNames.Attempt, attempt));
         }
 
         private void OnReported(string result, int attempt)

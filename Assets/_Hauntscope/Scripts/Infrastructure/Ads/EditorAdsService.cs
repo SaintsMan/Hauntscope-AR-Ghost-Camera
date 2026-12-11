@@ -32,6 +32,13 @@ namespace Hauntscope.Infrastructure.Ads
 
         public event Action<string, int> Reported;
 
+        // The Editor has no consent request to fail.
+        public event Action<string, int> ConsentFailed
+        {
+            add { }
+            remove { }
+        }
+
         public UniTask<bool> InitializeAsync(CancellationToken cancellationToken)
         {
             Reported?.Invoke(_config.EditorAdsAvailable ? "ok" : "error", 1);

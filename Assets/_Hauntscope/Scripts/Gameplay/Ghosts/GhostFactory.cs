@@ -22,6 +22,7 @@ namespace Hauntscope.Gameplay.Ghosts
         private readonly IHideSpotProvider _hideSpots;
         private readonly ILensSight _lens;
         private readonly RemoteTuning _tuning;
+        private readonly IHauntAnchors _anchors;
 
         public GhostFactory(
             IPlaneProvider planes,
@@ -35,8 +36,10 @@ namespace Hauntscope.Gameplay.Ghosts
             HideConfig hide,
             IHideSpotProvider hideSpots,
             ILensSight lens,
-            RemoteTuning tuning)
+            RemoteTuning tuning,
+            IHauntAnchors anchors = null)
         {
+            _anchors = anchors;
             _tuning = tuning;
             _lens = lens;
             _hide = hide;
@@ -67,7 +70,7 @@ namespace Hauntscope.Gameplay.Ghosts
             view.SetRimColor(data.RimColor);
 
             var context = new GhostContext(data.Motion, data.Detection, data.Capture, _config, _scare, _capture, mover, _random, _planes,
-                _camera, data.HasOwnHide ? data.Hide : _hide, _hideSpots, data.CanHide, data.PhotoOnly, _lens);
+                _camera, data.HasOwnHide ? data.Hide : _hide, _hideSpots, data.CanHide, data.PhotoOnly, _lens, _anchors);
             var ghost = new Ghost(context, view, CreateAbilities(data));
             var beamedScale = _tuning.Float(RemoteKeys.BeamedFleeScale, _config.BeamedFleeScale, 0.05f, 1f);
             ghost.SetSpeedModifiers(_modifiers.GhostSpeed, _modifiers.BeamedGhostSpeed * beamedScale);

@@ -172,6 +172,15 @@ MonoBehaviour:
       lebar, turun lebih lambat.'
     m_Metadata:
       m_Items: []
+  - m_Id: 23565950149189632
+    m_Localized: Paket Liburan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23565950228881408
+    m_Localized: "Skin HUD \xABBeku\xBB dan \xABUntai Lampu\xBB, 1.500 ektoplasma,
+      dan 3 dari setiap umpan."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

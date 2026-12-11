@@ -173,6 +173,15 @@ MonoBehaviour:
       r\xE1pido, aro m\xE1s ancho, cae m\xE1s lento."
     m_Metadata:
       m_Items: []
+  - m_Id: 23565950149189632
+    m_Localized: Paquete Festivo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23565950228881408
+    m_Localized: "Skins de HUD \xABEscarcha\xBB y \xABGuirnalda\xBB, 1500 de ectoplasma
+      y 3 de cada se\xF1uelo."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -170,6 +170,15 @@ MonoBehaviour:
       Ring, langsamerer Abfall."
     m_Metadata:
       m_Items: []
+  - m_Id: 23565950149189632
+    m_Localized: Festtags-Set
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23565950228881408
+    m_Localized: "HUD-Skins \u201EFrostig\u201C und \u201EGirlande\u201C, 1.500 Ektoplasma
+      und je 3 K\xF6der jeder Sorte."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

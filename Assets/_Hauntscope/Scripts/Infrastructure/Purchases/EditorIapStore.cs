@@ -22,6 +22,12 @@ namespace Hauntscope.Infrastructure.Purchases
 
         public event Action<IapFailure> PurchaseFailed;
 
+        public event Action<string> ConnectFailed
+        {
+            add { }
+            remove { }
+        }
+
         public void Initialize(IReadOnlyList<IapProduct> products, Func<IapOrder, bool> deliver)
         {
             _deliver = deliver;

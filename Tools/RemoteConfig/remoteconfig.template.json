@@ -9,23 +9,23 @@
     },
     "interstitial_min_sessions": {
       "defaultValue": {
-        "value": "3"
+        "value": "1"
       },
-      "description": "First interstitial only after this many hunts in total (0-1000).",
+      "description": "First interstitial only after this many hunts in total (0-1000). Code default 1 since 1.1.0 (Pavko 2026-12-11).",
       "valueType": "NUMBER"
     },
     "interstitial_every_hunts": {
       "defaultValue": {
-        "value": "3"
+        "value": "1"
       },
-      "description": "Hunts between two interstitials (1-1000).",
+      "description": "Hunts between two interstitials (1-1000). Code default 1 since 1.1.0.",
       "valueType": "NUMBER"
     },
     "interstitial_min_interval_s": {
       "defaultValue": {
-        "value": "150"
+        "value": "60"
       },
-      "description": "Seconds since any ad, rewarded too, before an interstitial (0-86400).",
+      "description": "Seconds since any ad, rewarded too, before an interstitial (0-86400). Code default 60 since 1.1.0.",
       "valueType": "NUMBER"
     },
     "offers_enabled": {
@@ -415,16 +415,23 @@
     },
     "tutorial_walk_timeout_s": {
       "defaultValue": {
-        "value": "8"
+        "value": "5"
       },
-      "description": "Seconds the first hint waits for a step in the Virtual Room before moving on (0 = wait for ever). Build 1.0.8+.",
+      "description": "Seconds the walk hint stays in the Virtual Room; the tutorial no longer waits for a step (0 = hint until the player walks). 5 since 1.1.0.",
       "valueType": "NUMBER"
     },
     "tutorial_ghost_call_s": {
       "defaultValue": {
-        "value": "25"
+        "value": "10"
       },
-      "description": "Seconds of an unseen ghost in the tutorial hunt before it comes to the camera with the lens on (0 = never). Build 1.0.8+.",
+      "description": "Seconds of an unseen ghost in the tutorial hunt before it comes to the camera with the lens on (0 = never). 10 since 1.1.0.",
+      "valueType": "NUMBER"
+    },
+    "tutorial_beam_assist_s": {
+      "defaultValue": {
+        "value": "6"
+      },
+      "description": "Seconds the tutorial ghost waits in the lens without the beam before it drifts to the camera, staggers and the beam starts by itself (0 = never). Build 1.1.0+.",
       "valueType": "NUMBER"
     },
     "first_ghost_until_catch": {

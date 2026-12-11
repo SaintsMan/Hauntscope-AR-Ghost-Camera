@@ -7,15 +7,16 @@ namespace Hauntscope.Gameplay.Config
     public sealed class AdsConfig
     {
         [SerializeField] private bool _interstitialEnabled = true;
-        [SerializeField, Min(1)] private int _interstitialEveryHunts = 3;
-        [SerializeField, Min(0f)] private float _interstitialMinInterval = 150f;
-        [SerializeField, Min(0)] private int _interstitialMinSessions = 3;
+        [SerializeField, Min(1)] private int _interstitialEveryHunts = 1;
+        [SerializeField, Min(0f)] private float _interstitialMinInterval = 60f;
+        [SerializeField, Min(0)] private int _interstitialMinSessions = 1;
         [SerializeField, Min(0f)] private float _interstitialLeadIn = 0.8f;
         [SerializeField, Min(0)] private int _fieldDropReward = 30;
         [SerializeField, Min(0)] private int _fieldDropsPerDay = 5;
         [SerializeField, Min(1f)] private float _reloadDelay = 30f;
         [SerializeField, Min(1f)] private float _consentRetryDelay = 20f;
         [SerializeField, Min(0)] private int _consentRetries = 4;
+        [SerializeField, Min(0f)] private float _consentTimeout = 8f;
         [SerializeField] private bool _editorAdsAvailable = true;
         [SerializeField, Min(0f)] private float _editorAdDuration = 1f;
 
@@ -45,7 +46,7 @@ namespace Hauntscope.Gameplay.Config
         // never lands on the ad (Hawkins saw an abnormal ad click rate from exactly that).
         public float InterstitialLeadIn => _interstitialLeadIn;
 
-        // New players are never interrupted: no interstitial until this many hunts were played in total.
+        // No interstitial until this many hunts were played in total (TotalSessions counts hunts; 1 = after the first).
         public int InterstitialMinSessions => _interstitialMinSessions;
 
         public int FieldDropReward => _fieldDropReward;
@@ -54,6 +55,9 @@ namespace Hauntscope.Gameplay.Config
 
         // Seconds before retrying an ad that failed to load (no fill, no network).
         public float ReloadDelay => _reloadDelay;
+
+        // Seconds UMP gets to answer before the request counts as failed (0 = wait for its own error).
+        public float ConsentTimeout => _consentTimeout;
 
         // Seconds before asking UMP again after a failed consent request, doubled with each attempt.
         public float ConsentRetryDelay => _consentRetryDelay;

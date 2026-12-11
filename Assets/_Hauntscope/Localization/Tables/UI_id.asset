@@ -215,7 +215,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 70994242174978
-    m_Localized: KE MENU
+    m_Localized: AKHIRI PERBURUAN
     m_Metadata:
       m_Items: []
   - m_Id: 70994242174979
@@ -1923,6 +1923,301 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 13821888357720065
     m_Localized: PASANG
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833207578624
+    m_Localized: MALAM LIBURAN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933696
+    m_Localized: SISA {0} HARI
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933697
+    m_Localized: HARI TERAKHIR!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933698
+    m_Localized: HANTU {0}/{1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933699
+    m_Localized: PIALA DIRAIH
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933700
+    m_Localized: MALAM LIBURAN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933701
+    m_Localized: Event berakhir dalam {0} hari
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933702
+    m_Localized: Hari terakhir event!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933703
+    m_Localized: Event sudah selesai. Skin dan piala tetap jadi milikmu.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933704
+    m_Localized: HANTU MUSIM DINGIN {0}/{1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933705
+    m_Localized: '{0} lagi dan Tuan Ruang Tamu muncul'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933706
+    m_Localized: Tuan Ruang Tamu menunggu di ruang tamu!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933707
+    m_Localized: 'Piala diraih: Tuan Ruang Tamu'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933708
+    m_Localized: MASUK RUANG TAMU
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933709
+    m_Localized: KALENDER ADVEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933710
+    m_Localized: PAKET
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933711
+    m_Localized: UMPAN AR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933712
+    m_Localized: HARIAN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933713
+    m_Localized: FILTER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933714
+    m_Localized: SKIN HUD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933715
+    m_Localized: '{0} - BELI'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933716
+    m_Localized: '{0} EKTO - BELI'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933717
+    m_Localized: KAMU PUNYA {0} - TAMBAH {1} EKTO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933718
+    m_Localized: Umpan hadiah gratis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933719
+    m_Localized: TONTON VIDEO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933720
+    m_Localized: "Memuat video\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933721
+    m_Localized: BERIKUTNYA BESOK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933722
+    m_Localized: KETUK UNTUK PAKAI
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128000
+    m_Localized: DIPAKAI - KETUK UNTUK LEPAS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128001
+    m_Localized: '{0} EKTO - BELI'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128002
+    m_Localized: EVENT BERAKHIR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128003
+    m_Localized: Pohon Natal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128004
+    m_Localized: Kado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128005
+    m_Localized: Lilin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128006
+    m_Localized: Kereta luncur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128007
+    m_Localized: Lensa berembun beku
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128008
+    m_Localized: Salju di foto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128009
+    m_Localized: Bingkai meriah
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128010
+    m_Localized: Beku
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128011
+    m_Localized: Untai Lampu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128012
+    m_Localized: UMPAN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128013
+    m_Localized: KALENDER ADVEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128014
+    m_Localized: Setiap hari ada jendela baru. Ketinggalan satu? Kamu masih bisa
+      membukanya besok.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128015
+    m_Localized: RENTETAN {0}/{1} - TAMU BINTANG
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128016
+    m_Localized: TAMU BINTANG DIDAPAT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128017
+    m_Localized: BUKA JENDELA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128018
+    m_Localized: SAMPAI BESOK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128019
+    m_Localized: Jendela berikutnya terbuka besok.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128020
+    m_Localized: +{0} EKTOPLASMA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128021
+    m_Localized: "Umpan \xAB{0}\xBB \xD7{1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128022
+    m_Localized: "Filter \xAB{0}\xBB"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128023
+    m_Localized: 'Tamu hari ini: {0}. Akan datang di perburuan berikutnya.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128024
+    m_Localized: "{0} \xD7{1} dan +{2} ektoplasma"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128025
+    m_Localized: 7 hari berturut-turut! {0} akan datang di perburuan berikutnya.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128026
+    m_Localized: HANTU MUSIM DINGIN {0}/{1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128027
+    m_Localized: +{0} EKTO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128028
+    m_Localized: HADIAH +{0} EKTO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128029
+    m_Localized: 'HADIAH: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128030
+    m_Localized: 'PIALA: TUAN RUANG TAMU'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128031
+    m_Localized: TUAN RUANG TAMU MENUNGGU!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128032
+    m_Localized: "\xD72 HADIAH"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128033
+    m_Localized: +{0} EKTO DITERIMA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128034
+    m_Localized: KARTU POS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128035
+    m_Localized: MALAM LIBURAN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128036
+    m_Localized: Aku menangkap {0} di Malam Liburan! Diburu dengan Hauntscope. {1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128037
+    m_Localized: Bagikan kartu pos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128038
+    m_Localized: Jendela adven baru sudah terbuka
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128039
+    m_Localized: Hadiah musim dingin menunggumu. Buka hari ini atau besok agar rentetanmu
+      tidak putus.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833593454592
+    m_Localized: Hadiah musim dingin menunggumu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833593454593
+    m_Localized: Buka jendela adven hari ini sebelum rentetanmu terputus.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833593454594
+    m_Localized: "Menghubungkan ke toko\u2026 Pembayaran akan terbuka sebentar lagi."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833593454595
+    m_Localized: Pembelian memerlukan Google Play versi terbaru. Perbarui di Play
+      Store lalu coba lagi.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 27862291742449664
+    m_Localized: Hantu masih dekat. Ketuk BURU LAGI.
     m_Metadata:
       m_Items: []
   references:

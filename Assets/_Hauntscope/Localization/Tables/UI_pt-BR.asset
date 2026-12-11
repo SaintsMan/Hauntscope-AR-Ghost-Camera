@@ -215,7 +215,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 70994242174978
-    m_Localized: SAIR PARA O MENU
+    m_Localized: "ENCERRAR CA\xC7ADA"
     m_Metadata:
       m_Items: []
   - m_Id: 70994242174979
@@ -1895,6 +1895,301 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 13821888357720065
     m_Localized: INSTALAR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833207578624
+    m_Localized: NOITES FESTIVAS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933696
+    m_Localized: 'DIAS RESTANTES: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933697
+    m_Localized: "\xDALTIMO DIA!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933698
+    m_Localized: FANTASMAS {0}/{1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933699
+    m_Localized: "TROF\xC9U GANHO"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933700
+    m_Localized: NOITES FESTIVAS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933701
+    m_Localized: "Dias at\xE9 o fim do evento: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933702
+    m_Localized: "\xDAltimo dia do evento!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933703
+    m_Localized: "O evento acabou. As skins e o trof\xE9u continuam seus."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933704
+    m_Localized: FANTASMAS DE INVERNO {0}/{1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933705
+    m_Localized: "Mais {0} e o Anfitri\xE3o da Sala aparece"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933706
+    m_Localized: "O Anfitri\xE3o da Sala est\xE1 esperando na sala!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933707
+    m_Localized: "Trof\xE9u conquistado: o Anfitri\xE3o da Sala"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933708
+    m_Localized: ENTRAR NA SALA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933709
+    m_Localized: "CALEND\xC1RIO ADVENTO"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933710
+    m_Localized: PACOTE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933711
+    m_Localized: ISCA AR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933712
+    m_Localized: "DI\xC1RIO"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933713
+    m_Localized: FILTRO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933714
+    m_Localized: SKIN HUD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933715
+    m_Localized: '{0} - COMPRAR'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933716
+    m_Localized: '{0} ECTO - COMPRAR'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933717
+    m_Localized: "VOC\xCA TEM {0} - MAIS POR {1} ECTO"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933718
+    m_Localized: "Isca de presente gr\xE1tis"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933719
+    m_Localized: "VER UM V\xCDDEO"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933720
+    m_Localized: "Carregando v\xEDdeo\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933721
+    m_Localized: "PR\xD3XIMO AMANH\xC3"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833387933722
+    m_Localized: TOQUE PARA USAR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128000
+    m_Localized: EM USO - TOQUE PARA REMOVER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128001
+    m_Localized: '{0} ECTO - COMPRAR'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128002
+    m_Localized: EVENTO ENCERRADO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128003
+    m_Localized: "\xC1rvore de Natal"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128004
+    m_Localized: Presente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128005
+    m_Localized: Vela
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128006
+    m_Localized: "Tren\xF3"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128007
+    m_Localized: Lente com geada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128008
+    m_Localized: Neve na foto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128009
+    m_Localized: Moldura festiva
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128010
+    m_Localized: Gelada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128011
+    m_Localized: Guirlanda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128012
+    m_Localized: ISCA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128013
+    m_Localized: ADVENTO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128014
+    m_Localized: "Uma janelinha nova por dia. Perdeu uma? Voc\xEA ainda pode abri-la
+      amanh\xE3."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128015
+    m_Localized: "SEQU\xCANCIA {0}/{1} - CONVIDADO ESTELAR"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128016
+    m_Localized: CONVIDADO ESTELAR CONQUISTADO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128017
+    m_Localized: ABRIR A JANELA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128018
+    m_Localized: "AT\xC9 AMANH\xC3"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128019
+    m_Localized: "A pr\xF3xima janela abre amanh\xE3."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128020
+    m_Localized: +{0} ECTOPLASMA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128021
+    m_Localized: "Isca \xAB{0}\xBB \xD7{1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128022
+    m_Localized: "Filtro \xAB{0}\xBB"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128023
+    m_Localized: "Convidado do dia: {0}. Aparece na sua pr\xF3xima ca\xE7ada."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128024
+    m_Localized: "{0} \xD7{1} e +{2} de ectoplasma"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128025
+    m_Localized: "7 dias seguidos! {0} aparece na sua pr\xF3xima ca\xE7ada."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128026
+    m_Localized: FANTASMAS DE INVERNO {0}/{1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128027
+    m_Localized: +{0} ECTO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128028
+    m_Localized: PRESENTE +{0} ECTO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128029
+    m_Localized: 'PRESENTE: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128030
+    m_Localized: "TROF\xC9U: ANFITRI\xC3O DA SALA"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128031
+    m_Localized: "O ANFITRI\xC3O DA SALA EST\xC1 ESPERANDO!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128032
+    m_Localized: "\xD72 PRESENTE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128033
+    m_Localized: +{0} ECTO RECEBIDOS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128034
+    m_Localized: POSTAL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128035
+    m_Localized: NOITES FESTIVAS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128036
+    m_Localized: "Peguei {0} numa Noite Festiva! Ca\xE7ado com o Hauntscope. {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128037
+    m_Localized: "Compartilhar o cart\xE3o-postal"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128038
+    m_Localized: Uma nova janela do advento abriu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833392128039
+    m_Localized: "Um presente de inverno est\xE1 esperando. Abra hoje ou amanh\xE3
+      para manter sua sequ\xEAncia."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833593454592
+    m_Localized: "Um presente de inverno espera por voc\xEA"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833593454593
+    m_Localized: "Abra a janela de hoje antes que sua sequ\xEAncia se quebre."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833593454594
+    m_Localized: "Conectando \xE0 loja\u2026 O pagamento vai abrir em instantes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23907833593454595
+    m_Localized: As compras exigem o Google Play mais recente. Atualize na Play Store
+      e tente de novo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 27862291742449664
+    m_Localized: "O fantasma ainda est\xE1 perto. Toque em DE NOVO."
     m_Metadata:
       m_Items: []
   references:

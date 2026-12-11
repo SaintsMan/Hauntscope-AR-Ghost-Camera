@@ -322,6 +322,45 @@
         "de": {"name": "S5 GESPENST", "description": "Weißer Strahl, der beim Erfassen cyan wird. Fängt 30% schneller, bremst den Geist."},
         "id": {"name": "S5 ARWAH", "description": "Sinar putih yang jadi sian saat mengunci. Menangkap 30% lebih cepat, memperlambat hantu."}
       }
+    },
+    {
+      "id": "holiday_bundle",
+      "type": "non-consumable",
+      "price_usd": "2.99",
+      "listings": {
+        "en-US": {
+          "title": "Holiday bundle",
+          "description": "Both winter HUD skins (Frosty and Garland), 1500 ectoplasm and 3 of each festive AR lure. Holiday Nights event."
+        },
+        "uk": {
+          "title": "Святковий набір",
+          "description": "Обидва зимові скіни HUD («Морозна» і «Гірлянда»), 1500 ектоплазми й по 3 святкові AR-приманки кожного виду. Подія «Святкові ночі»."
+        },
+        "es-419": {
+          "title": "Paquete festivo",
+          "description": "Los dos skins invernales del HUD (Escarcha y Guirnalda), 1500 de ectoplasma y 3 de cada señuelo AR festivo. Evento Noches festivas."
+        },
+        "pt-BR": {
+          "title": "Pacote festivo",
+          "description": "Os dois visuais de inverno do HUD (Gelo e Guirlanda), 1.500 de ectoplasma e 3 de cada isca AR festiva. Evento Noites festivas."
+        },
+        "de-DE": {
+          "title": "Festtagspaket",
+          "description": "Beide Winter-Skins fürs HUD (Frost und Girlande), 1.500 Ektoplasma und je 3 festliche AR-Köder. Event Festnächte."
+        },
+        "id": {
+          "title": "Paket Liburan",
+          "description": "Kedua skin HUD musim dingin (Beku dan Girlandan), 1.500 ektoplasma, dan masing-masing 3 umpan AR bertema liburan. Acara Malam Liburan."
+        }
+      },
+      "game": {
+        "en": {"name": "HOLIDAY BUNDLE", "description": "2 winter HUD skins, 1500 ectoplasm and 3 of each festive AR lure."},
+        "uk": {"name": "СВЯТКОВИЙ НАБІР", "description": "2 зимові скіни HUD, 1500 ектоплазми й по 3 святкові AR-приманки."},
+        "es-419": {"name": "PAQUETE FESTIVO", "description": "2 skins invernales del HUD, 1500 de ectoplasma y 3 de cada señuelo AR festivo."},
+        "pt-BR": {"name": "PACOTE FESTIVO", "description": "2 visuais de inverno do HUD, 1.500 de ectoplasma e 3 de cada isca AR festiva."},
+        "de": {"name": "FESTTAGSPAKET", "description": "2 Winter-Skins fürs HUD, 1.500 Ektoplasma und je 3 festliche AR-Köder."},
+        "id": {"name": "PAKET LIBURAN", "description": "2 skin HUD musim dingin, 1.500 ektoplasma, dan 3 umpan AR liburan tiap jenis."}
+      }
     }
   ]
 }

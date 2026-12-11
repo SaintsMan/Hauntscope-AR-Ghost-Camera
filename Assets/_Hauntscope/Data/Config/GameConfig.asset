@@ -35,6 +35,12 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 914c3025178e5be4d9f965eb5557e386, type: 2}
     - {fileID: 11400000, guid: 28c5f01c9bb9d834983ed6fffcd6d9cc, type: 2}
     - {fileID: 11400000, guid: 51677d879181d014b970d255ea0295bb, type: 2}
+    - {fileID: 11400000, guid: a9f53e56d614bbe4ba1588e4651b49af, type: 2}
+    - {fileID: 11400000, guid: 565de800154e96d43b6b09bbf974eabe, type: 2}
+    - {fileID: 11400000, guid: b9a4a5acc27a04449858a13aaaaf8a49, type: 2}
+    - {fileID: 11400000, guid: b46c101af19a7534e8b65e496cc9f425, type: 2}
+    - {fileID: 11400000, guid: 82d835d6f942f92448d1ca5ba4d7c83c, type: 2}
+    - {fileID: 11400000, guid: 0315c75f1ead4894c94d7eb5c5401635, type: 2}
     _firstGhostId: wisp
     _secondGhostId: poltergeist
     _commonWeight: 60
@@ -42,6 +48,8 @@ MonoBehaviour:
     _legendaryWeight: 10
     _wanderIntervalMin: 3
     _wanderIntervalMax: 6
+    _anchorPull: 0.55
+    _anchorSpread: 0.7
     _moveSmoothTime: 0.8
     _bobAmplitude: 0.05
     _bobFrequency: 0.5
@@ -228,9 +236,10 @@ MonoBehaviour:
     _emfLevel: 3
     _revealThreshold: 0.5
     _holdBeamStagger: 3
-    _walkTimeout: 8
-    _ghostCallTime: 25
+    _walkTimeout: 5
+    _ghostCallTime: 10
     _ghostCallDistance: 2.2
+    _beamAssistTime: 6
   _boot:
     _introDuration: 1.4
     _stepMinDuration: 0.5
@@ -305,15 +314,16 @@ MonoBehaviour:
     _maxPhotoEvidence: 2
   _ads:
     _interstitialEnabled: 1
-    _interstitialEveryHunts: 3
-    _interstitialMinInterval: 150
-    _interstitialMinSessions: 3
+    _interstitialEveryHunts: 1
+    _interstitialMinInterval: 60
+    _interstitialMinSessions: 1
     _interstitialLeadIn: 0.8
     _fieldDropReward: 30
     _fieldDropsPerDay: 5
     _reloadDelay: 30
     _consentRetryDelay: 20
     _consentRetries: 4
+    _consentTimeout: 8
     _editorAdsAvailable: 1
     _editorAdDuration: 1
   _adUnits:
@@ -682,6 +692,13 @@ MonoBehaviour:
     _starterOfferFallbackHunts: 2
     _starterOfferOnCatch: 1
     _kitOffer: {fileID: 11400000, guid: d8fb5e0b46acf8848baf1196768c83e6, type: 2}
+    _holidayBundle: {fileID: 11400000, guid: 027841267b7d2d84c95c5c3ddbf90922, type: 2}
+    _storeRetrySchedule:
+    - 5
+    - 30
+    - 120
+    - 300
+    _buyWaitSeconds: 10
     _kitOfferEveryDays: 2
     _premiumOfferAfterHunts: 6
     _premiumOfferEveryDays: 3
@@ -760,6 +777,294 @@ MonoBehaviour:
       _color: {r: 1, g: 0.71, b: 0.28, a: 1}
       _icon: {fileID: 21300000, guid: 57ddeb2f815fae34b9bbd076f6656061, type: 3}
       _overlay: {fileID: 0}
+  _holiday:
+    _enabled: 1
+    _startDate: 2026-12-15
+    _endDate: 2027-01-14
+    _ghostPercent: 35
+    _ghostFromHunt: 2
+    _goal: 12
+    _hostGhostId: xmas_host
+    _starGhostId: xmas_star
+    _streakForStar: 7
+    _welcomeLures: 2
+    _welcomeLureId: lure_gift
+    _giftEctoplasm: 60
+    _giftLurePercent: 25
+    _captureEctoplasmBonus: 25
+    _lureRadius: 1.6
+    _maxLuresPerHunt: 2
+    _lurePlaceDistance: 1.4
+    _bundleProductId: holiday_bundle
+    _bundleEctoplasm: 1500
+    _bundleLuresEach: 3
+    _lures:
+    - _id: lure_gift
+      _nameKey: holiday.lure.gift
+      _price: 70
+      _isGift: 1
+      _prefab: {fileID: 1431255364056356079, guid: 8c7401353343f384793befece06f9cdf, type: 3}
+      _icon: {fileID: 21300000, guid: 8838a7fd94afc9546900ff4d83f90d4f, type: 3}
+    - _id: lure_tree
+      _nameKey: holiday.lure.tree
+      _price: 60
+      _isGift: 0
+      _prefab: {fileID: 4476779401637727760, guid: d38e46ff37328ec4f8cef662c85b011f, type: 3}
+      _icon: {fileID: 21300000, guid: 15dac7b4c944be34b9bf831d189de5b9, type: 3}
+    - _id: lure_candle
+      _nameKey: holiday.lure.candle
+      _price: 40
+      _isGift: 0
+      _prefab: {fileID: 330026203720990383, guid: 9bf85be06edb3204d8ef05fc5db29a89, type: 3}
+      _icon: {fileID: 21300000, guid: dbb71a9538f0a154ca671449159bfcea, type: 3}
+    - _id: lure_sled
+      _nameKey: holiday.lure.sled
+      _price: 50
+      _isGift: 0
+      _prefab: {fileID: 8344038562402088062, guid: 97feed67b83ebf541aa51fdd9de1d32f, type: 3}
+      _icon: {fileID: 21300000, guid: c06c7bb42b7934c4d95631768bb97cf4, type: 3}
+    _skins:
+    - _id: filter_frost
+      _nameKey: holiday.skin.frost
+      _slot: 0
+      _price: 0
+      _tint: {r: 0.75, g: 0.92, b: 1, a: 1}
+      _icon: {fileID: 21300000, guid: 301135e23bbe9f94a891eba93f48cb2d, type: 3}
+      _overlay: {fileID: 21300000, guid: 051581a5e0a6c9f4789dd60fa675af93, type: 3}
+      _look: 1
+    - _id: filter_snow
+      _nameKey: holiday.skin.snow
+      _slot: 0
+      _price: 0
+      _tint: {r: 1, g: 1, b: 1, a: 1}
+      _icon: {fileID: 21300000, guid: a8df7d58d6553bb4a9ea146aecb81cbf, type: 3}
+      _overlay: {fileID: 21300000, guid: 96573d17fb7ade1429129a4df847ba71, type: 3}
+      _look: 2
+    - _id: filter_frame
+      _nameKey: holiday.skin.frame
+      _slot: 0
+      _price: 0
+      _tint: {r: 1, g: 0.82, b: 0.4, a: 1}
+      _icon: {fileID: 21300000, guid: a948ba056f3c0ea47a3be44f24f41448, type: 3}
+      _overlay: {fileID: 21300000, guid: 4ee01bb747be48847a80c8dedc29879d, type: 3}
+      _look: 3
+    - _id: hud_frosty
+      _nameKey: holiday.skin.frosty
+      _slot: 1
+      _price: 300
+      _tint: {r: 0.62, g: 0.88, b: 1, a: 1}
+      _icon: {fileID: 21300000, guid: 14f19ac6788e4844e99569843daca0b6, type: 3}
+      _overlay: {fileID: 21300000, guid: a2b72a1b89f22a74dbe7fc3bca913440, type: 3}
+      _look: 0
+    - _id: hud_garland
+      _nameKey: holiday.skin.garland
+      _slot: 1
+      _price: 300
+      _tint: {r: 1, g: 0.76, b: 0.36, a: 1}
+      _icon: {fileID: 21300000, guid: fa634409f8d3eb04687fd3e4474070ca, type: 3}
+      _overlay: {fileID: 21300000, guid: 4ee01bb747be48847a80c8dedc29879d, type: 3}
+      _look: 0
+    _advent:
+    - _ectoplasm: 20
+      _gear: []
+      _lureId: 
+      _lureCount: 0
+      _skinId: 
+      _ghostId: xmas_snow_wisp
+    - _ectoplasm: 0
+      _gear: []
+      _lureId: lure_gift
+      _lureCount: 1
+      _skinId: 
+      _ghostId: 
+    - _ectoplasm: 40
+      _gear: []
+      _lureId: 
+      _lureCount: 0
+      _skinId: 
+      _ghostId: 
+    - _ectoplasm: 0
+      _gear:
+      - _gear: {fileID: 11400000, guid: b54c80d22466f8e40b5ef536b5090ffb, type: 2}
+        _count: 1
+      _lureId: 
+      _lureCount: 0
+      _skinId: 
+      _ghostId: 
+    - _ectoplasm: 20
+      _gear: []
+      _lureId: 
+      _lureCount: 0
+      _skinId: 
+      _ghostId: xmas_candle
+    - _ectoplasm: 0
+      _gear: []
+      _lureId: lure_tree
+      _lureCount: 1
+      _skinId: 
+      _ghostId: 
+    - _ectoplasm: 0
+      _gear:
+      - _gear: {fileID: 11400000, guid: fb66218587672634681629a61314cd93, type: 2}
+        _count: 1
+      _lureId: 
+      _lureCount: 0
+      _skinId: 
+      _ghostId: 
+    - _ectoplasm: 60
+      _gear: []
+      _lureId: 
+      _lureCount: 0
+      _skinId: 
+      _ghostId: 
+    - _ectoplasm: 25
+      _gear: []
+      _lureId: 
+      _lureCount: 0
+      _skinId: 
+      _ghostId: xmas_frost_poltergeist
+    - _ectoplasm: 0
+      _gear: []
+      _lureId: lure_candle
+      _lureCount: 2
+      _skinId: 
+      _ghostId: 
+    - _ectoplasm: 0
+      _gear:
+      - _gear: {fileID: 11400000, guid: e60fd00f91282274e8a0cbd5ffe58f15, type: 2}
+        _count: 1
+      _lureId: 
+      _lureCount: 0
+      _skinId: 
+      _ghostId: 
+    - _ectoplasm: 60
+      _gear: []
+      _lureId: 
+      _lureCount: 0
+      _skinId: 
+      _ghostId: 
+    - _ectoplasm: 25
+      _gear: []
+      _lureId: 
+      _lureCount: 0
+      _skinId: 
+      _ghostId: xmas_blizzard
+    - _ectoplasm: 0
+      _gear: []
+      _lureId: lure_sled
+      _lureCount: 1
+      _skinId: 
+      _ghostId: 
+    - _ectoplasm: 0
+      _gear: []
+      _lureId: 
+      _lureCount: 0
+      _skinId: hud_frosty
+      _ghostId: 
+    - _ectoplasm: 0
+      _gear:
+      - _gear: {fileID: 11400000, guid: 4ce1a41ea9b0ac64e82dffc3922b4c20, type: 2}
+        _count: 1
+      _lureId: 
+      _lureCount: 0
+      _skinId: 
+      _ghostId: 
+    - _ectoplasm: 80
+      _gear: []
+      _lureId: 
+      _lureCount: 0
+      _skinId: 
+      _ghostId: 
+    - _ectoplasm: 0
+      _gear: []
+      _lureId: lure_gift
+      _lureCount: 2
+      _skinId: 
+      _ghostId: 
+    - _ectoplasm: 30
+      _gear: []
+      _lureId: 
+      _lureCount: 0
+      _skinId: 
+      _ghostId: xmas_snow_wisp
+    - _ectoplasm: 0
+      _gear:
+      - _gear: {fileID: 11400000, guid: b54c80d22466f8e40b5ef536b5090ffb, type: 2}
+        _count: 1
+      _lureId: 
+      _lureCount: 0
+      _skinId: 
+      _ghostId: 
+    - _ectoplasm: 80
+      _gear: []
+      _lureId: 
+      _lureCount: 0
+      _skinId: 
+      _ghostId: 
+    - _ectoplasm: 0
+      _gear: []
+      _lureId: lure_tree
+      _lureCount: 1
+      _skinId: 
+      _ghostId: 
+    - _ectoplasm: 30
+      _gear: []
+      _lureId: 
+      _lureCount: 0
+      _skinId: 
+      _ghostId: xmas_candle
+    - _ectoplasm: 0
+      _gear:
+      - _gear: {fileID: 11400000, guid: fb66218587672634681629a61314cd93, type: 2}
+        _count: 1
+      _lureId: 
+      _lureCount: 0
+      _skinId: 
+      _ghostId: 
+    - _ectoplasm: 100
+      _gear: []
+      _lureId: 
+      _lureCount: 0
+      _skinId: 
+      _ghostId: 
+    - _ectoplasm: 0
+      _gear: []
+      _lureId: lure_gift
+      _lureCount: 2
+      _skinId: 
+      _ghostId: 
+    - _ectoplasm: 30
+      _gear: []
+      _lureId: 
+      _lureCount: 0
+      _skinId: 
+      _ghostId: xmas_frost_poltergeist
+    - _ectoplasm: 0
+      _gear:
+      - _gear: {fileID: 11400000, guid: e60fd00f91282274e8a0cbd5ffe58f15, type: 2}
+        _count: 1
+      _lureId: 
+      _lureCount: 0
+      _skinId: 
+      _ghostId: 
+    - _ectoplasm: 40
+      _gear: []
+      _lureId: 
+      _lureCount: 0
+      _skinId: 
+      _ghostId: xmas_blizzard
+    - _ectoplasm: 0
+      _gear: []
+      _lureId: lure_sled
+      _lureCount: 2
+      _skinId: 
+      _ghostId: 
+    - _ectoplasm: 150
+      _gear: []
+      _lureId: 
+      _lureCount: 0
+      _skinId: 
+      _ghostId: 
   _promo:
     _endpoint: https://europe-west1-geoarena-pavko.cloudfunctions.net/promoRedeem
     _gameId: hauntscope

@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6498942b478c1142b53ff236e671a09, type: 3}
+  m_Name: XmasFrostPoltergeist
+  m_EditorClassIdentifier: Hauntscope.Gameplay::Hauntscope.Gameplay.Config.GhostData
+  _id: xmas_frost_poltergeist
+  _nameKey: ghost.xmas_frost_poltergeist.name
+  _descriptionKey: ghost.xmas_frost_poltergeist.description
+  _icon: {fileID: 21300000, guid: 7554989164643d24e924bb544b3198a2, type: 3}
+  _rarity: 0
+  _prefab: {fileID: 6927901036906531029, guid: b5d8e780b68dec241a65a1cff54f1146, type: 3}
+  _rimColor: {r: 0.30980393, g: 0.9607843, b: 0.9019608, a: 1}
+  _voice:
+    _whisper: {fileID: 8300000, guid: 3000c6387459e274bb481d9653946d67, type: 3}
+    _ability: {fileID: 8300000, guid: 340233b268a9a8d4384ad070fcc41275, type: 3}
+    _scare: {fileID: 8300000, guid: 9b9ad323b6d764141a6e5fef6ec0eff1, type: 3}
+    _capture: {fileID: 8300000, guid: ffcc0fd015d7d6248b4f23187f3b8b98, type: 3}
+    _escape: {fileID: 8300000, guid: d7991a3b0782e7949b6694b87a7e7964, type: 3}
+    _stagger: {fileID: 8300000, guid: d6e9b9174f499ba4caab2411948861ca, type: 3}
+    _evp: {fileID: 8300000, guid: 8d7905683826aad4d90e6e1582551231, type: 3}
+  _canHide: 1
+  _canScare: 1
+  _nightOnly: 0
+  _photoOnly: 0
+  _hasOwnHide: 0
+  _seasonEvent: xmas
+  _carvesFace: 0
+  _hide:
+    _chance: 0.3
+    _cooldown: 20
+    _durationMin: 6
+    _durationMax: 10
+    _floorClearanceMin: 0.02
+    _floorClearanceMax: 0.15
+    _revealRange: 1.2
+    _flushStagger: 1
+    _minDistance: 2
+    _wallOffset: 0.35
+    _cornerInset: 0.4
+  _motion:
+    _moveSpeed: 0.85
+    _fleeSpeed: 2
+    _hoverHeightMin: 0.8
+    _hoverHeightMax: 1.8
+    _bodyBottom: -0.74
+    _bodyTop: 0.6
+  _detection:
+    _emfRange: 6
+    _revealRange: 3
+  _capture:
+    _resistance: 1
+    _reward: 18
+    _surgeJerk: 0.3
+  _dossier:
+    _rumorKey: ghost.xmas_frost_poltergeist.rumor
+    _behaviorKey: ghost.xmas_frost_poltergeist.behavior
+    _tacticsKey: ghost.xmas_frost_poltergeist.tactics
+    _classifiedKey: ghost.xmas_frost_poltergeist.classified
+    _tipKey: ghost.xmas_frost_poltergeist.tip
+    _bestToolKey: ghost.xmas_frost_poltergeist.best_tool
+    _threat: 2
+  _abilities:
+  - {fileID: 11400000, guid: 140c31213fca5c74893cf9dda508b424, type: 2}
